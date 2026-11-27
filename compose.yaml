@@ -1,0 +1,35 @@
+services:
+  anx:
+    build: .
+    environment:
+      ETN_BASE_URL: http://etn:8001
+      ACP_BASE_URL: http://acp:8002
+      ANX_API_TOKEN: ${ANX_API_TOKEN:-}
+      ANX_ETN_TOKEN: ${ETN_API_TOKEN:-}
+      ANX_ACP_TOKEN: ${ACP_API_TOKEN:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - anx-data:/data
+    depends_on:
+      - etn
+      - acp
+  etn:
+    build: .
+    command: ["python", "-m", "uvicorn", "pilot0.etn:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      ETN_API_TOKEN: ${ETN_API_TOKEN:-}
+    ports:
+      - "127.0.0.1:8001:8001"
+  acp:
+    build: .
+    command: ["python", "-m", "uvicorn", "pilot0.acp:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      ACP_API_TOKEN: ${ACP_API_TOKEN:-}
+    ports:
+      - "127.0.0.1:8002:8002"
+    volumes:
+      - acp-data:/data
+volumes:
+  anx-data:
+  acp-data:
