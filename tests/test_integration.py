@@ -1,3 +1,4 @@
+import json
 import os
 import socket
 import subprocess
@@ -94,7 +95,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(result["forecast"]["training_windows"], 2869)
         self.assertEqual(result["exceeds_threshold"], result["peak_c"] > 25)
         self.assertEqual(
-            [event["stage"] for event in run["events"]],
+            list(dict.fromkeys(event["stage"] for event in run["events"])),
             ["queued", "requesting_data", "submitting_job", "waiting_for_forecast", "completed"],
         )
         job_url = f"{self.urls['acp']}/api/v1/jobs/{run['acp_job_id']}"
@@ -117,3 +118,43 @@ class IntegrationTests(unittest.TestCase):
         for url in self.urls.values():
             self.assertTrue(self.client.get(url + "/openapi.json").is_success)
         self.assertEqual(self.create_run({"horizon_minutes": 50}, str(uuid4())).status_code, 422)
+
+    def test_temperature_prompt_and_live_call_trace(self):
+        response = self.client.post(
+            self.urls["anx"] + "/api/v1/runs/from-prompt",
+            json={"prompt": "Will the demo room go above twenty-five degrees Celsius in the next hour?"},
+        )
+        self.assertEqual(response.status_code, 202, response.text)
+        run_url = self.urls["anx"] + response.headers["Location"]
+        with self.client.stream("GET", run_url + "/events") as stream:
+            self.assertTrue(stream.headers["Content-Type"].startswith("text/event-stream"))
+            snapshots = [json.loads(line[6:]) for line in stream.iter_lines() if line.startswith("data: ")]
+        run = snapshots[-1]
+        self.assertEqual(run["status"], "completed", run)
+        self.assertEqual(run["scenario"]["threshold_c"], 25)
+        self.assertEqual(run["scenario"]["horizon_minutes"], 60)
+        calls = [event["call"] for event in run["events"] if event["call"]]
+        requests = [(call["service"], call["method"]) for call in calls if call["elapsed_ms"] is None]
+        self.assertEqual(
+            requests[:2], [("ETN", "GET"), ("ACP", "POST")],
+        )
+        self.assertTrue(requests[2:])
+        self.assertEqual(set(requests[2:]), {("ACP", "GET")})
+        statuses = [call["status_code"] for call in calls if call["status_code"] is not None]
+        self.assertEqual(statuses[:2], [200, 202])
+        self.assertEqual(set(statuses[2:]), {200})
+
+    def test_prompt_edits_and_ambiguity(self):
+        endpoint = self.urls["anx"] + "/api/v1/runs/from-prompt"
+        run = self.finished(self.client.post(
+            endpoint, json={"prompt": "Will room demo-room exceed 30 °C in the next 45 minutes?"},
+        ))
+        self.assertEqual(run["scenario"]["threshold_c"], 30)
+        self.assertEqual(run["scenario"]["horizon_minutes"], 45)
+        self.assertEqual(len(run["result"]["forecast"]["points"]), 3)
+        self.assertFalse(run["result"]["exceeds_threshold"])
+        ambiguous = self.client.post(
+            endpoint, json={"prompt": "Will the room exceed 20 °C or 30 °C in the next hour?"},
+        )
+        self.assertEqual(ambiguous.status_code, 422)
+        self.assertIn("one threshold", ambiguous.json()["detail"])

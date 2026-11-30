@@ -26,6 +26,10 @@ class Scenario(BaseModel):
     threshold_c: Temperature = 25.0
 
 
+class ScenarioPrompt(BaseModel):
+    prompt: str = Field(min_length=1, max_length=600)
+
+
 class Reading(BaseModel):
     at: AwareDatetime
     indoor_c: Temperature
@@ -72,10 +76,19 @@ class Job(BaseModel):
     error: str | None = None
 
 
+class PartnerCall(BaseModel):
+    service: Literal["ETN", "ACP"]
+    method: Literal["GET", "POST"]
+    path: str
+    status_code: int | None = None
+    elapsed_ms: int | None = None
+
+
 class RunEvent(BaseModel):
     at: AwareDatetime
     stage: str
     message: str
+    call: PartnerCall | None = None
 
 
 class RunResult(BaseModel):

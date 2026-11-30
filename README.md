@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python -m pilot0.serve
 ```
 
-Open [Scenario Studio](http://127.0.0.1:8000) and run the default scenario. [ANX API docs](http://127.0.0.1:8000/docs), [ETN API docs](http://127.0.0.1:8001/docs) and [ACP API docs](http://127.0.0.1:8002/docs) are available while the services run. Each service runs in its own process. The equivalent container command is `docker compose up --build`.
+Open [Scenario Studio](http://127.0.0.1:8000), select the room-temperature example, and press **Send**. Edit the threshold or forecast period to try a variation. The chat shows the parsed Scenario Card, live ETN and ACP calls, and the final forecast. [ANX API docs](http://127.0.0.1:8000/docs), [ETN API docs](http://127.0.0.1:8001/docs) and [ACP API docs](http://127.0.0.1:8002/docs) are available while the services run. Each service runs in its own process. The equivalent container command is `docker compose up --build`.
 
 The reference ETN supplies 2,880 synthetic indoor and outdoor temperature readings at 15-minute intervals for `demo-room`. ANX validates the history and starts exactly one ACP job. That job fits a lightweight ridge regression on earlier time windows and forecasts the requested horizon. ANX compares the peak forecast to the scenario threshold and returns the result and run trace. The fixture is a reproducible replay with fixed timestamps.
 
@@ -20,7 +20,9 @@ The reference ETN supplies 2,880 synthetic indoor and outdoor temperature readin
 | Service | Method and path | Behavior |
 | --- | --- | --- |
 | ANX | `POST /api/v1/runs` | Create a scenario run. Returns HTTP 202 with its ID and a status URL in the `Location` header. |
+| ANX | `POST /api/v1/runs/from-prompt` | Parse an English temperature question from a JSON body with a `prompt` field, create the structured scenario, and start the run. |
 | ANX | `GET /api/v1/runs/{run_id}` | Get status, event trace, ACP job ID, and forecast when ready. |
+| ANX | `GET /api/v1/runs/{run_id}/events` | Stream run snapshots as server-sent events until the run completes or fails. |
 | ETN | `GET /api/v1/rooms/{room_id}/history?days=30` | Return timestamped synthetic readings at 15-minute intervals. |
 | ACP | `POST /api/v1/jobs` | Accept one job per ANX run ID. The body supplies the run ID, forecast horizon, and ETN history. |
 | ACP | `GET /api/v1/jobs/{job_id}` | Return the current job status and, when completed, forecast points. |
@@ -33,6 +35,8 @@ curl -i http://127.0.0.1:8000/api/v1/runs \
 ```
 
 Poll the returned `Location` until status is `completed` or `failed`. The payload includes `result.exceeds_threshold` and `result.forecast.points` on success. A repeat with the same idempotency key and body returns the original run. Reusing that key with different inputs returns HTTP 409. Use a new key for each new scenario run.
+
+Prompt input supports one Celsius threshold and one forecast period. For example, the sample interprets “twenty-five degrees Celsius in the next hour” as 25 °C over 60 minutes. The room defaults to `demo-room`. Use “room ID: …” to specify a different room. An incomplete or ambiguous prompt returns HTTP 422 before any partner call.
 
 The version 1 types, units, and validation constraints are exposed at `/openapi.json` on each service. All three also have `GET /healthz`. Use ISO 8601 timestamps with offsets and °C values. The forecast horizon is 15–120 minutes in 15-minute steps.
 

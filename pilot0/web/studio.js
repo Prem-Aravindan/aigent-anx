@@ -2,98 +2,261 @@
 
 const byId = (id) => document.getElementById(id);
 const form = byId("scenario-form");
-const button = byId("run");
-const canvas = byId("chart");
-const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
-let plottedRun;
+const promptInput = byId("scenario-prompt");
+const send = byId("send");
+const sample = byId("sample");
+const token = byId("api-token");
+const conversation = byId("conversation");
+const newSession = byId("new-session");
+const clock = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC",
+});
+const labels = { queued: "Queued", running: "Running", completed: "Completed", failed: "Failed" };
+let busy = false;
+let retry;
+const charts = new ResizeObserver((entries) => {
+  for (const entry of entries) drawChart(entry.target, entry.target.forecastRun);
+});
 
-function scenario() {
-  return {
-    template: "room_temperature_forecast",
-    room_id: byId("room").value,
-    threshold_c: byId("threshold").valueAsNumber,
-    horizon_minutes: Number(byId("horizon").value),
-  };
+class RequestError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
 }
 
-function updateQuestion() {
-  const current = scenario();
-  const threshold = Number.isFinite(current.threshold_c) ? current.threshold_c : "the selected threshold";
-  const horizon = current.horizon_minutes === 60 ? "hour" : `${current.horizon_minutes} minutes`;
-  byId("scenario-question").textContent = `Will this room exceed ${threshold} °C in the next ${horizon}?`;
-}
-
-async function request(url, options = {}) {
+async function request(url, options = {}, timeout = 10000) {
   const headers = new Headers(options.headers);
-  const token = byId("api-token").value.trim();
-  if (token) headers.set("Authorization", `Bearer ${token}`);
-  const response = await fetch(url, { ...options, headers, signal: AbortSignal.timeout(10000) });
+  if (token.value.trim()) headers.set("Authorization", "Bearer " + token.value.trim());
+  const response = await fetch(url, { ...options, headers, signal: AbortSignal.timeout(timeout) });
   if (response.status === 401) {
-    byId("token-field").hidden = false;
-    byId("api-token").focus();
-    throw new Error("Enter the ANX access token and run the scenario again.");
+    throw new RequestError(401, "Enter the ANX access token below and send the scenario again.");
   }
   if (!response.ok) {
     const problem = await response.json().catch(() => ({}));
-    throw new Error(typeof problem.detail === "string" ? problem.detail : `The request failed (HTTP ${response.status}).`);
+    const detail = typeof problem.detail === "string" ? problem.detail
+      : "The request failed (HTTP " + response.status + ").";
+    throw new RequestError(response.status, detail);
   }
-  return await response.json();
+  return response;
 }
 
-function status(state, text = state) {
-  const label = byId("status");
-  label.className = `status ${state}`;
-  label.textContent = text[0].toUpperCase() + text.slice(1);
+function updateComposer() {
+  send.disabled = busy || !promptInput.value.trim();
+  sample.disabled = busy;
+  newSession.disabled = busy;
 }
 
-function message(text, error = false) {
-  const label = byId("forecast-message");
-  label.textContent = text;
-  label.classList.toggle("error", error);
+function followLatest() {
+  window.requestAnimationFrame(() => window.scrollTo(0, document.documentElement.scrollHeight));
 }
 
-function display(run) {
-  status(run.status);
-  const trace = byId("trace");
-  trace.replaceChildren(...run.events.map((entry) => {
-    const item = document.createElement("li");
-    const time = document.createElement("time");
-    time.dateTime = entry.at;
-    time.textContent = clock.format(new Date(entry.at));
-    item.append(time, entry.message);
-    return item;
-  }));
-  const link = byId("run-link");
-  link.href = `/api/v1/runs/${run.id}`;
-  link.hidden = Boolean(byId("api-token").value.trim());
+function createTurn(text) {
+  const turn = byId("turn-template").content.firstElementChild.cloneNode(true);
+  turn.querySelector(".user-message").textContent = text;
+  conversation.append(turn);
+  conversation.hidden = false;
+  byId("intro").hidden = true;
+  byId("studio").classList.add("chat-active");
+  newSession.hidden = false;
+  followLatest();
+  return turn;
+}
+
+function showState(turn, state, message, isError = false, label = labels[state]) {
+  const status = turn.querySelector(".status");
+  status.dataset.state = state;
+  if (status.textContent !== label) status.textContent = label;
+  const answer = turn.querySelector(".answer-message");
+  if (answer.textContent !== message) answer.textContent = message;
+  answer.classList.toggle("error", isError);
+}
+
+function appendEvent(log, entry) {
+  const row = document.createElement("li");
+  const time = document.createElement("time");
+  time.dateTime = entry.at;
+  time.textContent = clock.format(new Date(entry.at));
+  time.title = "UTC";
+  const content = document.createElement("div");
+  content.textContent = entry.message;
+  if (entry.call) {
+    const { service, method, path, status_code, elapsed_ms } = entry.call;
+    const code = document.createElement("code");
+    const parts = [service, method, path];
+    if (status_code != null) parts.push(String(status_code));
+    if (elapsed_ms != null) parts.push(String(elapsed_ms) + " ms");
+    code.textContent = parts.join(" ");
+    if (status_code >= 400) code.dataset.httpError = "";
+    content.append(code);
+  }
+  row.append(time, content);
+  log.append(row);
+}
+
+function renderRun(turn, run) {
+  const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 140;
+  const card = turn.querySelector(".scenario-card");
+  card.querySelector("[data-room]").textContent = run.scenario.room_id;
+  card.querySelector("[data-horizon]").textContent = run.scenario.horizon_minutes + " min";
+  card.querySelector("[data-threshold]").textContent = run.scenario.threshold_c + " °C";
+  card.hidden = false;
+  const trace = turn.querySelector(".trace");
+  const log = turn.querySelector(".trace-list");
+  const followingTrace = log.scrollHeight - log.scrollTop - log.clientHeight < 50;
+  for (const entry of run.events.slice(log.childElementCount)) appendEvent(log, entry);
+  trace.hidden = false;
+  if (followingTrace) log.scrollTop = log.scrollHeight;
+  const id = turn.querySelector(".run-id");
+  id.textContent = "Run " + run.id;
+  if (run.acp_job_id) id.textContent += " / ACP job " + run.acp_job_id;
+  id.hidden = false;
+
   if (run.status === "failed") {
-    message(run.error, true);
-    return;
+    showState(turn, "failed", run.error || "ANX could not complete the scenario.", true);
+  } else if (run.status === "completed") {
+    const result = run.result;
+    const peak = result.peak_c.toFixed(2) + " °C";
+    const threshold = run.scenario.threshold_c + " °C";
+    showState(turn, "completed", result.exceeds_threshold
+      ? "The room is forecast to reach " + peak + ", above the " + threshold + " threshold."
+      : "The forecast peaks at " + peak + " and stays at or below " + threshold + ".");
+    const forecast = turn.querySelector(".forecast");
+    forecast.querySelector("[data-peak]").textContent = peak;
+    forecast.querySelector("[data-limit]").textContent = threshold;
+    forecast.querySelector("[data-readings]").textContent = result.reading_count.toLocaleString("en-GB");
+    const values = forecast.querySelector(".forecast-values");
+    for (const point of result.forecast.points) {
+      const row = values.insertRow();
+      row.insertCell().textContent = clock.format(new Date(point.at));
+      row.insertCell().textContent = point.temperature_c.toFixed(2);
+    }
+    forecast.hidden = false;
+    const canvas = forecast.querySelector(".chart");
+    canvas.forecastRun = run;
+    drawChart(canvas, run);
+    charts.observe(canvas);
+  } else {
+    showState(turn, run.status, "I created your scenario card. Follow the workflow below.");
   }
-  if (run.status !== "completed") {
-    message("The workflow is running.");
-    return;
-  }
-
-  const result = run.result;
-  message(result.exceeds_threshold ? "The forecast exceeds the threshold." : "The forecast stays at or below the threshold.");
-  byId("peak").textContent = `${result.peak_c.toFixed(1)} °C`;
-  byId("result-threshold").textContent = `${run.scenario.threshold_c} °C`;
-  byId("readings").textContent = result.reading_count.toLocaleString("en-GB");
-  byId("forecast-values").replaceChildren(...result.forecast.points.map((point) => {
-    const row = document.createElement("tr");
-    row.insertCell().textContent = clock.format(new Date(point.at));
-    row.insertCell().textContent = point.temperature_c.toFixed(2);
-    return row;
-  }));
-  byId("result").hidden = false;
-  plottedRun = run;
-  drawChart();
+  if (nearBottom) followLatest();
 }
 
-function drawChart() {
-  if (!plottedRun) return;
-  const { result, scenario: current } = plottedRun;
+function finished(run) {
+  return run.status === "completed" || run.status === "failed";
+}
+
+async function followRun(initial, onRun) {
+  let latest = initial;
+  if (finished(latest)) return;
+  const url = "/api/v1/runs/" + initial.id;
+  const deadline = Date.now() + 55000;
+  try {
+    const response = await request(url + "/events", { headers: { Accept: "text/event-stream" } }, 50000);
+    if (!response.headers.get("Content-Type")?.startsWith("text/event-stream")) {
+      throw new Error("Expected a live run stream.");
+    }
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffered = "";
+    try {
+      while (!finished(latest)) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffered += value;
+        let boundary;
+        while ((boundary = buffered.indexOf("\n\n")) >= 0) {
+          const frame = buffered.slice(0, boundary);
+          buffered = buffered.slice(boundary + 2);
+          if (!frame.startsWith("data: ")) continue;
+          latest = JSON.parse(frame.slice(6));
+          onRun(latest);
+        }
+      }
+    } finally {
+      await reader.cancel().catch(() => {});
+    }
+  } catch (error) {
+    if (error instanceof RequestError && error.status === 401) throw error;
+    // A proxy can buffer or interrupt a stream. The run record still holds every event.
+  }
+
+  while (!finished(latest) && Date.now() < deadline) {
+    latest = await (await request(url)).json();
+    onRun(latest);
+    if (!finished(latest)) await new Promise((resolve) => setTimeout(resolve, 300));
+  }
+  if (!finished(latest)) throw new Error("The run is still in progress. Send the same scenario to reconnect.");
+}
+
+sample.addEventListener("click", () => {
+  promptInput.value = sample.querySelector(".sample-prompt").textContent.trim();
+  updateComposer();
+  promptInput.focus();
+});
+promptInput.addEventListener("input", updateComposer);
+promptInput.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+  event.preventDefault();
+  if (!send.disabled) form.requestSubmit();
+});
+newSession.addEventListener("click", () => {
+  charts.disconnect();
+  retry = undefined;
+  conversation.replaceChildren();
+  conversation.hidden = true;
+  byId("intro").hidden = false;
+  byId("studio").classList.remove("chat-active");
+  newSession.hidden = true;
+  sample.hidden = false;
+  promptInput.value = "";
+  updateComposer();
+  window.scrollTo(0, 0);
+  promptInput.focus();
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const text = promptInput.value.trim();
+  if (!text || busy) return;
+  const attempt = retry?.text === text ? retry : {
+    text, turn: createTurn(text), key: crypto.randomUUID(),
+  };
+  retry = attempt;
+  busy = true;
+  updateComposer();
+  showState(attempt.turn, "queued", "Reading your scenario…", false, "Preparing");
+  try {
+    const response = await request("/api/v1/runs/from-prompt", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.key },
+      body: JSON.stringify({ prompt: text }),
+    });
+    const run = await response.json();
+    promptInput.value = "";
+    byId("token-field").hidden = true;
+    sample.hidden = true;
+    renderRun(attempt.turn, run);
+    await followRun(run, (update) => renderRun(attempt.turn, update));
+    retry = undefined;
+  } catch (error) {
+    if (error instanceof RequestError && error.status === 401) {
+      byId("token-field").hidden = false;
+      token.focus();
+    } else if (error instanceof RequestError && error.status < 500) {
+      retry = undefined;
+    }
+    if (!promptInput.value) promptInput.value = text;
+    showState(attempt.turn, "failed", error.message, true,
+      error instanceof RequestError && error.status === 422 ? "Needs input" : "Request error");
+    followLatest();
+  } finally {
+    busy = false;
+    updateComposer();
+  }
+});
+
+function drawChart(canvas, run) {
+  const { result, scenario: current } = run;
   const history = result.recent_observations.map((point) => ({ at: point.at, temperature_c: point.indoor_c }));
   const points = [...history, ...result.forecast.points];
   const temperatures = points.map((p) => p.temperature_c);
@@ -150,38 +313,3 @@ function drawChart() {
   context.textAlign = "right";
   context.fillText(clock.format(new Date(points.at(-1).at)), right, bottom + 18);
 }
-
-form.addEventListener("input", updateQuestion);
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  button.disabled = true;
-  byId("result").hidden = true;
-  byId("run-link").hidden = true;
-  byId("trace").replaceChildren();
-  plottedRun = undefined;
-  status("queued", "Starting");
-  message("Submitting the scenario to ANX.");
-  try {
-    const headers = { "Content-Type": "application/json" };
-    if (crypto.randomUUID) headers["Idempotency-Key"] = crypto.randomUUID();
-    let run = await request("/api/v1/runs", {
-      method: "POST",
-      headers,
-      body: JSON.stringify(scenario()),
-    });
-    display(run);
-    const deadline = Date.now() + 55000;
-    while (run.status === "queued" || run.status === "running") {
-      if (Date.now() > deadline) throw new Error("The run is taking longer than expected. Check its status using the run ID.");
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      run = await request(`/api/v1/runs/${run.id}`);
-      display(run);
-    }
-  } catch (error) {
-    status("failed", "Request error");
-    message(error.message, true);
-  } finally {
-    button.disabled = false;
-  }
-});
-new ResizeObserver(drawChart).observe(canvas);

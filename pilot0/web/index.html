@@ -4,74 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ANX Scenario Studio</title>
-  <link rel="stylesheet" href="/assets/studio.css">
-  <script src="/assets/studio.js" defer></script>
+  <link rel="stylesheet" href="/assets/studio.css?v=2">
+  <script src="/assets/studio.js?v=2" defer></script>
 </head>
 <body>
   <header class="top">
     <div class="top-inner">
       <a class="wordmark" href="/">AIGENT <span>ANX</span></a>
-      <a class="api-link" href="/docs">API reference <span aria-hidden="true">↗</span></a>
+      <nav aria-label="Studio">
+        <button id="new-session" class="nav-button" type="button" hidden>New session</button>
+        <a class="api-link" href="/docs">API reference</a>
+      </nav>
     </div>
   </header>
-  <main>
-    <div class="intro">
-      <p class="section-label">Pilot 0 pre-pilot</p>
-      <h1>Scenario Studio</h1>
-      <p>Run a room temperature forecast across the edge and compute services.</p>
-    </div>
-    <div class="workspace">
-      <section class="card settings" aria-labelledby="scenario-heading">
-        <h2 id="scenario-heading">Scenario</h2>
-        <form id="scenario-form">
-          <label for="room">Room ID</label>
-          <input id="room" name="room" value="demo-room" required maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-]*">
-          <div class="fields">
-            <div>
-              <label for="horizon">Forecast horizon</label>
-              <select id="horizon" name="horizon">
-                <option value="15">15 min</option>
-                <option value="30">30 min</option>
-                <option value="45">45 min</option>
-                <option value="60" selected>60 min</option>
-                <option value="75">75 min</option>
-                <option value="90">90 min</option>
-                <option value="105">105 min</option>
-                <option value="120">120 min</option>
-              </select>
-            </div>
-            <div>
-              <label for="threshold">Threshold (°C)</label>
-              <input id="threshold" name="threshold" type="number" min="-80" max="100" step="any" value="25" required>
-            </div>
-          </div>
-          <p class="question" id="scenario-question">Will this room exceed 25 °C in the next hour?</p>
-          <div id="token-field" hidden>
-            <label for="api-token">ANX access token</label>
-            <input id="api-token" type="password" autocomplete="off" spellcheck="false">
-          </div>
-          <button id="run" type="submit">Run scenario <span aria-hidden="true">→</span></button>
-        </form>
-        <div class="data-note">
-          <strong>Synthetic sensor history</strong>
-          <span>30 days of indoor and outdoor readings at 15-minute intervals.</span>
-        </div>
-      </section>
+  <main id="studio">
+    <section id="intro" class="intro" aria-labelledby="studio-title">
+      <h1 id="studio-title">Scenario Studio</h1>
+      <p>Describe a scenario and follow it through to the result.</p>
+    </section>
 
-      <div class="results">
-        <section class="card forecast" aria-labelledby="forecast-heading">
-          <div class="card-head">
-            <h2 id="forecast-heading">Temperature forecast</h2>
-            <span id="status" class="status" role="status">Ready</span>
-          </div>
-          <p id="forecast-message" class="message">Run the scenario to see the forecast and threshold check.</p>
-          <div id="result" hidden>
+    <section id="conversation" class="conversation" aria-label="Scenario conversation" hidden></section>
+
+    <div class="compose-area">
+      <form id="scenario-form" class="composer">
+        <label class="sr-only" for="scenario-prompt">Describe a scenario</label>
+        <textarea id="scenario-prompt" name="prompt" rows="2" maxlength="600" required
+          placeholder="What would you like ANX to run?"></textarea>
+        <div id="token-field" class="token-field" hidden>
+          <label for="api-token">ANX access token</label>
+          <input id="api-token" type="password" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="compose-actions">
+          <button id="send" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
+        </div>
+      </form>
+
+      <button id="sample" class="sample" type="button">
+        <span class="sample-icon" aria-hidden="true">°C</span>
+        <span>
+          <strong>Room temperature forecast</strong>
+          <span class="sample-prompt">Will the demo room go above twenty-five degrees Celsius in the next hour?</span>
+        </span>
+        <span class="sample-action" aria-hidden="true">Use example <span>↗</span></span>
+      </button>
+    </div>
+  </main>
+
+  <template id="turn-template">
+    <article class="turn">
+      <p class="user-message"></p>
+      <div class="answer">
+        <div class="answer-header">
+          <span class="answer-mark" aria-hidden="true">A</span>
+          <strong>ANX</strong>
+          <span class="status" role="status"></span>
+        </div>
+        <div class="answer-body">
+          <p class="answer-message" aria-live="polite"></p>
+          <dl class="scenario-card" aria-label="Scenario card" hidden>
+            <div><dt>Room</dt><dd data-room></dd></div>
+            <div><dt>Forecast horizon</dt><dd data-horizon></dd></div>
+            <div><dt>Threshold</dt><dd data-threshold></dd></div>
+          </dl>
+          <details class="trace" open hidden>
+            <summary>Live calls and logs</summary>
+            <ol class="trace-list" aria-live="polite" aria-relevant="additions"></ol>
+          </details>
+          <section class="forecast" aria-label="Temperature forecast" hidden>
             <div class="metrics">
-              <div><span>Projected peak</span><strong id="peak"></strong></div>
-              <div><span>Threshold</span><strong id="result-threshold"></strong></div>
-              <div><span>ETN readings</span><strong id="readings"></strong></div>
+              <div><span>Forecast peak</span><strong data-peak></strong></div>
+              <div><span>Threshold</span><strong data-limit></strong></div>
+              <div><span>Synthetic readings</span><strong data-readings></strong></div>
             </div>
-            <canvas id="chart" role="img" aria-label="Recent indoor readings, forecast, and temperature threshold"></canvas>
+            <canvas class="chart" role="img" aria-label="Recent indoor readings, forecast, and threshold"></canvas>
             <div class="legend" aria-hidden="true">
               <span><i class="observed"></i>Observed</span>
               <span><i class="predicted"></i>Forecast</span>
@@ -81,24 +86,14 @@
               <summary>Forecast values</summary>
               <table>
                 <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Temperature (°C)</th></tr></thead>
-                <tbody id="forecast-values"></tbody>
+                <tbody class="forecast-values"></tbody>
               </table>
             </details>
-          </div>
-        </section>
-        <section class="card activity" aria-labelledby="activity-heading">
-          <div class="card-head">
-            <h2 id="activity-heading">Run trace</h2>
-            <a id="run-link" hidden>Run JSON ↗</a>
-          </div>
-          <ol id="trace">
-            <li>ANX accepts the scenario and prepares the workflow.</li>
-            <li>ANX requests ETN data and submits one ACP job.</li>
-            <li>ANX evaluates the returned forecast.</li>
-          </ol>
-        </section>
+          </section>
+          <p class="run-id" hidden></p>
+        </div>
       </div>
-    </div>
-  </main>
+    </article>
+  </template>
 </body>
 </html>

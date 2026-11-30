@@ -1,24 +1,27 @@
 """ANX Scenario Studio and the workflow for a room temperature forecast."""
 
 import asyncio
+import json
 import logging
 import os
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
+from time import monotonic
 from typing import Annotated
 from uuid import UUID, uuid4
 
 import httpx
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from pilot0.contracts import (
     ForecastJob, HISTORY_DAYS, History, INTERVAL, INTERVAL_MINUTES, Job,
-    Run, RunResult, Scenario,
+    Run, RunResult, Scenario, ScenarioPrompt,
 )
+from pilot0.prompts import PromptError, scenario_from_prompt
 from pilot0.runtime import Store, SubmissionConflict, fingerprint, require_token, token_headers
 
 log = logging.getLogger(__name__)
@@ -29,9 +32,11 @@ class WorkflowError(Exception):
     """An expected integration failure whose message can be shown to the caller."""
 
 
-def event(run, stage, message):
+def event(run, stage, message, call=None):
     run["stage"] = stage
-    run["events"].append({"at": datetime.now(UTC).isoformat(), "stage": stage, "message": message})
+    run["events"].append({
+        "at": datetime.now(UTC).isoformat(), "stage": stage, "message": message, "call": call,
+    })
 
 
 def create_app():
@@ -62,23 +67,41 @@ def create_app():
 
     @app.get("/", include_in_schema=False)
     def studio():
-        return FileResponse(WEB / "index.html")
+        return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
     @app.get("/healthz")
     def health():
         return {"status": "ok", "service": "anx"}
 
-    def update(run, stage, message):
-        event(run, stage, message)
+    def update(run, stage, message, call=None):
+        event(run, stage, message, call)
         store.save(run)
+
+    async def partner_call(run, client, service, stage, method, url, path, message, **kwargs):
+        query = str(httpx.QueryParams(kwargs.get("params")))
+        call = {"service": service, "method": method, "path": f"{path}?{query}" if query else path}
+        update(run, stage, message, call)
+        started = monotonic()
+        try:
+            response = await client.request(method, f"{url}{path}", **kwargs)
+        except httpx.RequestError:
+            update(run, stage, f"{service} could not be reached.", {
+                **call, "elapsed_ms": round((monotonic() - started) * 1000),
+            })
+            raise
+        update(run, stage, f"{service} replied.", {
+            **call, "status_code": response.status_code,
+            "elapsed_ms": round((monotonic() - started) * 1000),
+        })
+        return response
 
     async def orchestrate(run, scenario):
         run["status"] = "running"
         try:
             async with asyncio.timeout(40), httpx.AsyncClient(timeout=8, trust_env=False) as client:
-                update(run, "requesting_data", "Requested sensor history from ETN.")
-                response = await client.get(
-                    f"{etn_url}/api/v1/rooms/{scenario.room_id}/history",
+                response = await partner_call(
+                    run, client, "ETN", "requesting_data", "GET", etn_url,
+                    f"/api/v1/rooms/{scenario.room_id}/history", "Requesting sensor history from ETN.",
                     params={"days": HISTORY_DAYS},
                     headers=etn_headers,
                 )
@@ -92,9 +115,10 @@ def create_app():
                 request = ForecastJob(
                     run_id=run["id"], horizon_minutes=scenario.horizon_minutes, history=history
                 )
-                update(run, "submitting_job", f"Validated {len(history.readings):,} readings. Submitting one ACP job.")
-                response = await client.post(
-                    f"{acp_url}/api/v1/jobs", json=request.model_dump(mode="json"), headers=acp_headers
+                response = await partner_call(
+                    run, client, "ACP", "submitting_job", "POST", acp_url, "/api/v1/jobs",
+                    f"Validated {len(history.readings):,} readings. Submitting one ACP job.",
+                    json=request.model_dump(mode="json"), headers=acp_headers,
                 )
                 response.raise_for_status()
                 job = Job.model_validate(response.json())
@@ -105,7 +129,10 @@ def create_app():
 
                 while job.status in ("queued", "running"):
                     await asyncio.sleep(0.35)
-                    response = await client.get(f"{acp_url}/api/v1/jobs/{run['acp_job_id']}", headers=acp_headers)
+                    response = await partner_call(
+                        run, client, "ACP", "waiting_for_forecast", "GET", acp_url,
+                        f"/api/v1/jobs/{run['acp_job_id']}", "Checking ACP job status.", headers=acp_headers,
+                    )
                     response.raise_for_status()
                     job = Job.model_validate(response.json())
                     if job.run_id != request.run_id or str(job.id) != run["acp_job_id"]:
@@ -151,18 +178,12 @@ def create_app():
         run.update(status="failed", error=message)
         update(run, "failed", f"{failed_stage.replace('_', ' ').capitalize()}. {message}")
 
-    @app.post("/api/v1/runs", status_code=202, response_model=Run, dependencies=[auth])
-    def create_run(
-        scenario: Scenario,
-        background: BackgroundTasks,
-        response: Response,
-        idempotency_key: Annotated[str | None, Header(min_length=1, max_length=128)] = None,
-    ):
+    def submit(scenario, background, response, idempotency_key, message):
         run = {
             "id": str(uuid4()), "scenario": scenario.model_dump(mode="json"),
             "status": "queued", "events": [],
         }
-        event(run, "queued", "Scenario accepted. ANX selected the temperature forecasting workflow.")
+        event(run, "queued", message)
         try:
             run, created = store.submit(run, idempotency_key, fingerprint(scenario))
         except SubmissionConflict:
@@ -174,11 +195,68 @@ def create_app():
         response.headers["Location"] = f"/api/v1/runs/{run['id']}"
         return run
 
+    @app.post("/api/v1/runs", status_code=202, response_model=Run, dependencies=[auth])
+    def create_run(
+        scenario: Scenario,
+        background: BackgroundTasks,
+        response: Response,
+        idempotency_key: Annotated[str | None, Header(min_length=1, max_length=128)] = None,
+    ):
+        return submit(
+            scenario, background, response, idempotency_key,
+            "Scenario accepted. ANX selected the temperature forecasting workflow.",
+        )
+
+    @app.post("/api/v1/runs/from-prompt", status_code=202, response_model=Run, dependencies=[auth])
+    def create_prompt_run(
+        request: ScenarioPrompt,
+        background: BackgroundTasks,
+        response: Response,
+        idempotency_key: Annotated[str | None, Header(min_length=1, max_length=128)] = None,
+    ):
+        try:
+            scenario = scenario_from_prompt(request.prompt)
+        except PromptError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return submit(
+            scenario, background, response, idempotency_key,
+            "ANX extracted a scenario card and selected the temperature forecasting workflow.",
+        )
+
     @app.get("/api/v1/runs/{run_id}", response_model=Run, dependencies=[auth])
     def get_run(run_id: UUID):
         if run := store.get(run_id):
             return run
         raise HTTPException(404, "Run was not found.")
+
+    @app.get(
+        "/api/v1/runs/{run_id}/events", response_class=StreamingResponse, dependencies=[auth],
+        responses={200: {"content": {"text/event-stream": {}}}},
+    )
+    def stream_run(run_id: UUID):
+        initial = get_run(run_id)
+
+        async def snapshots():
+            run = initial
+            event_count = -1
+            deadline = monotonic() + 48
+            heartbeat = monotonic() + 10
+            while monotonic() < deadline and run:
+                if len(run["events"]) != event_count:
+                    event_count = len(run["events"])
+                    yield f"data: {Run.model_validate(run).model_dump_json()}\n\n"
+                if run["status"] in ("completed", "failed"):
+                    return
+                if monotonic() >= heartbeat:
+                    yield ": keep-alive\n\n"
+                    heartbeat = monotonic() + 10
+                await asyncio.sleep(0.12)
+                run = store.get(run_id)
+
+        return StreamingResponse(
+            snapshots(), media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
 
     return app
 
