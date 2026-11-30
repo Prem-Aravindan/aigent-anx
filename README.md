@@ -44,7 +44,9 @@ The version 1 types, units, and validation constraints are exposed at `/openapi.
 
 Set `ETN_BASE_URL` or `ACP_BASE_URL` on ANX to the partner service origin. Implement the corresponding HTTP routes from the table. ANX accepts 7–30 days of contiguous synthetic history from the ETN. ACP must return the original run ID, the same job ID on each status request, and one forecast point for each requested interval after the last reading.
 
-For a shared deployment, run the ANX API on a Python or container host with HTTPS, set `ANX_API_TOKEN`, and give authorized callers that token for the `Authorization: Bearer …` header. For authenticated partner endpoints, set `ANX_ETN_TOKEN` and `ANX_ACP_TOKEN` on ANX. The reference services read `ETN_API_TOKEN` and `ACP_API_TOKEN`. Keep these values in the hosting environment. The default local launcher binds to loopback. The web dashboard prompts for the ANX token if the API requires one.
+For a shared deployment, run the ANX API on a Python or container host with HTTPS, set `ANX_API_TOKEN`, and give authorized callers that token for the `Authorization: Bearer …` header. For authenticated partner endpoints, set `ANX_ETN_TOKEN` and `ANX_ACP_TOKEN` on ANX. The reference services read `ETN_API_TOKEN` and `ACP_API_TOKEN`. Keep these values in the hosting environment. The default local launcher binds to loopback.
+
+Over HTTPS, Scenario Studio asks for the token once per browser, then uses a signed, host-only session cookie for up to 30 days. **Sign out** removes the cookie from that browser. Changing `ANX_API_TOKEN` invalidates earlier browser sessions. To authorize a partner script, send the bearer token on every request.
 
 Use one process per ANX or ACP database. SQLite retains run and job records. Set `ANX_DB_PATH` or `ACP_DB_PATH` to persistent volumes on a backend host. Interrupted work is marked failed at restart so a caller can submit a new run.
 

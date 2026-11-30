@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ANX Scenario Studio</title>
-  <link rel="stylesheet" href="/assets/studio.css?v=2">
-  <script src="/assets/studio.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/studio.css?v=3">
+  <script src="/assets/studio.js?v=3" defer></script>
 </head>
 <body>
   <header class="top">
@@ -14,6 +14,7 @@
       <nav aria-label="Studio">
         <button id="new-session" class="nav-button" type="button" hidden>New session</button>
         <a class="api-link" href="/docs">API reference</a>
+        <button id="sign-out" class="nav-button" type="button" hidden>Sign out</button>
       </nav>
     </div>
   </header>
@@ -26,13 +27,15 @@
     <section id="conversation" class="conversation" aria-label="Scenario conversation" hidden></section>
 
     <div class="compose-area">
+      <p id="access-feedback" class="access-feedback" role="status" hidden></p>
       <form id="scenario-form" class="composer">
         <label class="sr-only" for="scenario-prompt">Describe a scenario</label>
         <textarea id="scenario-prompt" name="prompt" rows="2" maxlength="600" required
           placeholder="What would you like ANX to run?"></textarea>
         <div id="token-field" class="token-field" hidden>
           <label for="api-token">ANX access token</label>
-          <input id="api-token" type="password" autocomplete="off" spellcheck="false">
+          <input id="api-token" type="password" autocomplete="off" spellcheck="false" aria-describedby="session-help">
+          <p id="session-help">This browser stays signed in for up to 30 days.</p>
         </div>
         <div class="compose-actions">
           <button id="send" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>

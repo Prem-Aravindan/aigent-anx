@@ -99,6 +99,8 @@ button { cursor: pointer; }
 .token-field { margin: 8px 5px 12px; }
 .token-field label { display: block; margin: 0 0 6px; font-size: .84rem; font-weight: 650; }
 .token-field input { width: min(100%, 320px); min-height: 36px; padding: 7px 9px; border: 1px solid #b6c8dc; border-radius: 7px; }
+.token-field p { margin: 5px 0 0; color: var(--muted); font-size: .79rem; }
+.access-feedback { margin: 0 0 8px; color: #922f21; font-size: .86rem; }
 .sample {
   display: flex;
   align-items: center;

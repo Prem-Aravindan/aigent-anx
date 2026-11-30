@@ -12,11 +12,13 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 import httpx
-from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Request, Response, Security
 from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
+from pilot0.browser_session import BrowserSession, require_same_origin
 from pilot0.contracts import (
     ForecastJob, HISTORY_DAYS, History, INTERVAL, INTERVAL_MINUTES, Job,
     Run, RunResult, Scenario, ScenarioPrompt,
@@ -26,6 +28,7 @@ from pilot0.runtime import Store, SubmissionConflict, fingerprint, require_token
 
 log = logging.getLogger(__name__)
 WEB = Path(__file__).with_name("web")
+BEARER = HTTPBearer(auto_error=False)
 
 
 class WorkflowError(Exception):
@@ -41,7 +44,8 @@ def event(run, stage, message, call=None):
 
 def create_app():
     store = Store(os.environ.get("ANX_DB_PATH", ".pilot0/anx.sqlite3"))
-    auth = Depends(require_token("ANX_API_TOKEN"))
+    require_bearer = require_token("ANX_API_TOKEN")
+    browser_session = BrowserSession(os.environ.get("ANX_API_TOKEN"))
     etn_url = os.environ.get("ETN_BASE_URL", "http://127.0.0.1:8001").rstrip("/")
     acp_url = os.environ.get("ACP_BASE_URL", "http://127.0.0.1:8002").rstrip("/")
     etn_headers = token_headers("ANX_ETN_TOKEN")
@@ -65,6 +69,19 @@ def create_app():
     )
     app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 
+    def authorize(
+        request: Request, response: Response,
+        credentials: HTTPAuthorizationCredentials | None = Security(BEARER),
+    ):
+        response.headers["Cache-Control"] = "no-store"
+        if "authorization" not in request.headers and browser_session.active(request):
+            if request.method not in ("GET", "HEAD"):
+                require_same_origin(request)
+            return
+        require_bearer(credentials)
+
+    auth = Depends(authorize)
+
     @app.get("/", include_in_schema=False)
     def studio():
         return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
@@ -72,6 +89,23 @@ def create_app():
     @app.get("/healthz")
     def health():
         return {"status": "ok", "service": "anx"}
+
+    @app.get("/api/v1/session", include_in_schema=False)
+    def session_state(request: Request, response: Response):
+        response.headers["Cache-Control"] = "no-store"
+        return {"active": browser_session.active(request)}
+
+    @app.post("/api/v1/session", status_code=204, include_in_schema=False, dependencies=[Depends(require_bearer)])
+    def start_browser_session(request: Request, response: Response):
+        require_same_origin(request)
+        response.headers["Cache-Control"] = "no-store"
+        browser_session.remember(response)
+
+    @app.delete("/api/v1/session", status_code=204, include_in_schema=False)
+    def end_browser_session(request: Request, response: Response):
+        require_same_origin(request)
+        response.headers["Cache-Control"] = "no-store"
+        browser_session.forget(response)
 
     def update(run, stage, message, call=None):
         event(run, stage, message, call)
@@ -255,7 +289,7 @@ def create_app():
 
         return StreamingResponse(
             snapshots(), media_type="text/event-stream",
-            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+            headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
         )
 
     return app

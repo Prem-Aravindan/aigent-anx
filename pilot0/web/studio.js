@@ -8,6 +8,7 @@ const sample = byId("sample");
 const token = byId("api-token");
 const conversation = byId("conversation");
 const newSession = byId("new-session");
+const signOut = byId("sign-out");
 const clock = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC",
 });
@@ -26,9 +27,7 @@ class RequestError extends Error {
 }
 
 async function request(url, options = {}, timeout = 10000) {
-  const headers = new Headers(options.headers);
-  if (token.value.trim()) headers.set("Authorization", "Bearer " + token.value.trim());
-  const response = await fetch(url, { ...options, headers, signal: AbortSignal.timeout(timeout) });
+  const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeout) });
   if (response.status === 401) {
     throw new RequestError(401, "Enter the ANX access token below and send the scenario again.");
   }
@@ -41,10 +40,34 @@ async function request(url, options = {}, timeout = 10000) {
   return response;
 }
 
+async function rememberBrowser() {
+  const enteredToken = token.value.trim();
+  if (!enteredToken) return;
+  try {
+    await request("/api/v1/session", {
+      method: "POST", headers: { Authorization: "Bearer " + enteredToken },
+    });
+  } finally {
+    token.value = "";
+  }
+  byId("token-field").hidden = true;
+  signOut.hidden = false;
+}
+
+async function restoreBrowserSession() {
+  try {
+    const { active } = await (await request("/api/v1/session")).json();
+    if (active) signOut.hidden = false;
+  } catch {
+    // If the server is temporarily unavailable, the next Send can retry.
+  }
+}
+
 function updateComposer() {
   send.disabled = busy || !promptInput.value.trim();
   sample.disabled = busy;
   newSession.disabled = busy;
+  signOut.disabled = busy;
 }
 
 function followLatest() {
@@ -199,6 +222,22 @@ promptInput.addEventListener("keydown", (event) => {
   event.preventDefault();
   if (!send.disabled) form.requestSubmit();
 });
+signOut.addEventListener("click", async () => {
+  busy = true;
+  updateComposer();
+  const feedback = byId("access-feedback");
+  try {
+    await request("/api/v1/session", { method: "DELETE" });
+    window.location.reload();
+  } catch {
+    feedback.textContent = "Sign-out failed. Please try again.";
+    feedback.hidden = false;
+  } finally {
+    busy = false;
+    updateComposer();
+  }
+});
+restoreBrowserSession();
 newSession.addEventListener("click", () => {
   charts.disconnect();
   retry = undefined;
@@ -226,6 +265,7 @@ form.addEventListener("submit", async (event) => {
   updateComposer();
   showState(attempt.turn, "queued", "Reading your scenario…", false, "Preparing");
   try {
+    await rememberBrowser();
     const response = await request("/api/v1/runs/from-prompt", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.key },
@@ -241,6 +281,7 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     if (error instanceof RequestError && error.status === 401) {
       byId("token-field").hidden = false;
+      signOut.hidden = true;
       token.focus();
     } else if (error instanceof RequestError && error.status < 500) {
       retry = undefined;
