@@ -1,3 +1,16 @@
+n the Codespace, open Ports, right-click 8000, and choose Port Visibility → Public. Then share these two links.
+Link	What partners can do
+Scenario Studio	- https://miniature-space-acorn-qrqv46vg5j4h4wq6-8000.app.github.dev/
+Enter the ANX demo token, click the temperature example, and press Send to watch the live ETN and ACP calls.
+
+ANX API reference	- https://miniature-space-acorn-qrqv46vg5j4h4wq6-8000.app.github.dev/docs
+Read the docs without a token. To run an API test, use Authorize with the demo token and try POST /api/v1/runs.
+
+
+Share the demo token privately with testers. Port 8000 is enough for the end-to-end demo because ANX calls ETN and ACP inside the Codespace.
+
+For partners building ETN or ACP, also share the partner integration guide. The live Swagger page documents ANX. The guide describes the endpoints that ETN and ACP need to implement. Partners will need read access to the private repo or a copy of the guide. When their components are ready, they can send you their service URLs so ANX can run the same scenario against them.
+
 # AIGENT Nexus
 
 ANX starts and manages a room temperature forecast from a Scenario Card. The dashboard and the versioned HTTP API use the same workflow. This pre-pilot uses synthetic data to exercise the interfaces before integrating partner technologies for Month 6.
