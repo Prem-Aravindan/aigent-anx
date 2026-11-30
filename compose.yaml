@@ -19,6 +19,7 @@ services:
     command: ["python", "-m", "uvicorn", "pilot0.etn:app", "--host", "0.0.0.0", "--port", "8001"]
     environment:
       ETN_API_TOKEN: ${ETN_API_TOKEN:-}
+      ETN_INTERVAL_MINUTES: ${ETN_INTERVAL_MINUTES:-15}
     ports:
       - "127.0.0.1:8001:8001"
   acp:

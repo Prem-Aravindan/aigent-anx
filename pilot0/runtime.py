@@ -16,8 +16,13 @@ class SubmissionConflict(Exception):
     """A caller reused a request key for a different payload."""
 
 
-def fingerprint(model):
-    body = json.dumps(model.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+def fingerprint(model, *, added_defaults=()):
+    # Preserve stored request signatures when optional fields are added.
+    omit = {
+        name for name in added_defaults
+        if getattr(model, name) == type(model).model_fields[name].default
+    }
+    body = json.dumps(model.model_dump(mode="json", exclude=omit), sort_keys=True, separators=(",", ":"))
     return sha256(body.encode()).hexdigest()
 
 

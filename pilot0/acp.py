@@ -8,7 +8,7 @@ from uuid import UUID, uuid4
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Response
 
 from pilot0.contracts import ForecastJob, Job
-from pilot0.forecast import fit_forecast
+from pilot0.forecast import ForecastInputError, fit_forecast
 from pilot0.runtime import Store, SubmissionConflict, fingerprint, require_token
 
 log = logging.getLogger(__name__)
@@ -37,6 +37,8 @@ def create_app():
         try:
             result = fit_forecast(request)
             store.save({**job, "status": "completed", "result": result.model_dump(mode="json")})
+        except ForecastInputError as exc:
+            store.save({**job, "status": "failed", "error": str(exc)})
         except Exception:
             log.exception("ACP job %s failed", job["id"])
             store.save({**job, "status": "failed", "error": "The forecast job failed."})
@@ -45,7 +47,9 @@ def create_app():
     def create_job(request: ForecastJob, background: BackgroundTasks, response: Response):
         job = {"id": str(uuid4()), "run_id": str(request.run_id), "status": "queued"}
         try:
-            job, created = store.submit(job, str(request.run_id), fingerprint(request))
+            job, created = store.submit(
+                job, str(request.run_id), fingerprint(request, added_defaults=("forecast_interval_minutes",))
+            )
         except SubmissionConflict:
             raise HTTPException(409, "A job already exists for this run ID with different inputs.") from None
         if created:

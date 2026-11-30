@@ -20,7 +20,7 @@ from pydantic import ValidationError
 
 from pilot0.browser_session import BrowserSession, require_same_origin
 from pilot0.contracts import (
-    ForecastJob, HISTORY_DAYS, History, INTERVAL, INTERVAL_MINUTES, Job,
+    ForecastJob, History, Job,
     Run, RunResult, Scenario, ScenarioPrompt,
 )
 from pilot0.prompts import PromptError, scenario_from_prompt
@@ -136,7 +136,7 @@ def create_app():
                 response = await partner_call(
                     run, client, "ETN", "requesting_data", "GET", etn_url,
                     f"/api/v1/rooms/{scenario.room_id}/history", "Requesting sensor history from ETN.",
-                    params={"days": HISTORY_DAYS},
+                    params={"days": scenario.history_days},
                     headers=etn_headers,
                 )
                 if response.status_code == 404:
@@ -147,11 +147,19 @@ def create_app():
                     raise WorkflowError("ETN returned data for a different room.")
 
                 request = ForecastJob(
-                    run_id=run["id"], horizon_minutes=scenario.horizon_minutes, history=history
+                    run_id=run["id"],
+                    horizon_minutes=scenario.horizon_minutes,
+                    forecast_interval_minutes=scenario.forecast_interval_minutes,
+                    history=history,
+                )
+                cadence = (
+                    f" at {history.interval_minutes}-minute intervals"
+                    if history.interval_minutes is not None else ""
                 )
                 response = await partner_call(
                     run, client, "ACP", "submitting_job", "POST", acp_url, "/api/v1/jobs",
-                    f"Validated {len(history.readings):,} readings. Submitting one ACP job.",
+                    f"Validated {len(history.readings):,} readings{cadence}. "
+                    f"Submitting one ACP job with {request.forecast_interval_minutes}-minute forecast points.",
                     json=request.model_dump(mode="json"), headers=acp_headers,
                 )
                 response.raise_for_status()
@@ -176,10 +184,7 @@ def create_app():
                     raise WorkflowError("ACP reported a failed forecast job.")
                 if not job.result:
                     raise WorkflowError("ACP completed without a forecast.")
-                expected = [
-                    history.readings[-1].at + (index + 1) * INTERVAL
-                    for index in range(scenario.horizon_minutes // INTERVAL_MINUTES)
-                ]
+                expected = request.forecast_times(history.readings[-1].at)
                 if [point.at for point in job.result.points] != expected:
                     raise WorkflowError("ACP returned forecast timestamps that do not match the scenario.")
 
@@ -187,6 +192,7 @@ def create_app():
                 result = RunResult(
                     dataset_id=history.dataset_id,
                     reading_count=len(history.readings),
+                    history_interval_minutes=history.interval_minutes,
                     recent_observations=history.readings[-12:],
                     forecast=job.result,
                     peak_c=peak,
@@ -219,7 +225,9 @@ def create_app():
         }
         event(run, "queued", message)
         try:
-            run, created = store.submit(run, idempotency_key, fingerprint(scenario))
+            run, created = store.submit(
+                run, idempotency_key, fingerprint(scenario, added_defaults=("forecast_interval_minutes", "history_days"))
+            )
         except SubmissionConflict:
             raise HTTPException(409, "This idempotency key is already used for a different scenario.") from None
         if created:

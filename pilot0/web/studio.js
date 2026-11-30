@@ -300,6 +300,7 @@ function drawChart(canvas, run) {
   const { result, scenario: current } = run;
   const history = result.recent_observations.map((point) => ({ at: point.at, temperature_c: point.indoor_c }));
   const points = [...history, ...result.forecast.points];
+  const times = points.map((point) => Date.parse(point.at));
   const temperatures = points.map((p) => p.temperature_c);
   const min = Math.floor(Math.min(current.threshold_c, ...temperatures)) - 1;
   const max = Math.ceil(Math.max(current.threshold_c, ...temperatures)) + 1;
@@ -313,7 +314,7 @@ function drawChart(canvas, run) {
   const right = bounds.width - 12;
   const top = 14;
   const bottom = bounds.height - 27;
-  const x = (index) => left + (index / (points.length - 1)) * (right - left);
+  const x = (index) => left + ((times[index] - times[0]) / (times.at(-1) - times[0])) * (right - left);
   const y = (value) => bottom - ((value - min) / (max - min)) * (bottom - top);
 
   function line(coords, color, width = 1) {
@@ -349,8 +350,10 @@ function drawChart(canvas, run) {
   context.fillStyle = "#526780";
   context.textAlign = "left";
   context.fillText(clock.format(new Date(points[0].at)), left, bottom + 18);
-  context.textAlign = "center";
-  context.fillText(clock.format(new Date(points[split].at)), x(split), bottom + 18);
+  if (x(split) - left > 60 && right - x(split) > 60) {
+    context.textAlign = "center";
+    context.fillText(clock.format(new Date(points[split].at)), x(split), bottom + 18);
+  }
   context.textAlign = "right";
   context.fillText(clock.format(new Date(points.at(-1).at)), right, bottom + 18);
 }

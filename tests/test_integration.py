@@ -7,6 +7,7 @@ import tempfile
 import time
 import unittest
 from contextlib import ExitStack
+from datetime import datetime, timedelta
 from uuid import uuid4
 
 import httpx
@@ -44,15 +45,16 @@ class IntegrationTests(unittest.TestCase):
             "ACP_BASE_URL": cls.urls["acp"],
             "ANX_API_TOKEN": "",
             "ETN_API_TOKEN": "",
+            "ETN_INTERVAL_MINUTES": "15",
             "ACP_API_TOKEN": "",
             "ANX_ETN_TOKEN": "",
             "ANX_ACP_TOKEN": "",
         }
-        for service, url in cls.urls.items():
+        def launch(service, url, settings):
             process = subprocess.Popen(
                 [sys.executable, "-m", "uvicorn", f"pilot0.{service}:app",
                  "--port", url.rsplit(":", 1)[1], "--log-level", "warning"],
-                env=env,
+                env=settings,
             )
             stack.callback(stop_process, process)
             deadline = time.monotonic() + 10
@@ -67,16 +69,25 @@ class IntegrationTests(unittest.TestCase):
             else:
                 raise RuntimeError(f"{service} did not start.")
 
-    def create_run(self, payload, key):
+        for service, url in cls.urls.items():
+            launch(service, url, env)
+        cls.dense_etn_url = f"http://127.0.0.1:{open_port()}"
+        cls.dense_anx_url = f"http://127.0.0.1:{open_port()}"
+        launch("etn", cls.dense_etn_url, {**env, "ETN_INTERVAL_MINUTES": "5"})
+        launch("anx", cls.dense_anx_url, {
+            **env, "ETN_BASE_URL": cls.dense_etn_url, "ANX_DB_PATH": f"{folder}/dense-anx.sqlite3",
+        })
+
+    def create_run(self, payload, key, *, anx_url=None):
         return self.client.post(
-            self.urls["anx"] + "/api/v1/runs",
+            (anx_url or self.urls["anx"]) + "/api/v1/runs",
             json=payload,
             headers={"Idempotency-Key": key},
         )
 
-    def finished(self, response):
+    def finished(self, response, *, anx_url=None):
         self.assertEqual(response.status_code, 202, response.text)
-        url = self.urls["anx"] + response.headers["Location"]
+        url = (anx_url or self.urls["anx"]) + response.headers["Location"]
         deadline = time.monotonic() + 10
         while time.monotonic() < deadline:
             run = self.client.get(url).raise_for_status().json()
@@ -93,6 +104,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(result["reading_count"], 2880)
         self.assertEqual(len(result["forecast"]["points"]), 4)
         self.assertEqual(result["forecast"]["training_windows"], 2869)
+        self.assertEqual(result["peak_c"], 28.89)
         self.assertEqual(result["exceeds_threshold"], result["peak_c"] > 25)
         self.assertEqual(
             list(dict.fromkeys(event["stage"] for event in run["events"])),
@@ -108,6 +120,51 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(repeat.json()["acp_job_id"], run["acp_job_id"])
         self.assertEqual(self.create_run({"threshold_c": 24}, key).status_code, 409)
 
+    def test_etn_sampling_and_acp_forecast_intervals_are_independent(self):
+        response = self.create_run(
+            {"history_days": 7, "forecast_interval_minutes": 10, "horizon_minutes": 60},
+            str(uuid4()), anx_url=self.dense_anx_url,
+        )
+        run = self.finished(response, anx_url=self.dense_anx_url)
+        self.assertEqual(run["status"], "completed", run)
+        result = run["result"]
+        self.assertEqual(result["history_interval_minutes"], 5)
+        self.assertEqual(result["reading_count"], 2016)
+        last = datetime.fromisoformat(result["recent_observations"][-1]["at"])
+        self.assertEqual(
+            [datetime.fromisoformat(point["at"]) for point in result["forecast"]["points"]],
+            [last + timedelta(minutes=step) for step in range(10, 61, 10)],
+        )
+        calls = [
+            entry["call"] for entry in run["events"]
+            if entry["call"] and entry["call"]["elapsed_ms"] is None
+        ]
+        self.assertTrue(calls[0]["path"].endswith("?days=7"))
+        self.assertEqual(sum(call["method"] == "POST" for call in calls), 1)
+
+    def test_acp_accepts_ordered_irregular_history(self):
+        dataset = self.client.get(
+            self.dense_etn_url + "/api/v1/rooms/demo-room/history", params={"days": 1},
+        ).raise_for_status().json()
+        del dataset["readings"][-5]
+        payload = {
+            "run_id": str(uuid4()), "horizon_minutes": 60, "forecast_interval_minutes": 10,
+            "history": dataset,
+        }
+        endpoint = self.urls["acp"] + "/api/v1/jobs"
+        self.assertEqual(self.client.post(endpoint, json=payload).status_code, 422)
+        del dataset["interval_minutes"]
+        response = self.client.post(endpoint, json=payload)
+        self.assertEqual(response.status_code, 202, response.text)
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline:
+            job = self.client.get(self.urls["acp"] + response.headers["Location"]).raise_for_status().json()
+            if job["status"] in ("completed", "failed"):
+                break
+            time.sleep(0.1)
+        self.assertEqual(job["status"], "completed", job)
+        self.assertEqual(len(job["result"]["points"]), 6)
+
     def test_unknown_room_stops_before_acp(self):
         run = self.finished(self.create_run({"room_id": "unknown"}, str(uuid4())))
         self.assertEqual(run["status"], "failed")
@@ -118,6 +175,7 @@ class IntegrationTests(unittest.TestCase):
         for url in self.urls.values():
             self.assertTrue(self.client.get(url + "/openapi.json").is_success)
         self.assertEqual(self.create_run({"horizon_minutes": 50}, str(uuid4())).status_code, 422)
+        self.assertEqual(self.create_run({"forecast_interval_minutes": 7}, str(uuid4())).status_code, 422)
 
     def test_temperature_prompt_and_live_call_trace(self):
         response = self.client.post(

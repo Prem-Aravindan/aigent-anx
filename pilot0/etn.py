@@ -1,12 +1,19 @@
 """Reference ETN. A partner can implement the same read-only API."""
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+import os
+from typing import Annotated
 
-from pilot0.contracts import HISTORY_DAYS, MIN_HISTORY, History, RoomId, SAMPLES_PER_DAY
+from fastapi import Depends, FastAPI, HTTPException, Query
+from pydantic import TypeAdapter
+
+from pilot0.contracts import DEFAULT_INTERVAL_MINUTES, HISTORY_DAYS, MINUTES_PER_DAY, History, RoomId, SampleInterval
 from pilot0.runtime import require_token
 from pilot0.synthetic import ROOM, history
 
 app = FastAPI(title="Reference ETN", version="1.0.0")
+sample_interval = TypeAdapter(SampleInterval).validate_python(
+    os.environ.get("ETN_INTERVAL_MINUTES", str(DEFAULT_INTERVAL_MINUTES))
+)
 
 
 @app.get("/healthz")
@@ -20,9 +27,12 @@ def health():
     dependencies=[Depends(require_token("ETN_API_TOKEN"))],
 )
 def read_history(
-    room_id: RoomId, days: int = Query(default=HISTORY_DAYS, ge=MIN_HISTORY // SAMPLES_PER_DAY, le=HISTORY_DAYS)
+    room_id: RoomId, days: Annotated[int, Query(ge=1, le=HISTORY_DAYS)] = HISTORY_DAYS
 ):
     if room_id != ROOM:
         raise HTTPException(404, "Room was not found on this ETN.")
-    dataset = history()
-    return dataset.model_copy(update={"readings": dataset.readings[-days * SAMPLES_PER_DAY:]})
+    count = (days * MINUTES_PER_DAY + sample_interval - 1) // sample_interval
+    if count < 2:
+        raise HTTPException(422, "Request a longer window for this ETN sampling interval.")
+    dataset = history(sample_interval)
+    return dataset.model_copy(update={"readings": dataset.readings[-count:]})

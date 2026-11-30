@@ -1,18 +1,50 @@
 """Fit an autoregressive ridge model once and forecast all requested lead times."""
 
 import math
+from datetime import timedelta
 
 import numpy as np
 
-from pilot0.contracts import Forecast, ForecastJob, ForecastPoint, INTERVAL, INTERVAL_MINUTES
+from pilot0.contracts import Forecast, ForecastJob, ForecastPoint, Reading
 
 LOOKBACK = 8
 RIDGE_ALPHA = 2.0
 
 
+class ForecastInputError(ValueError):
+    """The reference model cannot train at the requested resolution."""
+
+
+def training_readings(request: ForecastJob) -> list[Reading]:
+    history = request.history
+    if history.interval_minutes == request.forecast_interval_minutes:
+        return history.readings
+
+    last = history.readings[-1].at
+    seconds = request.forecast_interval_minutes * 60
+    offsets = np.array([(point.at - last).total_seconds() for point in history.readings])
+    # Use the latest segment with observations close enough to interpolate.
+    gaps = np.flatnonzero(np.diff(offsets) > seconds)
+    start = gaps[-1] + 1 if gaps.size else 0
+    intervals = int(-offsets[start] // seconds)
+    grid = np.arange(-intervals, 1) * seconds
+    indoor = np.interp(grid, offsets, [point.indoor_c for point in history.readings])
+    outdoor = np.interp(grid, offsets, [point.outdoor_c for point in history.readings])
+    return [
+        Reading(at=last + timedelta(seconds=float(offset)), indoor_c=inside, outdoor_c=outside)
+        for offset, inside, outside in zip(grid, indoor, outdoor)
+    ]
+
+
 def fit_forecast(request: ForecastJob) -> Forecast:
-    readings = request.history.readings
-    steps = request.horizon_minutes // INTERVAL_MINUTES
+    readings = training_readings(request)
+    steps = request.forecast_steps
+    if len(readings) < LOOKBACK + steps:
+        raise ForecastInputError(
+            f"The reference ACP needs {LOOKBACK + steps} consecutive training samples at "
+            f"{request.forecast_interval_minutes}-minute resolution. Request a longer history, "
+            "use a coarser forecast interval, or supply denser ETN data."
+        )
 
     def features(end):
         window = readings[end - LOOKBACK + 1:end + 1]
@@ -46,7 +78,7 @@ def fit_forecast(request: ForecastJob) -> Forecast:
         model="autoregressive-ridge-v1",
         training_windows=len(inputs),
         points=[
-            ForecastPoint(at=readings[-1].at + step * INTERVAL, temperature_c=round(float(value), 2))
-            for step, value in enumerate(prediction, start=1)
+            ForecastPoint(at=at, temperature_c=round(float(value), 2))
+            for at, value in zip(request.forecast_times(readings[-1].at), prediction)
         ],
     )
