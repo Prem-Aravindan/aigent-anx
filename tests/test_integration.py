@@ -27,7 +27,7 @@ def stop_process(process):
             process.wait()
 
 
-class IntegrationTests(unittest.TestCase):
+class ServiceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         stack = ExitStack()
@@ -35,10 +35,12 @@ class IntegrationTests(unittest.TestCase):
         folder = stack.enter_context(tempfile.TemporaryDirectory())
         cls.client = stack.enter_context(httpx.Client(timeout=4, trust_env=False))
         cls.urls = {service: f"http://127.0.0.1:{open_port()}" for service in ("etn", "acp", "anx")}
+        cls.acp_database = f"{folder}/acp.sqlite3"
         env = {
             **os.environ,
             "ANX_DB_PATH": f"{folder}/anx.sqlite3",
-            "ACP_DB_PATH": f"{folder}/acp.sqlite3",
+            "ACP_DB_PATH": cls.acp_database,
+            "ANX_EXPERIMENT_DB_PATH": f"{folder}/experimental.sqlite3",
             "ETN_BASE_URL": cls.urls["etn"],
             "ACP_BASE_URL": cls.urls["acp"],
             "ANX_API_TOKEN": "",
@@ -84,6 +86,8 @@ class IntegrationTests(unittest.TestCase):
             time.sleep(0.1)
         self.fail("Run did not reach a terminal status.")
 
+
+class IntegrationTests(ServiceTests):
     def test_forecast_and_repeat_submission(self):
         key = str(uuid4())
         run = self.finished(self.create_run({}, key))
