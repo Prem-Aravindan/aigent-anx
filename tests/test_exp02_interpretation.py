@@ -57,3 +57,27 @@ class GroundingTests(unittest.TestCase):
         evidence = {"gene": "CYP2C9", "sample_id": "demo-pgx-01", "diplotype": "*3/*1"}
         self.assertFalse(ground("Check CYP2C9 *3/*1 for demo-pgx-01.", card, evidence)["errors"])
         self.assertIn("diplotype", ground("Check CYP2C9 *3/*7 for demo-pgx-01.", card, evidence)["errors"])
+
+    def test_exp01_seven_case_regressions(self):
+        from pilot0.stage2.benchmark_cases import CASES
+        from pilot0.stage2.exp02_interpretation import parameter_sources
+
+        for case_id in ("L1-01", "L1-02", "L1-04", "H2-04", "H2-05", "missing-01", "missing-02"):
+            with self.subTest(case_id=case_id):
+                case = CASES[case_id]
+                prompt = case["prompt"]
+                card = case["card"]
+                if card:
+                    sources = parameter_sources(prompt, card["scenario_id"])
+                    proposal = {"status": "ready", "card": card,
+                                "evidence": {name: spans[0][0] for name, spans in sources.items()}}
+                elif case_id == "missing-01":
+                    proposal = {"status": "needs_clarification", "fields": ["threshold_c"]}
+                else:
+                    # Repeat the model's actual false-ready 15-minute proposal.
+                    outcome = self.temperature(prompt, 15, "15 minutes")
+                    self.assertEqual(outcome["status"], "needs_clarification")
+                    self.assertIn("horizon_minutes", outcome["fields"])
+                    continue
+                outcome = assess("E1", prompt, [{"finish_reason": "stop", "text": json.dumps(proposal)}])
+                self.assertEqual(outcome["status"], case["status"])

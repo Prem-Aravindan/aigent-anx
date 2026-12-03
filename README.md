@@ -100,3 +100,7 @@ python -m pilot0.stage2.benchmark score \
 ```
 
 The score compares structured ANX runs with direct scientific references, measures raw and validated model outputs separately, and executes proposals that match the gold cards for complete cases. It scores false-ready outputs on negative cases without submitting them. Interpretation runs offline with the checkpoint's chat template and no permanent service. See [Stage 2 progress](progress.md) for measured results and scientific references.
+
+## Stage 2 Experiment 02
+
+The offline comparison runs the original, grounded single-pass, and two-stage Scenario Card interpreters against separate regression and held-out datasets. Its isolated scorer tests each candidate at the actual ANX authorization and dispatch boundary and verifies scientific outputs against frozen references. See [Experiment 02 reproduction and results](results/EXP-002_interpretation_optimization/README.md) and the [experiment index](results/experiment_index.csv).

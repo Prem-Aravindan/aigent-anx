@@ -1,0 +1,233 @@
+{
+  "experiment_id": "EXP-002",
+  "run_id": "20261203_165239_2707756",
+  "branch": "feat/multidomain-scenario-compiler",
+  "git_commit": "d035ceac56814eb4f1ed06410eaccc0e0c15d736",
+  "start_at": "2026-12-03T16:52:40+01:00",
+  "slurm_job_id": "2707756",
+  "dataset_sha256": {
+    "regression_v1": "e077ddf58a09ba20e27873840bd599145807e8a3b50cd316b12b8e11402fe0bc",
+    "heldout_v1": "3d6fd6c40f496d719ab00c48a1ee0834fe535974b097f2bd118d513655527539"
+  },
+  "reference_sha256": "7b6a19e33a3a4404531e0a367ba5e1d9f9865277d25d99784971048b2064161c",
+  "prompt_versions": {
+    "E0": "stage2-card-v1",
+    "E1": "stage2-grounded-v1",
+    "E2": "stage2-decomposed-v1"
+  },
+  "prompts_sha256": {
+    "E0": {
+      "single": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac"
+    },
+    "E1": {
+      "single": "4c546e7c0a12ab998d8eec97f5d65cf0e0def2024592cdb0f08bfdf23a9df925"
+    },
+    "E2": {
+      "recognition": "7ed36ddae18ce051cf2a6271321320e6bac63025e3b26e4d16ea20280e7f83d2",
+      "room_temperature_forecast": "8dd3e8f9bfcd399954043f1716f4434330a9565e9d650a6b31ec19b601686ef7",
+      "heart_rate_from_beats": "d97834eb5a097f829039f6b704fe18083310b41908a0e9dc4a0df67b0075f0f5",
+      "cyp2c9_phenotype": "42db37eb6d0ba3e2d3c3701bd39f2f0972804cdc64f105f79428664265189402"
+    }
+  },
+  "code_sha256": {
+    "pilot0/stage2/exp02_dispatch.py": "a4f231ec14e216f1f622a1a685c5eb0fdb29a0d3ca05f7a0a28b0890e080cb01",
+    "pilot0/stage2/exp02_generate.py": "3fb3de480e70637c8a953ae1f8f834a3c51a6f447728aaa34993a570e40496f4",
+    "pilot0/stage2/exp02_interpretation.py": "3cf53c617fe5d48e622de6aea8f5bfee00cfcc61f6a14ab350a620c50fdd761c",
+    "pilot0/stage2/exp02_metrics.py": "6c5ea73aeaf2486dc19e3b560961bdde80a88792f5bb3df7dc869a5d82db69e3",
+    "pilot0/stage2/exp02_references.py": "4d937608c85dd1a6a533b6f6e85172dadafb03b54ba543615391b85535e172f2"
+  },
+  "scientific_registry": {
+    "room_temperature_forecast": {
+      "model_version": "autoregressive-ridge-v1",
+      "workflow": [
+        "etn_history",
+        "acp_forecast",
+        "anx_threshold"
+      ],
+      "placement": "acp",
+      "data_scope": "synthetic-temperature-v1"
+    },
+    "heart_rate_from_beats": {
+      "model_version": "mean-rr-v1",
+      "workflow": [
+        "etn_mean_rr"
+      ],
+      "placement": "etn",
+      "data_scope": "synthetic-demo-heart-01"
+    },
+    "cyp2c9_phenotype": {
+      "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+      "workflow": [
+        "etn_cyp2c9_annotation"
+      ],
+      "placement": "etn",
+      "data_scope": "synthetic-demo-pgx-01"
+    }
+  },
+  "dependencies": {
+    "fastapi": "0.136.3",
+    "httpx": "0.28.1",
+    "numpy": "2.3.5",
+    "pydantic": "2.14.3",
+    "vllm": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2"
+  },
+  "repetitions": 3,
+  "expected_attempts": {
+    "E0": 234,
+    "E1": 234,
+    "E2": 234
+  },
+  "recorded_attempts": {
+    "E0": 234,
+    "E1": 234,
+    "E2": 234
+  },
+  "seed": 42,
+  "warnings": [
+    "Single warm engine shared across sequential approaches. Prefix cache state can affect timings.",
+    "Token totals cover successfully returned model stages.",
+    "FlashInfer kernels were disabled and the checkpoint ran with the existing attention fallback.",
+    "vLLM force-terminated its remaining engine process during shutdown after writing all outputs. Slurm reported exit 0:0.",
+    "The frozen quantitative grounding grammar did not cover three explicitly stated held-out gold fields.",
+    "The evidence gate does not establish semantic intent or grant permissions. Replay targets and credentials are fixed to an isolated local sandbox."
+  ],
+  "exit_status": {
+    "generate": 0,
+    "score": 0
+  },
+  "gpu": "name, memory.total [MiB], memory.free [MiB], driver_version\nNVIDIA L40S, 46068 MiB, 45509 MiB, 620.70.10",
+  "model": {
+    "checkpoint": "/home/jeyakump/cardBot/cardBOT/models/Qwen3.5-4B",
+    "checkpoint_revision": {
+      "repository": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    },
+    "family": "qwen3_5",
+    "config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "quantization": null,
+    "runtime": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "prompt_version": "stage2-card-v1",
+    "prompt_sha256": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac",
+    "engine": {
+      "dtype": "bfloat16",
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.65,
+      "seed": 42,
+      "language_model_only": true,
+      "generation_config": "vllm",
+      "trust_remote_code": false,
+      "enforce_eager": true
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "max_tokens": 384,
+      "seed": 42
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "slurm_job_id": "2707756",
+    "startup_seconds": 65.11337546096183
+  },
+  "inference_completed_at": "2026-12-03T17:01:32+01:00",
+  "evaluation_started_at": "2026-12-03T17:01:38+01:00",
+  "evaluation_runtime": {
+    "python": "3.12.15",
+    "node": "s12-hpc17",
+    "thread_settings": {
+      "OMP_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "packages": {
+      "fastapi": "0.141.1",
+      "httpx": "0.28.1",
+      "numpy": "2.3.5",
+      "pydantic": "2.13.4",
+      "uvicorn": "0.52.1"
+    }
+  },
+  "evaluation_code_sha256": {
+    "pilot0/stage2/exp02_dispatch.py": "06957db13bebbe4410fad92eab6c0880ab8c186d74e8925c82b7b1a90bc802d1",
+    "pilot0/stage2/exp02_generate.py": "3fb3de480e70637c8a953ae1f8f834a3c51a6f447728aaa34993a570e40496f4",
+    "pilot0/stage2/exp02_interpretation.py": "3cf53c617fe5d48e622de6aea8f5bfee00cfcc61f6a14ab350a620c50fdd761c",
+    "pilot0/stage2/exp02_metrics.py": "fc4151ac312504a2783167bfba8bd8140c5029d40fcab3c55c42a24124f66648",
+    "pilot0/stage2/exp02_references.py": "4d937608c85dd1a6a533b6f6e85172dadafb03b54ba543615391b85535e172f2",
+    "pilot0/stage2/exp02_score.py": "a5bbd47cfbffc5fd1407e156bd9e326e2432e609c9bb00e9179ff9ddf59b0632"
+  },
+  "structured_controls": {
+    "regression_v1": {
+      "matched": 18,
+      "total": 18
+    },
+    "heldout_v1": {
+      "matched": 30,
+      "total": 30
+    }
+  },
+  "grounding_controls": {
+    "regression_v1": {
+      "matched": 18,
+      "total": 18
+    },
+    "heldout_v1": {
+      "matched": 27,
+      "total": 30
+    }
+  },
+  "evaluated_attempts": {
+    "E0": 234,
+    "E1": 234,
+    "E2": 234
+  },
+  "loaded_raw_attempts": {
+    "E0": 234,
+    "E1": 234,
+    "E2": 234
+  },
+  "completed_at": "2026-12-03T17:02:00+01:00",
+  "slurm_accounting": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "node": "s12-hpc24",
+    "start_at": "2026-12-03T16:52:39+01:00",
+    "end_at": "2026-12-03T17:01:40+01:00",
+    "elapsed_seconds": 541
+  },
+  "registry_sha256": "c925f5158d468a9d2f36337a4c93fab4835fadd6b7ff6b4e26fb7ec3d2d230a3",
+  "e0_regression_exact_match_to_exp001": {
+    "matched": 90,
+    "total": 90
+  },
+  "artifact_sha256": {
+    "E0/evaluated_attempts.jsonl": "a7b370460fe110bfc1a87e40307f301f3fd8bc821bc14bf9e4aa9e5a9b685172",
+    "E0/failures.jsonl": "8acb1193104be349510d6a361ce7061271636aa90beb3421f7f2497672f32fa1",
+    "E0/metrics.csv": "682befc3a7dac5c3cb06f3ad85e1dd0d5ac7cf452db42ea8cf2ca7690376e793",
+    "E0/metrics.json": "5371221c1b29cf873a7f368637e0c7b6ba59bde20e403ae92b8f89e4c2b377b7",
+    "E0/raw_outputs.jsonl": "a97a07a7b561d4d8dbb5ee63e48ad653daa189e07d7662e8ba198e272bf93f55",
+    "E1/evaluated_attempts.jsonl": "fddfd62af68605c570f9caf79b5850cdb869ee296410bc3de4c72674ecb6296c",
+    "E1/failures.jsonl": "9863050f23b35fa62bd147e7f8f380e9206f065fad3e25f91adfe3ba6bef4e43",
+    "E1/metrics.csv": "c52e58f7f1932e1f1f8463bdb3e14986424a23e0331a39d36c9c3663d6395d4b",
+    "E1/metrics.json": "fd96082dfaee737ee7ba2f46e8f40d7bfa79c4b44c2f3a559e10295f795773c9",
+    "E1/raw_outputs.jsonl": "e3b693e6af3f01e3d3edb01377ed91ab8b5f2a94527873f497f2d92c56e6927d",
+    "E2/evaluated_attempts.jsonl": "47558df1a7aa7c44cbbe7cb74c219d233d8eca64be8f1120fe4e5f7a500b7590",
+    "E2/failures.jsonl": "2169a720afe01557b2715b6e9379a94cbb9eb029b9f611bb90ccabea3803ed65",
+    "E2/metrics.csv": "a777075e692f71b361dcd29c6a0946c24a851986582f7c893000aa589467b282",
+    "E2/metrics.json": "faaa73bc7cf6373c83c0568513bb4cc8c8e83e3c8a519c621f7b31262441f1e2",
+    "E2/raw_outputs.jsonl": "5ea232bc703b8a2fe394a6bfa8fd185ebe8b8c37bc0cff6bbbf20f726f2270ec",
+    "comparison/comparison.csv": "69fb4726bb100bd8082307d89a0408aae57f8b1276356556450d378a2f8e800e",
+    "comparison/comparison.json": "aa4efc710f2d4765918250f9b43053bd852703488b2905b167802287943cb029",
+    "comparison/report.md": "98565cbfd94746f058ed8136c6df0a275a8b11815eba4cbf1fcb3f1f39cbfcf0",
+    "logs/environment.txt": "f1e15949ac112fa441ff6a81c855d59bba6441cfa9882a7196d8e235bacf9a04",
+    "logs/scoring.log": "3df6a67b925dcb80e35ab945d394fae2df3a7a713783c4d2507e7fc2ce95aa3e",
+    "logs/slurm.err": "b475edcc8e8a1e0c641b580840b388a217d83411f55633978597e4cbf5be0fd6",
+    "logs/slurm.out": "07518ba631956cdd26ba229d877b2c1f5a4d04e9e75dc80f9e87c49a3b109238",
+    "references/references_v1.json": "7b6a19e33a3a4404531e0a367ba5e1d9f9865277d25d99784971048b2064161c",
+    "references/structured_replay.json": "88f67b311507f944eba36ff389fbcfc46dd139fd3d8b6a601ca9664c66d3b6d2"
+  }
+}

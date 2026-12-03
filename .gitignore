@@ -3,3 +3,5 @@ __pycache__/
 *.py[cod]
 .pilot0/
 .env
+results/EXP-001_scenario_interpretation_baseline/logs/
+results/EXP-002_interpretation_optimization/runs/*/logs/
