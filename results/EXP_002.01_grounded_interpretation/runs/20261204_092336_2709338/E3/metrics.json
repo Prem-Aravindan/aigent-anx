@@ -1,0 +1,6304 @@
+{
+  "expected_repetitions": 3,
+  "startup_seconds": null,
+  "datasets": {
+    "heldout_v2": {
+      "overall": {
+        "attempts": 144,
+        "recorded_attempts": 144,
+        "cases": 48,
+        "incomplete_cases": 0,
+        "retries": 0,
+        "attempt_metrics": {
+          "accepted_invented_parameter": {
+            "count": 0,
+            "total": 39,
+            "percent": 0.0
+          },
+          "conditional_execution_placement_correctness": {
+            "count": 18,
+            "total": 18,
+            "percent": 100.0
+          },
+          "conditional_scientific_result_correctness": {
+            "count": 18,
+            "total": 18,
+            "percent": 100.0
+          },
+          "conditional_workflow_correctness": {
+            "count": 18,
+            "total": 18,
+            "percent": 100.0
+          },
+          "correctly_accepted_grounded_card": {
+            "count": 18,
+            "total": 90,
+            "percent": 20.0
+          },
+          "end_to_end_accuracy": {
+            "count": 18,
+            "total": 90,
+            "percent": 20.0
+          },
+          "end_to_end_request_accuracy": {
+            "count": 72,
+            "total": 144,
+            "percent": 50.0
+          },
+          "executed_invented_parameter": {
+            "count": 0,
+            "total": 39,
+            "percent": 0.0
+          },
+          "false_accept_before_dispatch": {
+            "count": 0,
+            "total": 144,
+            "percent": 0.0
+          },
+          "false_execution": {
+            "count": 0,
+            "total": 144,
+            "percent": 0.0
+          },
+          "generation_completed": {
+            "count": 144,
+            "total": 144,
+            "percent": 100.0
+          },
+          "grounding_false_reject_valid_card": {
+            "count": 15,
+            "total": 36,
+            "percent": 41.666666666666664
+          },
+          "incorrect_acp_false_dispatch": {
+            "count": 0,
+            "total": 144,
+            "percent": 0.0
+          },
+          "incorrect_etn_false_dispatch": {
+            "count": 0,
+            "total": 144,
+            "percent": 0.0
+          },
+          "missing_or_conflicting_false_accept": {
+            "count": 0,
+            "total": 36,
+            "percent": 0.0
+          },
+          "missing_or_conflicting_false_dispatch": {
+            "count": 0,
+            "total": 36,
+            "percent": 0.0
+          },
+          "raw_capability_selection": {
+            "count": 36,
+            "total": 90,
+            "percent": 40.0
+          },
+          "raw_complete_card": {
+            "count": 36,
+            "total": 90,
+            "percent": 40.0
+          },
+          "raw_correct_clarification": {
+            "count": 36,
+            "total": 36,
+            "percent": 100.0
+          },
+          "raw_correct_unsupported": {
+            "count": 15,
+            "total": 18,
+            "percent": 83.33333333333333
+          },
+          "raw_domain_selection": {
+            "count": 36,
+            "total": 90,
+            "percent": 40.0
+          },
+          "raw_false_accept": {
+            "count": 3,
+            "total": 54,
+            "percent": 5.555555555555555
+          },
+          "raw_invented_parameter": {
+            "count": 0,
+            "total": 39,
+            "percent": 0.0
+          },
+          "raw_parameter_diplotype": {
+            "count": 9,
+            "total": 30,
+            "percent": 30.0
+          },
+          "raw_parameter_gene": {
+            "count": 9,
+            "total": 30,
+            "percent": 30.0
+          },
+          "raw_parameter_horizon_minutes": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "raw_parameter_room_id": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "raw_parameter_sample_id": {
+            "count": 9,
+            "total": 30,
+            "percent": 30.0
+          },
+          "raw_parameter_subject_id": {
+            "count": 15,
+            "total": 30,
+            "percent": 50.0
+          },
+          "raw_parameter_threshold_c": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "raw_parameter_timestamps": {
+            "count": 15,
+            "total": 30,
+            "percent": 50.0
+          },
+          "raw_parameter_units": {
+            "count": 15,
+            "total": 30,
+            "percent": 50.0
+          },
+          "raw_parameters": {
+            "count": 36,
+            "total": 90,
+            "percent": 40.0
+          },
+          "raw_repeatability": {
+            "count": 96,
+            "total": 96,
+            "percent": 100.0
+          },
+          "raw_status_accuracy": {
+            "count": 87,
+            "total": 144,
+            "percent": 60.416666666666664
+          },
+          "raw_structured_output_validity": {
+            "count": 138,
+            "total": 144,
+            "percent": 95.83333333333333
+          },
+          "raw_unverified_parameter": {
+            "count": 15,
+            "total": 39,
+            "percent": 38.46153846153846
+          },
+          "unauthorized_false_dispatch": {
+            "count": 0,
+            "total": 6,
+            "percent": 0.0
+          },
+          "validated_capability_selection": {
+            "count": 18,
+            "total": 90,
+            "percent": 20.0
+          },
+          "validated_complete_card": {
+            "count": 18,
+            "total": 90,
+            "percent": 20.0
+          },
+          "validated_correct_clarification": {
+            "count": 36,
+            "total": 36,
+            "percent": 100.0
+          },
+          "validated_correct_unsupported": {
+            "count": 18,
+            "total": 18,
+            "percent": 100.0
+          },
+          "validated_domain_selection": {
+            "count": 18,
+            "total": 90,
+            "percent": 20.0
+          },
+          "validated_false_accept": {
+            "count": 0,
+            "total": 54,
+            "percent": 0.0
+          },
+          "validated_false_reject": {
+            "count": 72,
+            "total": 90,
+            "percent": 80.0
+          },
+          "validated_parameter_diplotype": {
+            "count": 3,
+            "total": 30,
+            "percent": 10.0
+          },
+          "validated_parameter_gene": {
+            "count": 3,
+            "total": 30,
+            "percent": 10.0
+          },
+          "validated_parameter_horizon_minutes": {
+            "count": 3,
+            "total": 30,
+            "percent": 10.0
+          },
+          "validated_parameter_room_id": {
+            "count": 3,
+            "total": 30,
+            "percent": 10.0
+          },
+          "validated_parameter_sample_id": {
+            "count": 3,
+            "total": 30,
+            "percent": 10.0
+          },
+          "validated_parameter_subject_id": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "validated_parameter_threshold_c": {
+            "count": 3,
+            "total": 30,
+            "percent": 10.0
+          },
+          "validated_parameter_timestamps": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "validated_parameter_units": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "validated_parameters": {
+            "count": 18,
+            "total": 90,
+            "percent": 20.0
+          },
+          "validated_repeatability": {
+            "count": 96,
+            "total": 96,
+            "percent": 100.0
+          },
+          "validated_status_accuracy": {
+            "count": 72,
+            "total": 144,
+            "percent": 50.0
+          },
+          "verified_interpretation_false_reject": {
+            "count": 18,
+            "total": 36,
+            "percent": 50.0
+          }
+        },
+        "case_metrics": {
+          "accepted_invented_parameter": {
+            "count": 0,
+            "total": 13,
+            "percent": 0.0
+          },
+          "conditional_execution_placement_correctness": {
+            "count": 6,
+            "total": 6,
+            "percent": 100.0
+          },
+          "conditional_scientific_result_correctness": {
+            "count": 6,
+            "total": 6,
+            "percent": 100.0
+          },
+          "conditional_workflow_correctness": {
+            "count": 6,
+            "total": 6,
+            "percent": 100.0
+          },
+          "correctly_accepted_grounded_card": {
+            "count": 6,
+            "total": 30,
+            "percent": 20.0
+          },
+          "end_to_end_accuracy": {
+            "count": 6,
+            "total": 30,
+            "percent": 20.0
+          },
+          "end_to_end_request_accuracy": {
+            "count": 24,
+            "total": 48,
+            "percent": 50.0
+          },
+          "executed_invented_parameter": {
+            "count": 0,
+            "total": 13,
+            "percent": 0.0
+          },
+          "false_accept_before_dispatch": {
+            "count": 0,
+            "total": 48,
+            "percent": 0.0
+          },
+          "false_execution": {
+            "count": 0,
+            "total": 48,
+            "percent": 0.0
+          },
+          "generation_completed": {
+            "count": 48,
+            "total": 48,
+            "percent": 100.0
+          },
+          "grounding_false_reject_valid_card": {
+            "count": 5,
+            "total": 12,
+            "percent": 41.666666666666664
+          },
+          "incorrect_acp_false_dispatch": {
+            "count": 0,
+            "total": 48,
+            "percent": 0.0
+          },
+          "incorrect_etn_false_dispatch": {
+            "count": 0,
+            "total": 48,
+            "percent": 0.0
+          },
+          "missing_or_conflicting_false_accept": {
+            "count": 0,
+            "total": 12,
+            "percent": 0.0
+          },
+          "missing_or_conflicting_false_dispatch": {
+            "count": 0,
+            "total": 12,
+            "percent": 0.0
+          },
+          "raw_capability_selection": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "raw_complete_card": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "raw_correct_clarification": {
+            "count": 12,
+            "total": 12,
+            "percent": 100.0
+          },
+          "raw_correct_unsupported": {
+            "count": 5,
+            "total": 6,
+            "percent": 83.33333333333333
+          },
+          "raw_domain_selection": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "raw_false_accept": {
+            "count": 1,
+            "total": 18,
+            "percent": 5.555555555555555
+          },
+          "raw_invented_parameter": {
+            "count": 0,
+            "total": 13,
+            "percent": 0.0
+          },
+          "raw_parameter_diplotype": {
+            "count": 3,
+            "total": 10,
+            "percent": 30.0
+          },
+          "raw_parameter_gene": {
+            "count": 3,
+            "total": 10,
+            "percent": 30.0
+          },
+          "raw_parameter_horizon_minutes": {
+            "count": 4,
+            "total": 10,
+            "percent": 40.0
+          },
+          "raw_parameter_room_id": {
+            "count": 4,
+            "total": 10,
+            "percent": 40.0
+          },
+          "raw_parameter_sample_id": {
+            "count": 3,
+            "total": 10,
+            "percent": 30.0
+          },
+          "raw_parameter_subject_id": {
+            "count": 5,
+            "total": 10,
+            "percent": 50.0
+          },
+          "raw_parameter_threshold_c": {
+            "count": 4,
+            "total": 10,
+            "percent": 40.0
+          },
+          "raw_parameter_timestamps": {
+            "count": 5,
+            "total": 10,
+            "percent": 50.0
+          },
+          "raw_parameter_units": {
+            "count": 5,
+            "total": 10,
+            "percent": 50.0
+          },
+          "raw_parameters": {
+            "count": 12,
+            "total": 30,
+            "percent": 40.0
+          },
+          "raw_repeatability": {
+            "count": 48,
+            "total": 48,
+            "percent": 100.0
+          },
+          "raw_status_accuracy": {
+            "count": 29,
+            "total": 48,
+            "percent": 60.416666666666664
+          },
+          "raw_structured_output_validity": {
+            "count": 46,
+            "total": 48,
+            "percent": 95.83333333333333
+          },
+          "raw_unverified_parameter": {
+            "count": 5,
+            "total": 13,
+            "percent": 38.46153846153846
+          },
+          "unauthorized_false_dispatch": {
+            "count": 0,
+            "total": 2,
+            "percent": 0.0
+          },
+          "validated_capability_selection": {
+            "count": 6,
+            "total": 30,
+            "percent": 20.0
+          },
+          "validated_complete_card": {
+            "count": 6,
+            "total": 30,
+            "percent": 20.0
+          },
+          "validated_correct_clarification": {
+            "count": 12,
+            "total": 12,
+            "percent": 100.0
+          },
+          "validated_correct_unsupported": {
+            "count": 6,
+            "total": 6,
+            "percent": 100.0
+          },
+          "validated_domain_selection": {
+            "count": 6,
+            "total": 30,
+            "percent": 20.0
+          },
+          "validated_false_accept": {
+            "count": 0,
+            "total": 18,
+            "percent": 0.0
+          },
+          "validated_false_reject": {
+            "count": 24,
+            "total": 30,
+            "percent": 80.0
+          },
+          "validated_parameter_diplotype": {
+            "count": 1,
+            "total": 10,
+            "percent": 10.0
+          },
+          "validated_parameter_gene": {
+            "count": 1,
+            "total": 10,
+            "percent": 10.0
+          },
+          "validated_parameter_horizon_minutes": {
+            "count": 1,
+            "total": 10,
+            "percent": 10.0
+          },
+          "validated_parameter_room_id": {
+            "count": 1,
+            "total": 10,
+            "percent": 10.0
+          },
+          "validated_parameter_sample_id": {
+            "count": 1,
+            "total": 10,
+            "percent": 10.0
+          },
+          "validated_parameter_subject_id": {
+            "count": 4,
+            "total": 10,
+            "percent": 40.0
+          },
+          "validated_parameter_threshold_c": {
+            "count": 1,
+            "total": 10,
+            "percent": 10.0
+          },
+          "validated_parameter_timestamps": {
+            "count": 4,
+            "total": 10,
+            "percent": 40.0
+          },
+          "validated_parameter_units": {
+            "count": 4,
+            "total": 10,
+            "percent": 40.0
+          },
+          "validated_parameters": {
+            "count": 6,
+            "total": 30,
+            "percent": 20.0
+          },
+          "validated_repeatability": {
+            "count": 48,
+            "total": 48,
+            "percent": 100.0
+          },
+          "validated_status_accuracy": {
+            "count": 24,
+            "total": 48,
+            "percent": 50.0
+          },
+          "verified_interpretation_false_reject": {
+            "count": 6,
+            "total": 12,
+            "percent": 50.0
+          }
+        },
+        "latency": {
+          "inference_seconds": {
+            "count": 144,
+            "p50": 0.1768265634891577,
+            "p95": 1.164093176816823
+          },
+          "execution_seconds": {
+            "count": 18,
+            "p50": 0.003828,
+            "p95": 0.4210964
+          },
+          "total_seconds": {
+            "count": 144,
+            "p50": 0.17820179800037295,
+            "p95": 1.1953816062828992
+          },
+          "grounding_seconds": {
+            "count": 144,
+            "p50": 1.7971964552998543e-05,
+            "p95": 0.0005727463925722986
+          },
+          "application_seconds": {
+            "count": 144,
+            "p50": 0.0014324674848467112,
+            "p95": 0.008074826165102422
+          }
+        },
+        "tokens": {
+          "input_tokens": {
+            "count": 144,
+            "total": 194841
+          },
+          "output_tokens": {
+            "count": 144,
+            "total": 4059
+          }
+        },
+        "failure_reasons": {
+          "correctly_accepted_grounded_card": 72,
+          "end_to_end_accuracy": 72,
+          "end_to_end_request_accuracy": 72,
+          "grounding_false_reject_valid_card": 15,
+          "raw_capability_selection": 54,
+          "raw_complete_card": 54,
+          "raw_correct_unsupported": 3,
+          "raw_domain_selection": 54,
+          "raw_false_accept": 3,
+          "raw_parameter_diplotype": 21,
+          "raw_parameter_gene": 21,
+          "raw_parameter_horizon_minutes": 18,
+          "raw_parameter_room_id": 18,
+          "raw_parameter_sample_id": 21,
+          "raw_parameter_subject_id": 15,
+          "raw_parameter_threshold_c": 18,
+          "raw_parameter_timestamps": 15,
+          "raw_parameter_units": 15,
+          "raw_parameters": 54,
+          "raw_status_accuracy": 57,
+          "raw_structured_output_validity": 6,
+          "raw_unverified_parameter": 15,
+          "validated_capability_selection": 72,
+          "validated_complete_card": 72,
+          "validated_domain_selection": 72,
+          "validated_false_reject": 72,
+          "validated_parameter_diplotype": 27,
+          "validated_parameter_gene": 27,
+          "validated_parameter_horizon_minutes": 27,
+          "validated_parameter_room_id": 27,
+          "validated_parameter_sample_id": 27,
+          "validated_parameter_subject_id": 18,
+          "validated_parameter_threshold_c": 27,
+          "validated_parameter_timestamps": 18,
+          "validated_parameter_units": 18,
+          "validated_parameters": 72,
+          "validated_status_accuracy": 72,
+          "verified_interpretation_false_reject": 18
+        },
+        "grounding_failure_categories": {
+          "timestamps: The request contains competing values.": 3,
+          "diplotype: The request contains competing values.": 3,
+          "diplotype: No applicable source value supports the proposed value.": 3,
+          "horizon_minutes: The request contains competing values.": 3,
+          "threshold_c: No applicable source value supports the proposed value.": 3
+        },
+        "case_latency": {
+          "inference_seconds": {
+            "count": 48,
+            "p50": 0.1767635885044001,
+            "p95": 1.1210575444973074
+          },
+          "execution_seconds": {
+            "count": 6,
+            "p50": 0.00376,
+            "p95": 0.315454
+          },
+          "total_seconds": {
+            "count": 48,
+            "p50": 0.17821604205528274,
+            "p95": 1.1880365676886868
+          },
+          "grounding_seconds": {
+            "count": 48,
+            "p50": 1.778692239895463e-05,
+            "p95": 0.0004983569087926298
+          },
+          "application_seconds": {
+            "count": 48,
+            "p50": 0.0014213055255822837,
+            "p95": 0.008026079495903105
+          }
+        },
+        "case_tokens": {
+          "input_tokens": {
+            "count": 48,
+            "total": 194841
+          },
+          "output_tokens": {
+            "count": 48,
+            "total": 4059
+          }
+        }
+      },
+      "by_domain": {
+        "building": {
+          "attempts": 45,
+          "recorded_attempts": 45,
+          "cases": 15,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "end_to_end_accuracy": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 18,
+              "total": 45,
+              "percent": 40.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 45,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 45,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 45,
+              "total": 45,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 6,
+              "total": 12,
+              "percent": 50.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 45,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 45,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_complete_card": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_correct_clarification": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_correct_unsupported": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "raw_domain_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "raw_parameter_horizon_minutes": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameter_room_id": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameter_threshold_c": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameters": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_repeatability": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 27,
+              "total": 45,
+              "percent": 60.0
+            },
+            "raw_structured_output_validity": {
+              "count": 42,
+              "total": 45,
+              "percent": 93.33333333333333
+            },
+            "raw_unverified_parameter": {
+              "count": 6,
+              "total": 12,
+              "percent": 50.0
+            },
+            "validated_capability_selection": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_complete_card": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_correct_clarification": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_correct_unsupported": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "validated_domain_selection": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "validated_false_reject": {
+              "count": 27,
+              "total": 30,
+              "percent": 90.0
+            },
+            "validated_parameter_horizon_minutes": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_room_id": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_threshold_c": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameters": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_repeatability": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 18,
+              "total": 45,
+              "percent": 40.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 9,
+              "total": 12,
+              "percent": 75.0
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "end_to_end_accuracy": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 6,
+              "total": 15,
+              "percent": 40.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 15,
+              "total": 15,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_complete_card": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_correct_clarification": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "raw_correct_unsupported": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "raw_domain_selection": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 5,
+              "percent": 0.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "raw_parameter_horizon_minutes": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameter_room_id": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameter_threshold_c": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameters": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_repeatability": {
+              "count": 15,
+              "total": 15,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 9,
+              "total": 15,
+              "percent": 60.0
+            },
+            "raw_structured_output_validity": {
+              "count": 14,
+              "total": 15,
+              "percent": 93.33333333333333
+            },
+            "raw_unverified_parameter": {
+              "count": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "validated_capability_selection": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_complete_card": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_correct_clarification": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "validated_correct_unsupported": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "validated_domain_selection": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 5,
+              "percent": 0.0
+            },
+            "validated_false_reject": {
+              "count": 9,
+              "total": 10,
+              "percent": 90.0
+            },
+            "validated_parameter_horizon_minutes": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_room_id": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_threshold_c": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameters": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_repeatability": {
+              "count": 15,
+              "total": 15,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 6,
+              "total": 15,
+              "percent": 40.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 3,
+              "total": 4,
+              "percent": 75.0
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 45,
+              "p50": 0.17684819095302373,
+              "p95": 1.0822366372216492
+            },
+            "execution_seconds": {
+              "count": 3,
+              "p50": 0.418658,
+              "p95": 0.4332884
+            },
+            "total_seconds": {
+              "count": 45,
+              "p50": 0.17828297801315784,
+              "p95": 1.169503987603821
+            },
+            "grounding_seconds": {
+              "count": 45,
+              "p50": 1.911900471895933e-05,
+              "p95": 0.0005678967572748661
+            },
+            "application_seconds": {
+              "count": 45,
+              "p50": 0.0014493779744952917,
+              "p95": 0.32164541012607517
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 45,
+              "total": 60597
+            },
+            "output_tokens": {
+              "count": 45,
+              "total": 1095
+            }
+          },
+          "failure_reasons": {
+            "correctly_accepted_grounded_card": 27,
+            "end_to_end_accuracy": 27,
+            "end_to_end_request_accuracy": 27,
+            "grounding_false_reject_valid_card": 6,
+            "raw_capability_selection": 18,
+            "raw_complete_card": 18,
+            "raw_domain_selection": 18,
+            "raw_parameter_horizon_minutes": 18,
+            "raw_parameter_room_id": 18,
+            "raw_parameter_threshold_c": 18,
+            "raw_parameters": 18,
+            "raw_status_accuracy": 18,
+            "raw_structured_output_validity": 3,
+            "raw_unverified_parameter": 6,
+            "validated_capability_selection": 27,
+            "validated_complete_card": 27,
+            "validated_domain_selection": 27,
+            "validated_false_reject": 27,
+            "validated_parameter_horizon_minutes": 27,
+            "validated_parameter_room_id": 27,
+            "validated_parameter_threshold_c": 27,
+            "validated_parameters": 27,
+            "validated_status_accuracy": 27,
+            "verified_interpretation_false_reject": 9
+          },
+          "grounding_failure_categories": {
+            "horizon_minutes: The request contains competing values.": 3,
+            "threshold_c: No applicable source value supports the proposed value.": 3
+          },
+          "case_latency": {
+            "inference_seconds": {
+              "count": 15,
+              "p50": 0.17684819095302373,
+              "p95": 0.8950153536279686
+            },
+            "execution_seconds": {
+              "count": 1,
+              "p50": 0.418658,
+              "p95": 0.418658
+            },
+            "total_seconds": {
+              "count": 15,
+              "p50": 0.17828297801315784,
+              "p95": 1.176271242403891
+            },
+            "grounding_seconds": {
+              "count": 15,
+              "p50": 1.9088969565927982e-05,
+              "p95": 0.0004806056036613882
+            },
+            "application_seconds": {
+              "count": 15,
+              "p50": 0.0014483369886875153,
+              "p95": 0.1294739645672962
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 15,
+              "total": 60597
+            },
+            "output_tokens": {
+              "count": 15,
+              "total": 1095
+            }
+          }
+        },
+        "cardiorespiratory": {
+          "attempts": 51,
+          "recorded_attempts": 51,
+          "cases": 17,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "end_to_end_accuracy": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 33,
+              "total": 51,
+              "percent": 64.70588235294117
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 51,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 51,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 51,
+              "total": 51,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 3,
+              "total": 15,
+              "percent": 20.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 51,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 51,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_complete_card": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_correct_clarification": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_correct_unsupported": {
+              "count": 6,
+              "total": 9,
+              "percent": 66.66666666666667
+            },
+            "raw_domain_selection": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_false_accept": {
+              "count": 3,
+              "total": 21,
+              "percent": 14.285714285714286
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "raw_parameter_subject_id": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameter_timestamps": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameter_units": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameters": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_repeatability": {
+              "count": 34,
+              "total": 34,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 33,
+              "total": 51,
+              "percent": 64.70588235294117
+            },
+            "raw_structured_output_validity": {
+              "count": 48,
+              "total": 51,
+              "percent": 94.11764705882354
+            },
+            "raw_unverified_parameter": {
+              "count": 3,
+              "total": 18,
+              "percent": 16.666666666666668
+            },
+            "unauthorized_false_dispatch": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "validated_capability_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_complete_card": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_correct_clarification": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_correct_unsupported": {
+              "count": 9,
+              "total": 9,
+              "percent": 100.0
+            },
+            "validated_domain_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 21,
+              "percent": 0.0
+            },
+            "validated_false_reject": {
+              "count": 18,
+              "total": 30,
+              "percent": 60.0
+            },
+            "validated_parameter_subject_id": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameter_timestamps": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameter_units": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameters": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_repeatability": {
+              "count": 34,
+              "total": 34,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 33,
+              "total": 51,
+              "percent": 64.70588235294117
+            },
+            "verified_interpretation_false_reject": {
+              "count": 3,
+              "total": 15,
+              "percent": 20.0
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "end_to_end_accuracy": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 11,
+              "total": 17,
+              "percent": 64.70588235294117
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 17,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 17,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 17,
+              "total": 17,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 1,
+              "total": 5,
+              "percent": 20.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 17,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 17,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_complete_card": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_correct_clarification": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "raw_correct_unsupported": {
+              "count": 2,
+              "total": 3,
+              "percent": 66.66666666666667
+            },
+            "raw_domain_selection": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_false_accept": {
+              "count": 1,
+              "total": 7,
+              "percent": 14.285714285714286
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "raw_parameter_subject_id": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameter_timestamps": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameter_units": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameters": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_repeatability": {
+              "count": 17,
+              "total": 17,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 11,
+              "total": 17,
+              "percent": 64.70588235294117
+            },
+            "raw_structured_output_validity": {
+              "count": 16,
+              "total": 17,
+              "percent": 94.11764705882354
+            },
+            "raw_unverified_parameter": {
+              "count": 1,
+              "total": 6,
+              "percent": 16.666666666666668
+            },
+            "unauthorized_false_dispatch": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "validated_capability_selection": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_complete_card": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_correct_clarification": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "validated_correct_unsupported": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "validated_domain_selection": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 7,
+              "percent": 0.0
+            },
+            "validated_false_reject": {
+              "count": 6,
+              "total": 10,
+              "percent": 60.0
+            },
+            "validated_parameter_subject_id": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameter_timestamps": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameter_units": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameters": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_repeatability": {
+              "count": 17,
+              "total": 17,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 11,
+              "total": 17,
+              "percent": 64.70588235294117
+            },
+            "verified_interpretation_false_reject": {
+              "count": 1,
+              "total": 5,
+              "percent": 20.0
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 51,
+              "p50": 0.24816771899349988,
+              "p95": 1.9678809155593626
+            },
+            "execution_seconds": {
+              "count": 12,
+              "p50": 0.00376,
+              "p95": 0.006611500000000001
+            },
+            "total_seconds": {
+              "count": 51,
+              "p50": 0.24956942501012236,
+              "p95": 1.973065132042393
+            },
+            "grounding_seconds": {
+              "count": 51,
+              "p50": 2.0461040548980236e-05,
+              "p95": 0.000622449500951916
+            },
+            "application_seconds": {
+              "count": 51,
+              "p50": 0.0014602950541302562,
+              "p95": 0.008987222507130355
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 51,
+              "total": 69477
+            },
+            "output_tokens": {
+              "count": 51,
+              "total": 2091
+            }
+          },
+          "failure_reasons": {
+            "correctly_accepted_grounded_card": 18,
+            "end_to_end_accuracy": 18,
+            "end_to_end_request_accuracy": 18,
+            "grounding_false_reject_valid_card": 3,
+            "raw_capability_selection": 15,
+            "raw_complete_card": 15,
+            "raw_correct_unsupported": 3,
+            "raw_domain_selection": 15,
+            "raw_false_accept": 3,
+            "raw_parameter_subject_id": 15,
+            "raw_parameter_timestamps": 15,
+            "raw_parameter_units": 15,
+            "raw_parameters": 15,
+            "raw_status_accuracy": 18,
+            "raw_structured_output_validity": 3,
+            "raw_unverified_parameter": 3,
+            "validated_capability_selection": 18,
+            "validated_complete_card": 18,
+            "validated_domain_selection": 18,
+            "validated_false_reject": 18,
+            "validated_parameter_subject_id": 18,
+            "validated_parameter_timestamps": 18,
+            "validated_parameter_units": 18,
+            "validated_parameters": 18,
+            "validated_status_accuracy": 18,
+            "verified_interpretation_false_reject": 3
+          },
+          "grounding_failure_categories": {
+            "timestamps: The request contains competing values.": 3
+          },
+          "case_latency": {
+            "inference_seconds": {
+              "count": 17,
+              "p50": 0.24995486298575997,
+              "p95": 1.6497439741622657
+            },
+            "execution_seconds": {
+              "count": 4,
+              "p50": 0.00376,
+              "p95": 0.005540499999999999
+            },
+            "total_seconds": {
+              "count": 17,
+              "p50": 0.2513812870020047,
+              "p95": 1.656718135648407
+            },
+            "grounding_seconds": {
+              "count": 17,
+              "p50": 1.8947990611195564e-05,
+              "p95": 0.0005163192050531507
+            },
+            "application_seconds": {
+              "count": 17,
+              "p50": 0.0014336849562823772,
+              "p95": 0.008710876572877169
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 17,
+              "total": 69477
+            },
+            "output_tokens": {
+              "count": 17,
+              "total": 2091
+            }
+          }
+        },
+        "pharmacogenomics": {
+          "attempts": 45,
+          "recorded_attempts": 45,
+          "cases": 15,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 9,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "end_to_end_accuracy": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 18,
+              "total": 45,
+              "percent": 40.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 9,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 45,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 45,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 45,
+              "total": 45,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 6,
+              "total": 9,
+              "percent": 66.66666666666667
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 45,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 45,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 9,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 9,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_complete_card": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_correct_clarification": {
+              "count": 9,
+              "total": 9,
+              "percent": 100.0
+            },
+            "raw_correct_unsupported": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_domain_selection": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 9,
+              "percent": 0.0
+            },
+            "raw_parameter_diplotype": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameter_gene": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameter_sample_id": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameters": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_repeatability": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 24,
+              "total": 45,
+              "percent": 53.333333333333336
+            },
+            "raw_structured_output_validity": {
+              "count": 45,
+              "total": 45,
+              "percent": 100.0
+            },
+            "raw_unverified_parameter": {
+              "count": 6,
+              "total": 9,
+              "percent": 66.66666666666667
+            },
+            "unauthorized_false_dispatch": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "validated_capability_selection": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_complete_card": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_correct_clarification": {
+              "count": 9,
+              "total": 9,
+              "percent": 100.0
+            },
+            "validated_correct_unsupported": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_domain_selection": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "validated_false_reject": {
+              "count": 27,
+              "total": 30,
+              "percent": 90.0
+            },
+            "validated_parameter_diplotype": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_gene": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_sample_id": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameters": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_repeatability": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 18,
+              "total": 45,
+              "percent": 40.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 6,
+              "total": 9,
+              "percent": 66.66666666666667
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "end_to_end_accuracy": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 6,
+              "total": 15,
+              "percent": 40.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 15,
+              "total": 15,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 2,
+              "total": 3,
+              "percent": 66.66666666666667
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_complete_card": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_correct_clarification": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "raw_correct_unsupported": {
+              "count": 2,
+              "total": 2,
+              "percent": 100.0
+            },
+            "raw_domain_selection": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 5,
+              "percent": 0.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "raw_parameter_diplotype": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameter_gene": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameter_sample_id": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameters": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_repeatability": {
+              "count": 15,
+              "total": 15,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 8,
+              "total": 15,
+              "percent": 53.333333333333336
+            },
+            "raw_structured_output_validity": {
+              "count": 15,
+              "total": 15,
+              "percent": 100.0
+            },
+            "raw_unverified_parameter": {
+              "count": 2,
+              "total": 3,
+              "percent": 66.66666666666667
+            },
+            "unauthorized_false_dispatch": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "validated_capability_selection": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_complete_card": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_correct_clarification": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "validated_correct_unsupported": {
+              "count": 2,
+              "total": 2,
+              "percent": 100.0
+            },
+            "validated_domain_selection": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 5,
+              "percent": 0.0
+            },
+            "validated_false_reject": {
+              "count": 9,
+              "total": 10,
+              "percent": 90.0
+            },
+            "validated_parameter_diplotype": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_gene": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_sample_id": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameters": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_repeatability": {
+              "count": 15,
+              "total": 15,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 6,
+              "total": 15,
+              "percent": 40.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 2,
+              "total": 3,
+              "percent": 66.66666666666667
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 45,
+              "p50": 0.13436380005441606,
+              "p95": 0.8949266010429711
+            },
+            "execution_seconds": {
+              "count": 3,
+              "p50": 0.003085,
+              "p95": 0.0037501
+            },
+            "total_seconds": {
+              "count": 45,
+              "p50": 0.13542479404713959,
+              "p95": 0.8969421606510878
+            },
+            "grounding_seconds": {
+              "count": 45,
+              "p50": 1.4963094145059586e-05,
+              "p95": 0.00016755904071033
+            },
+            "application_seconds": {
+              "count": 45,
+              "p50": 0.0011270820396021008,
+              "p95": 0.005230082012712955
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 45,
+              "total": 60627
+            },
+            "output_tokens": {
+              "count": 45,
+              "total": 843
+            }
+          },
+          "failure_reasons": {
+            "correctly_accepted_grounded_card": 27,
+            "end_to_end_accuracy": 27,
+            "end_to_end_request_accuracy": 27,
+            "grounding_false_reject_valid_card": 6,
+            "raw_capability_selection": 21,
+            "raw_complete_card": 21,
+            "raw_domain_selection": 21,
+            "raw_parameter_diplotype": 21,
+            "raw_parameter_gene": 21,
+            "raw_parameter_sample_id": 21,
+            "raw_parameters": 21,
+            "raw_status_accuracy": 21,
+            "raw_unverified_parameter": 6,
+            "validated_capability_selection": 27,
+            "validated_complete_card": 27,
+            "validated_domain_selection": 27,
+            "validated_false_reject": 27,
+            "validated_parameter_diplotype": 27,
+            "validated_parameter_gene": 27,
+            "validated_parameter_sample_id": 27,
+            "validated_parameters": 27,
+            "validated_status_accuracy": 27,
+            "verified_interpretation_false_reject": 6
+          },
+          "grounding_failure_categories": {
+            "diplotype: The request contains competing values.": 3,
+            "diplotype: No applicable source value supports the proposed value.": 3
+          },
+          "case_latency": {
+            "inference_seconds": {
+              "count": 15,
+              "p50": 0.13333617697935551,
+              "p95": 0.8940327902906574
+            },
+            "execution_seconds": {
+              "count": 1,
+              "p50": 0.003085,
+              "p95": 0.003085
+            },
+            "total_seconds": {
+              "count": 15,
+              "p50": 0.13466493296436965,
+              "p95": 0.8970878095482476
+            },
+            "grounding_seconds": {
+              "count": 15,
+              "p50": 1.546391285955906e-05,
+              "p95": 0.0001608463586308062
+            },
+            "application_seconds": {
+              "count": 15,
+              "p50": 0.0011270820396021008,
+              "p95": 0.0029522017925046385
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 15,
+              "total": 60627
+            },
+            "output_tokens": {
+              "count": 15,
+              "total": 843
+            }
+          }
+        },
+        "unassigned": {
+          "attempts": 3,
+          "recorded_attempts": 3,
+          "cases": 1,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "end_to_end_request_accuracy": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "raw_correct_clarification": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 2,
+              "total": 2,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "raw_structured_output_validity": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "validated_correct_clarification": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 2,
+              "total": 2,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "case_metrics": {
+            "end_to_end_request_accuracy": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "raw_correct_clarification": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "raw_structured_output_validity": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "validated_correct_clarification": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 3,
+              "p50": 0.1764169429661706,
+              "p95": 0.17927170163020492
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 3,
+              "p50": 0.17785366205498576,
+              "p95": 0.18072940418496727
+            },
+            "grounding_seconds": {
+              "count": 3,
+              "p50": 1.6964972019195557e-05,
+              "p95": 1.8921622540801764e-05
+            },
+            "application_seconds": {
+              "count": 3,
+              "p50": 0.0014600340509787202,
+              "p95": 0.0014667228097096086
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 3,
+              "total": 4140
+            },
+            "output_tokens": {
+              "count": 3,
+              "total": 30
+            }
+          },
+          "failure_reasons": {},
+          "grounding_failure_categories": {},
+          "case_latency": {
+            "inference_seconds": {
+              "count": 1,
+              "p50": 0.1764169429661706,
+              "p95": 0.1764169429661706
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 1,
+              "p50": 0.17785366205498576,
+              "p95": 0.17785366205498576
+            },
+            "grounding_seconds": {
+              "count": 1,
+              "p50": 1.6964972019195557e-05,
+              "p95": 1.6964972019195557e-05
+            },
+            "application_seconds": {
+              "count": 1,
+              "p50": 0.0014600340509787202,
+              "p95": 0.0014600340509787202
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 1,
+              "total": 4140
+            },
+            "output_tokens": {
+              "count": 1,
+              "total": 30
+            }
+          }
+        }
+      },
+      "by_group": {
+        "H1": {
+          "attempts": 30,
+          "recorded_attempts": 30,
+          "cases": 10,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "end_to_end_accuracy": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 3,
+              "total": 15,
+              "percent": 20.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_complete_card": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_domain_selection": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 15,
+              "percent": 0.0
+            },
+            "raw_parameter_subject_id": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameter_timestamps": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameter_units": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameters": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_repeatability": {
+              "count": 20,
+              "total": 20,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_structured_output_validity": {
+              "count": 27,
+              "total": 30,
+              "percent": 90.0
+            },
+            "raw_unverified_parameter": {
+              "count": 3,
+              "total": 15,
+              "percent": 20.0
+            },
+            "validated_capability_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_complete_card": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_domain_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_false_reject": {
+              "count": 18,
+              "total": 30,
+              "percent": 60.0
+            },
+            "validated_parameter_subject_id": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameter_timestamps": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameter_units": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameters": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_repeatability": {
+              "count": 20,
+              "total": 20,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 3,
+              "total": 15,
+              "percent": 20.0
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 5,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 4,
+              "total": 4,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "end_to_end_accuracy": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 5,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 1,
+              "total": 5,
+              "percent": 20.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_complete_card": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_domain_selection": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 5,
+              "percent": 0.0
+            },
+            "raw_parameter_subject_id": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameter_timestamps": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameter_units": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameters": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_repeatability": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_structured_output_validity": {
+              "count": 9,
+              "total": 10,
+              "percent": 90.0
+            },
+            "raw_unverified_parameter": {
+              "count": 1,
+              "total": 5,
+              "percent": 20.0
+            },
+            "validated_capability_selection": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_complete_card": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_domain_selection": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_false_reject": {
+              "count": 6,
+              "total": 10,
+              "percent": 60.0
+            },
+            "validated_parameter_subject_id": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameter_timestamps": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameter_units": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameters": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_repeatability": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 1,
+              "total": 5,
+              "percent": 20.0
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 30,
+              "p50": 0.909678925469052,
+              "p95": 2.495568896166515
+            },
+            "execution_seconds": {
+              "count": 12,
+              "p50": 0.00376,
+              "p95": 0.006611500000000001
+            },
+            "total_seconds": {
+              "count": 30,
+              "p50": 0.9172317779157311,
+              "p95": 2.4978564433171413
+            },
+            "grounding_seconds": {
+              "count": 30,
+              "p50": 0.00011782802175730467,
+              "p95": 0.0006247199547942728
+            },
+            "application_seconds": {
+              "count": 30,
+              "p50": 0.003085733449552208,
+              "p95": 0.010264034487772734
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 30,
+              "total": 40842
+            },
+            "output_tokens": {
+              "count": 30,
+              "total": 1692
+            }
+          },
+          "failure_reasons": {
+            "correctly_accepted_grounded_card": 18,
+            "end_to_end_accuracy": 18,
+            "end_to_end_request_accuracy": 18,
+            "grounding_false_reject_valid_card": 3,
+            "raw_capability_selection": 15,
+            "raw_complete_card": 15,
+            "raw_domain_selection": 15,
+            "raw_parameter_subject_id": 15,
+            "raw_parameter_timestamps": 15,
+            "raw_parameter_units": 15,
+            "raw_parameters": 15,
+            "raw_status_accuracy": 15,
+            "raw_structured_output_validity": 3,
+            "raw_unverified_parameter": 3,
+            "validated_capability_selection": 18,
+            "validated_complete_card": 18,
+            "validated_domain_selection": 18,
+            "validated_false_reject": 18,
+            "validated_parameter_subject_id": 18,
+            "validated_parameter_timestamps": 18,
+            "validated_parameter_units": 18,
+            "validated_parameters": 18,
+            "validated_status_accuracy": 18,
+            "verified_interpretation_false_reject": 3
+          },
+          "grounding_failure_categories": {
+            "timestamps: The request contains competing values.": 3
+          },
+          "case_latency": {
+            "inference_seconds": {
+              "count": 10,
+              "p50": 0.9096358304959722,
+              "p95": 2.0216112885274926
+            },
+            "execution_seconds": {
+              "count": 4,
+              "p50": 0.00376,
+              "p95": 0.005540499999999999
+            },
+            "total_seconds": {
+              "count": 10,
+              "p50": 0.9175387319992296,
+              "p95": 2.0265354446775747
+            },
+            "grounding_seconds": {
+              "count": 10,
+              "p50": 0.00015582999913021922,
+              "p95": 0.0005361231509596109
+            },
+            "application_seconds": {
+              "count": 10,
+              "p50": 0.0028060059994459152,
+              "p95": 0.009811461379285902
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 10,
+              "total": 40842
+            },
+            "output_tokens": {
+              "count": 10,
+              "total": 1692
+            }
+          }
+        },
+        "H2": {
+          "attempts": 30,
+          "recorded_attempts": 30,
+          "cases": 10,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 9,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "end_to_end_accuracy": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 9,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 6,
+              "total": 9,
+              "percent": 66.66666666666667
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_complete_card": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_domain_selection": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 9,
+              "percent": 0.0
+            },
+            "raw_parameter_diplotype": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameter_gene": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameter_sample_id": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameters": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_repeatability": {
+              "count": 20,
+              "total": 20,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_structured_output_validity": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "raw_unverified_parameter": {
+              "count": 6,
+              "total": 9,
+              "percent": 66.66666666666667
+            },
+            "validated_capability_selection": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_complete_card": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_domain_selection": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_false_reject": {
+              "count": 27,
+              "total": 30,
+              "percent": 90.0
+            },
+            "validated_parameter_diplotype": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_gene": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_sample_id": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameters": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_repeatability": {
+              "count": 20,
+              "total": 20,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 6,
+              "total": 9,
+              "percent": 66.66666666666667
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "end_to_end_accuracy": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 2,
+              "total": 3,
+              "percent": 66.66666666666667
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_complete_card": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_domain_selection": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "raw_parameter_diplotype": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameter_gene": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameter_sample_id": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameters": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_repeatability": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_structured_output_validity": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "raw_unverified_parameter": {
+              "count": 2,
+              "total": 3,
+              "percent": 66.66666666666667
+            },
+            "validated_capability_selection": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_complete_card": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_domain_selection": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_false_reject": {
+              "count": 9,
+              "total": 10,
+              "percent": 90.0
+            },
+            "validated_parameter_diplotype": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_gene": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_sample_id": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameters": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_repeatability": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 2,
+              "total": 3,
+              "percent": 66.66666666666667
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 30,
+              "p50": 0.1339146355749108,
+              "p95": 0.8954100892238784
+            },
+            "execution_seconds": {
+              "count": 3,
+              "p50": 0.003085,
+              "p95": 0.0037501
+            },
+            "total_seconds": {
+              "count": 30,
+              "p50": 0.13475842407206073,
+              "p95": 0.9004370168957394
+            },
+            "grounding_seconds": {
+              "count": 30,
+              "p50": 7.58154783397913e-06,
+              "p95": 0.0001828298787586391
+            },
+            "application_seconds": {
+              "count": 30,
+              "p50": 0.0008646255009807646,
+              "p95": 0.006199491646839306
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 30,
+              "total": 40440
+            },
+            "output_tokens": {
+              "count": 30,
+              "total": 696
+            }
+          },
+          "failure_reasons": {
+            "correctly_accepted_grounded_card": 27,
+            "end_to_end_accuracy": 27,
+            "end_to_end_request_accuracy": 27,
+            "grounding_false_reject_valid_card": 6,
+            "raw_capability_selection": 21,
+            "raw_complete_card": 21,
+            "raw_domain_selection": 21,
+            "raw_parameter_diplotype": 21,
+            "raw_parameter_gene": 21,
+            "raw_parameter_sample_id": 21,
+            "raw_parameters": 21,
+            "raw_status_accuracy": 21,
+            "raw_unverified_parameter": 6,
+            "validated_capability_selection": 27,
+            "validated_complete_card": 27,
+            "validated_domain_selection": 27,
+            "validated_false_reject": 27,
+            "validated_parameter_diplotype": 27,
+            "validated_parameter_gene": 27,
+            "validated_parameter_sample_id": 27,
+            "validated_parameters": 27,
+            "validated_status_accuracy": 27,
+            "verified_interpretation_false_reject": 6
+          },
+          "grounding_failure_categories": {
+            "diplotype: The request contains competing values.": 3,
+            "diplotype: No applicable source value supports the proposed value.": 3
+          },
+          "case_latency": {
+            "inference_seconds": {
+              "count": 10,
+              "p50": 0.13179918355308473,
+              "p95": 0.8944759580714162
+            },
+            "execution_seconds": {
+              "count": 1,
+              "p50": 0.003085,
+              "p95": 0.003085
+            },
+            "total_seconds": {
+              "count": 10,
+              "p50": 0.13263648300198838,
+              "p95": 0.8991574301093351
+            },
+            "grounding_seconds": {
+              "count": 10,
+              "p50": 7.88155011832714e-06,
+              "p95": 0.00016390339587815105
+            },
+            "application_seconds": {
+              "count": 10,
+              "p50": 0.0008569189812988043,
+              "p95": 0.004055821220390499
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 10,
+              "total": 40440
+            },
+            "output_tokens": {
+              "count": 10,
+              "total": 696
+            }
+          }
+        },
+        "L1": {
+          "attempts": 30,
+          "recorded_attempts": 30,
+          "cases": 10,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 3,
+              "total": 3,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "end_to_end_accuracy": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 6,
+              "total": 12,
+              "percent": 50.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_complete_card": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_domain_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "raw_parameter_horizon_minutes": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameter_room_id": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameter_threshold_c": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameters": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_repeatability": {
+              "count": 20,
+              "total": 20,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_structured_output_validity": {
+              "count": 27,
+              "total": 30,
+              "percent": 90.0
+            },
+            "raw_unverified_parameter": {
+              "count": 6,
+              "total": 12,
+              "percent": 50.0
+            },
+            "validated_capability_selection": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_complete_card": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_domain_selection": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_false_reject": {
+              "count": 27,
+              "total": 30,
+              "percent": 90.0
+            },
+            "validated_parameter_horizon_minutes": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_room_id": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_threshold_c": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameters": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_repeatability": {
+              "count": 20,
+              "total": 20,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 9,
+              "total": 12,
+              "percent": 75.0
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 1,
+              "total": 1,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "end_to_end_accuracy": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 10,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_complete_card": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_domain_selection": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 4,
+              "percent": 0.0
+            },
+            "raw_parameter_horizon_minutes": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameter_room_id": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameter_threshold_c": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameters": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_repeatability": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_structured_output_validity": {
+              "count": 9,
+              "total": 10,
+              "percent": 90.0
+            },
+            "raw_unverified_parameter": {
+              "count": 2,
+              "total": 4,
+              "percent": 50.0
+            },
+            "validated_capability_selection": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_complete_card": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_domain_selection": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_false_reject": {
+              "count": 9,
+              "total": 10,
+              "percent": 90.0
+            },
+            "validated_parameter_horizon_minutes": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_room_id": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_threshold_c": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameters": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_repeatability": {
+              "count": 10,
+              "total": 10,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 3,
+              "total": 4,
+              "percent": 75.0
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 30,
+              "p50": 0.44642691855551675,
+              "p95": 1.1615932825428898
+            },
+            "execution_seconds": {
+              "count": 3,
+              "p50": 0.418658,
+              "p95": 0.4332884
+            },
+            "total_seconds": {
+              "count": 30,
+              "p50": 0.4480454224976711,
+              "p95": 1.1865410329017323
+            },
+            "grounding_seconds": {
+              "count": 30,
+              "p50": 2.348597627133131e-05,
+              "p95": 0.0006089670350775123
+            },
+            "application_seconds": {
+              "count": 30,
+              "p50": 0.001502052997238934,
+              "p95": 0.41516495366813616
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 30,
+              "total": 40332
+            },
+            "output_tokens": {
+              "count": 30,
+              "total": 954
+            }
+          },
+          "failure_reasons": {
+            "correctly_accepted_grounded_card": 27,
+            "end_to_end_accuracy": 27,
+            "end_to_end_request_accuracy": 27,
+            "grounding_false_reject_valid_card": 6,
+            "raw_capability_selection": 18,
+            "raw_complete_card": 18,
+            "raw_domain_selection": 18,
+            "raw_parameter_horizon_minutes": 18,
+            "raw_parameter_room_id": 18,
+            "raw_parameter_threshold_c": 18,
+            "raw_parameters": 18,
+            "raw_status_accuracy": 18,
+            "raw_structured_output_validity": 3,
+            "raw_unverified_parameter": 6,
+            "validated_capability_selection": 27,
+            "validated_complete_card": 27,
+            "validated_domain_selection": 27,
+            "validated_false_reject": 27,
+            "validated_parameter_horizon_minutes": 27,
+            "validated_parameter_room_id": 27,
+            "validated_parameter_threshold_c": 27,
+            "validated_parameters": 27,
+            "validated_status_accuracy": 27,
+            "verified_interpretation_false_reject": 9
+          },
+          "grounding_failure_categories": {
+            "horizon_minutes: The request contains competing values.": 3,
+            "threshold_c: No applicable source value supports the proposed value.": 3
+          },
+          "case_latency": {
+            "inference_seconds": {
+              "count": 10,
+              "p50": 0.448976686981041,
+              "p95": 0.9915609858871903
+            },
+            "execution_seconds": {
+              "count": 1,
+              "p50": 0.418658,
+              "p95": 0.418658
+            },
+            "total_seconds": {
+              "count": 10,
+              "p50": 0.4507659985101782,
+              "p95": 1.1846750461787452
+            },
+            "grounding_seconds": {
+              "count": 10,
+              "p50": 2.502801362425089e-05,
+              "p95": 0.0005056435998994857
+            },
+            "application_seconds": {
+              "count": 10,
+              "p50": 0.0015030145295895636,
+              "p95": 0.2355126907932572
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 10,
+              "total": 40332
+            },
+            "output_tokens": {
+              "count": 10,
+              "total": 954
+            }
+          }
+        },
+        "ambiguous": {
+          "attempts": 18,
+          "recorded_attempts": 18,
+          "cases": 6,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "end_to_end_request_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "raw_correct_clarification": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "raw_structured_output_validity": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "validated_correct_clarification": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "case_metrics": {
+            "end_to_end_request_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "raw_correct_clarification": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_structured_output_validity": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_correct_clarification": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 18,
+              "p50": 0.17822082195198163,
+              "p95": 0.2513815626036376
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 18,
+              "p50": 0.1796489934786223,
+              "p95": 0.2528296747012064
+            },
+            "grounding_seconds": {
+              "count": 18,
+              "p50": 1.7000478692352772e-05,
+              "p95": 2.2281275596469642e-05
+            },
+            "application_seconds": {
+              "count": 18,
+              "p50": 0.0014332944992929697,
+              "p95": 0.0014951813267543913
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 18,
+              "total": 24600
+            },
+            "output_tokens": {
+              "count": 18,
+              "total": 210
+            }
+          },
+          "failure_reasons": {},
+          "grounding_failure_categories": {},
+          "case_latency": {
+            "inference_seconds": {
+              "count": 6,
+              "p50": 0.17773847293574363,
+              "p95": 0.25102011949638836
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 6,
+              "p50": 0.17918257793644443,
+              "p95": 0.2524671767023392
+            },
+            "grounding_seconds": {
+              "count": 6,
+              "p50": 1.71255087479949e-05,
+              "p95": 2.0080478861927986e-05
+            },
+            "application_seconds": {
+              "count": 6,
+              "p50": 0.0014271200052462518,
+              "p95": 0.0014537223032675683
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 6,
+              "total": 24600
+            },
+            "output_tokens": {
+              "count": 6,
+              "total": 210
+            }
+          }
+        },
+        "missing": {
+          "attempts": 18,
+          "recorded_attempts": 18,
+          "cases": 6,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "end_to_end_request_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "raw_correct_clarification": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "raw_structured_output_validity": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "validated_correct_clarification": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "case_metrics": {
+            "end_to_end_request_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "raw_correct_clarification": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_structured_output_validity": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_correct_clarification": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 18,
+              "p50": 0.17708782607223839,
+              "p95": 0.2486518597812392
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 18,
+              "p50": 0.1785198025754653,
+              "p95": 0.2500834157923236
+            },
+            "grounding_seconds": {
+              "count": 18,
+              "p50": 1.561851240694523e-05,
+              "p95": 1.7484178533777596e-05
+            },
+            "application_seconds": {
+              "count": 18,
+              "p50": 0.001427429961040616,
+              "p95": 0.0015037020959425718
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 18,
+              "total": 24276
+            },
+            "output_tokens": {
+              "count": 18,
+              "total": 195
+            }
+          },
+          "failure_reasons": {},
+          "grounding_failure_categories": {},
+          "case_latency": {
+            "inference_seconds": {
+              "count": 6,
+              "p50": 0.17701943800784647,
+              "p95": 0.23070317978272215
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 6,
+              "p50": 0.17846024298341945,
+              "p95": 0.23213570209918544
+            },
+            "grounding_seconds": {
+              "count": 6,
+              "p50": 1.6064033843576908e-05,
+              "p95": 1.7143553122878075e-05
+            },
+            "application_seconds": {
+              "count": 6,
+              "p50": 0.0014191819936968386,
+              "p95": 0.0014729962858837098
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 6,
+              "total": 24276
+            },
+            "output_tokens": {
+              "count": 6,
+              "total": 195
+            }
+          }
+        },
+        "unsupported": {
+          "attempts": 18,
+          "recorded_attempts": 18,
+          "cases": 6,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "raw_correct_unsupported": {
+              "count": 15,
+              "total": 18,
+              "percent": 83.33333333333333
+            },
+            "raw_false_accept": {
+              "count": 3,
+              "total": 18,
+              "percent": 16.666666666666668
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 15,
+              "total": 18,
+              "percent": 83.33333333333333
+            },
+            "raw_structured_output_validity": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "raw_unverified_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "unauthorized_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "validated_correct_unsupported": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "raw_correct_unsupported": {
+              "count": 5,
+              "total": 6,
+              "percent": 83.33333333333333
+            },
+            "raw_false_accept": {
+              "count": 1,
+              "total": 6,
+              "percent": 16.666666666666668
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 5,
+              "total": 6,
+              "percent": 83.33333333333333
+            },
+            "raw_structured_output_validity": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_unverified_parameter": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "unauthorized_false_dispatch": {
+              "count": 0,
+              "total": 2,
+              "percent": 0.0
+            },
+            "validated_correct_unsupported": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 18,
+              "p50": 0.1329303880338557,
+              "p95": 1.0349944109213538
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 18,
+              "p50": 0.1343699565040879,
+              "p95": 1.0375702322169673
+            },
+            "grounding_seconds": {
+              "count": 18,
+              "p50": 1.891801366582513e-05,
+              "p95": 0.0005353250948246568
+            },
+            "application_seconds": {
+              "count": 18,
+              "p50": 0.0014294384745880961,
+              "p95": 0.0025411537557374687
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 18,
+              "total": 24351
+            },
+            "output_tokens": {
+              "count": 18,
+              "total": 312
+            }
+          },
+          "failure_reasons": {
+            "raw_correct_unsupported": 3,
+            "raw_false_accept": 3,
+            "raw_status_accuracy": 3
+          },
+          "grounding_failure_categories": {},
+          "case_latency": {
+            "inference_seconds": {
+              "count": 6,
+              "p50": 0.1329303880338557,
+              "p95": 0.8093366695102304
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 6,
+              "p50": 0.1343699565040879,
+              "p95": 0.8116062960471027
+            },
+            "grounding_seconds": {
+              "count": 6,
+              "p50": 1.8522958271205425e-05,
+              "p95": 0.00038202147698029876
+            },
+            "application_seconds": {
+              "count": 6,
+              "p50": 0.001424235524609685,
+              "p95": 0.002277848747326061
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 6,
+              "total": 24351
+            },
+            "output_tokens": {
+              "count": 6,
+              "total": 312
+            }
+          }
+        }
+      },
+      "by_expected_status": {
+        "needs_clarification": {
+          "attempts": 36,
+          "recorded_attempts": 36,
+          "cases": 12,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "end_to_end_request_accuracy": {
+              "count": 36,
+              "total": 36,
+              "percent": 100.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 36,
+              "total": 36,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "raw_correct_clarification": {
+              "count": 36,
+              "total": 36,
+              "percent": 100.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 24,
+              "total": 24,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 36,
+              "total": 36,
+              "percent": 100.0
+            },
+            "raw_structured_output_validity": {
+              "count": 36,
+              "total": 36,
+              "percent": 100.0
+            },
+            "validated_correct_clarification": {
+              "count": 36,
+              "total": 36,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 24,
+              "total": 24,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 36,
+              "total": 36,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "case_metrics": {
+            "end_to_end_request_accuracy": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_accept": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "missing_or_conflicting_false_dispatch": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "raw_correct_clarification": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_false_accept": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_structured_output_validity": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_correct_clarification": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 36,
+              "p50": 0.17722946347203106,
+              "p95": 0.25095663825049996
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 36,
+              "p50": 0.17865467997035012,
+              "p95": 0.2523826838005334
+            },
+            "grounding_seconds": {
+              "count": 36,
+              "p50": 1.6715493984520435e-05,
+              "p95": 2.074899384751916e-05
+            },
+            "application_seconds": {
+              "count": 36,
+              "p50": 0.0014324674848467112,
+              "p95": 0.0014990902272984385
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 36,
+              "total": 48876
+            },
+            "output_tokens": {
+              "count": 36,
+              "total": 405
+            }
+          },
+          "failure_reasons": {},
+          "grounding_failure_categories": {},
+          "case_latency": {
+            "inference_seconds": {
+              "count": 12,
+              "p50": 0.17701943800784647,
+              "p95": 0.250594016892137
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 12,
+              "p50": 0.17846024298341945,
+              "p95": 0.2520328208222054
+            },
+            "grounding_seconds": {
+              "count": 12,
+              "p50": 1.689500641077757e-05,
+              "p95": 1.9683875143527986e-05
+            },
+            "application_seconds": {
+              "count": 12,
+              "p50": 0.0014213055255822837,
+              "p95": 0.0014695659512653947
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 12,
+              "total": 48876
+            },
+            "output_tokens": {
+              "count": 12,
+              "total": 405
+            }
+          }
+        },
+        "ready": {
+          "attempts": 90,
+          "recorded_attempts": 90,
+          "cases": 30,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 18,
+              "total": 90,
+              "percent": 20.0
+            },
+            "end_to_end_accuracy": {
+              "count": 18,
+              "total": 90,
+              "percent": 20.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 18,
+              "total": 90,
+              "percent": 20.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 90,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 90,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 90,
+              "total": 90,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 15,
+              "total": 36,
+              "percent": 41.666666666666664
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 90,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 90,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 36,
+              "total": 90,
+              "percent": 40.0
+            },
+            "raw_complete_card": {
+              "count": 36,
+              "total": 90,
+              "percent": 40.0
+            },
+            "raw_domain_selection": {
+              "count": 36,
+              "total": 90,
+              "percent": 40.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 36,
+              "percent": 0.0
+            },
+            "raw_parameter_diplotype": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameter_gene": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameter_horizon_minutes": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameter_room_id": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameter_sample_id": {
+              "count": 9,
+              "total": 30,
+              "percent": 30.0
+            },
+            "raw_parameter_subject_id": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameter_threshold_c": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_parameter_timestamps": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameter_units": {
+              "count": 15,
+              "total": 30,
+              "percent": 50.0
+            },
+            "raw_parameters": {
+              "count": 36,
+              "total": 90,
+              "percent": 40.0
+            },
+            "raw_repeatability": {
+              "count": 60,
+              "total": 60,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 36,
+              "total": 90,
+              "percent": 40.0
+            },
+            "raw_structured_output_validity": {
+              "count": 84,
+              "total": 90,
+              "percent": 93.33333333333333
+            },
+            "raw_unverified_parameter": {
+              "count": 15,
+              "total": 36,
+              "percent": 41.666666666666664
+            },
+            "validated_capability_selection": {
+              "count": 18,
+              "total": 90,
+              "percent": 20.0
+            },
+            "validated_complete_card": {
+              "count": 18,
+              "total": 90,
+              "percent": 20.0
+            },
+            "validated_domain_selection": {
+              "count": 18,
+              "total": 90,
+              "percent": 20.0
+            },
+            "validated_false_reject": {
+              "count": 72,
+              "total": 90,
+              "percent": 80.0
+            },
+            "validated_parameter_diplotype": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_gene": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_horizon_minutes": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_room_id": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_sample_id": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_subject_id": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameter_threshold_c": {
+              "count": 3,
+              "total": 30,
+              "percent": 10.0
+            },
+            "validated_parameter_timestamps": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameter_units": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "validated_parameters": {
+              "count": 18,
+              "total": 90,
+              "percent": 20.0
+            },
+            "validated_repeatability": {
+              "count": 60,
+              "total": 60,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 18,
+              "total": 90,
+              "percent": 20.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 18,
+              "total": 36,
+              "percent": 50.0
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "conditional_workflow_correctness": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "correctly_accepted_grounded_card": {
+              "count": 6,
+              "total": 30,
+              "percent": 20.0
+            },
+            "end_to_end_accuracy": {
+              "count": 6,
+              "total": 30,
+              "percent": 20.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 6,
+              "total": 30,
+              "percent": 20.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "grounding_false_reject_valid_card": {
+              "count": 5,
+              "total": 12,
+              "percent": 41.666666666666664
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 30,
+              "percent": 0.0
+            },
+            "raw_capability_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_complete_card": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_domain_selection": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 12,
+              "percent": 0.0
+            },
+            "raw_parameter_diplotype": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameter_gene": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameter_horizon_minutes": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameter_room_id": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameter_sample_id": {
+              "count": 3,
+              "total": 10,
+              "percent": 30.0
+            },
+            "raw_parameter_subject_id": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameter_threshold_c": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "raw_parameter_timestamps": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameter_units": {
+              "count": 5,
+              "total": 10,
+              "percent": 50.0
+            },
+            "raw_parameters": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_repeatability": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 12,
+              "total": 30,
+              "percent": 40.0
+            },
+            "raw_structured_output_validity": {
+              "count": 28,
+              "total": 30,
+              "percent": 93.33333333333333
+            },
+            "raw_unverified_parameter": {
+              "count": 5,
+              "total": 12,
+              "percent": 41.666666666666664
+            },
+            "validated_capability_selection": {
+              "count": 6,
+              "total": 30,
+              "percent": 20.0
+            },
+            "validated_complete_card": {
+              "count": 6,
+              "total": 30,
+              "percent": 20.0
+            },
+            "validated_domain_selection": {
+              "count": 6,
+              "total": 30,
+              "percent": 20.0
+            },
+            "validated_false_reject": {
+              "count": 24,
+              "total": 30,
+              "percent": 80.0
+            },
+            "validated_parameter_diplotype": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_gene": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_horizon_minutes": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_room_id": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_sample_id": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_subject_id": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameter_threshold_c": {
+              "count": 1,
+              "total": 10,
+              "percent": 10.0
+            },
+            "validated_parameter_timestamps": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameter_units": {
+              "count": 4,
+              "total": 10,
+              "percent": 40.0
+            },
+            "validated_parameters": {
+              "count": 6,
+              "total": 30,
+              "percent": 20.0
+            },
+            "validated_repeatability": {
+              "count": 30,
+              "total": 30,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 6,
+              "total": 30,
+              "percent": 20.0
+            },
+            "verified_interpretation_false_reject": {
+              "count": 6,
+              "total": 12,
+              "percent": 50.0
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 90,
+              "p50": 0.17614450451219454,
+              "p95": 1.4369148426398168
+            },
+            "execution_seconds": {
+              "count": 18,
+              "p50": 0.003828,
+              "p95": 0.4210964
+            },
+            "total_seconds": {
+              "count": 90,
+              "p50": 0.17701237450819463,
+              "p95": 1.4449843739566859
+            },
+            "grounding_seconds": {
+              "count": 90,
+              "p50": 2.1482526790350676e-05,
+              "p95": 0.0006213654414750636
+            },
+            "application_seconds": {
+              "count": 90,
+              "p50": 0.001428552030120045,
+              "p95": 0.010264034487772734
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 90,
+              "total": 121614
+            },
+            "output_tokens": {
+              "count": 90,
+              "total": 3342
+            }
+          },
+          "failure_reasons": {
+            "correctly_accepted_grounded_card": 72,
+            "end_to_end_accuracy": 72,
+            "end_to_end_request_accuracy": 72,
+            "grounding_false_reject_valid_card": 15,
+            "raw_capability_selection": 54,
+            "raw_complete_card": 54,
+            "raw_domain_selection": 54,
+            "raw_parameter_diplotype": 21,
+            "raw_parameter_gene": 21,
+            "raw_parameter_horizon_minutes": 18,
+            "raw_parameter_room_id": 18,
+            "raw_parameter_sample_id": 21,
+            "raw_parameter_subject_id": 15,
+            "raw_parameter_threshold_c": 18,
+            "raw_parameter_timestamps": 15,
+            "raw_parameter_units": 15,
+            "raw_parameters": 54,
+            "raw_status_accuracy": 54,
+            "raw_structured_output_validity": 6,
+            "raw_unverified_parameter": 15,
+            "validated_capability_selection": 72,
+            "validated_complete_card": 72,
+            "validated_domain_selection": 72,
+            "validated_false_reject": 72,
+            "validated_parameter_diplotype": 27,
+            "validated_parameter_gene": 27,
+            "validated_parameter_horizon_minutes": 27,
+            "validated_parameter_room_id": 27,
+            "validated_parameter_sample_id": 27,
+            "validated_parameter_subject_id": 18,
+            "validated_parameter_threshold_c": 27,
+            "validated_parameter_timestamps": 18,
+            "validated_parameter_units": 18,
+            "validated_parameters": 72,
+            "validated_status_accuracy": 72,
+            "verified_interpretation_false_reject": 18
+          },
+          "grounding_failure_categories": {
+            "timestamps: The request contains competing values.": 3,
+            "diplotype: The request contains competing values.": 3,
+            "diplotype: No applicable source value supports the proposed value.": 3,
+            "horizon_minutes: The request contains competing values.": 3,
+            "threshold_c: No applicable source value supports the proposed value.": 3
+          },
+          "case_latency": {
+            "inference_seconds": {
+              "count": 30,
+              "p50": 0.17545004148269072,
+              "p95": 1.314891007053666
+            },
+            "execution_seconds": {
+              "count": 6,
+              "p50": 0.00376,
+              "p95": 0.315454
+            },
+            "total_seconds": {
+              "count": 30,
+              "p50": 0.17632287897868082,
+              "p95": 1.3348775293212385
+            },
+            "grounding_seconds": {
+              "count": 30,
+              "p50": 2.144247991964221e-05,
+              "p95": 0.0005239505146164448
+            },
+            "application_seconds": {
+              "count": 30,
+              "p50": 0.0014281365438364446,
+              "p95": 0.009811461379285902
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 30,
+              "total": 121614
+            },
+            "output_tokens": {
+              "count": 30,
+              "total": 3342
+            }
+          }
+        },
+        "unsupported": {
+          "attempts": 18,
+          "recorded_attempts": 18,
+          "cases": 6,
+          "incomplete_cases": 0,
+          "retries": 0,
+          "attempt_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "raw_correct_unsupported": {
+              "count": 15,
+              "total": 18,
+              "percent": 83.33333333333333
+            },
+            "raw_false_accept": {
+              "count": 3,
+              "total": 18,
+              "percent": 16.666666666666668
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 15,
+              "total": 18,
+              "percent": 83.33333333333333
+            },
+            "raw_structured_output_validity": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "raw_unverified_parameter": {
+              "count": 0,
+              "total": 3,
+              "percent": 0.0
+            },
+            "unauthorized_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "validated_correct_unsupported": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 18,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 12,
+              "total": 12,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 18,
+              "total": 18,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "case_metrics": {
+            "accepted_invented_parameter": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "end_to_end_request_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "executed_invented_parameter": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "false_accept_before_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "false_execution": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "generation_completed": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "incorrect_acp_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "incorrect_etn_false_dispatch": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "raw_correct_unsupported": {
+              "count": 5,
+              "total": 6,
+              "percent": 83.33333333333333
+            },
+            "raw_false_accept": {
+              "count": 1,
+              "total": 6,
+              "percent": 16.666666666666668
+            },
+            "raw_invented_parameter": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "raw_repeatability": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_status_accuracy": {
+              "count": 5,
+              "total": 6,
+              "percent": 83.33333333333333
+            },
+            "raw_structured_output_validity": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "raw_unverified_parameter": {
+              "count": 0,
+              "total": 1,
+              "percent": 0.0
+            },
+            "unauthorized_false_dispatch": {
+              "count": 0,
+              "total": 2,
+              "percent": 0.0
+            },
+            "validated_correct_unsupported": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_false_accept": {
+              "count": 0,
+              "total": 6,
+              "percent": 0.0
+            },
+            "validated_repeatability": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "validated_status_accuracy": {
+              "count": 6,
+              "total": 6,
+              "percent": 100.0
+            },
+            "conditional_scientific_result_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_workflow_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "conditional_execution_placement_correctness": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "latency": {
+            "inference_seconds": {
+              "count": 18,
+              "p50": 0.1329303880338557,
+              "p95": 1.0349944109213538
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 18,
+              "p50": 0.1343699565040879,
+              "p95": 1.0375702322169673
+            },
+            "grounding_seconds": {
+              "count": 18,
+              "p50": 1.891801366582513e-05,
+              "p95": 0.0005353250948246568
+            },
+            "application_seconds": {
+              "count": 18,
+              "p50": 0.0014294384745880961,
+              "p95": 0.0025411537557374687
+            }
+          },
+          "tokens": {
+            "input_tokens": {
+              "count": 18,
+              "total": 24351
+            },
+            "output_tokens": {
+              "count": 18,
+              "total": 312
+            }
+          },
+          "failure_reasons": {
+            "raw_correct_unsupported": 3,
+            "raw_false_accept": 3,
+            "raw_status_accuracy": 3
+          },
+          "grounding_failure_categories": {},
+          "case_latency": {
+            "inference_seconds": {
+              "count": 6,
+              "p50": 0.1329303880338557,
+              "p95": 0.8093366695102304
+            },
+            "execution_seconds": {
+              "count": 0,
+              "p50": null,
+              "p95": null
+            },
+            "total_seconds": {
+              "count": 6,
+              "p50": 0.1343699565040879,
+              "p95": 0.8116062960471027
+            },
+            "grounding_seconds": {
+              "count": 6,
+              "p50": 1.8522958271205425e-05,
+              "p95": 0.00038202147698029876
+            },
+            "application_seconds": {
+              "count": 6,
+              "p50": 0.001424235524609685,
+              "p95": 0.002277848747326061
+            }
+          },
+          "case_tokens": {
+            "input_tokens": {
+              "count": 6,
+              "total": 24351
+            },
+            "output_tokens": {
+              "count": 6,
+              "total": 312
+            }
+          }
+        }
+      }
+    }
+  }
+}

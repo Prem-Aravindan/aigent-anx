@@ -112,3 +112,5 @@ EXP_002.01 adds an opt-in experimental endpoint at POST /api/experimental/v1/tex
 Configure ANX_API_TOKEN, ANX_EXPERIMENT_STRUCTURED_TOKEN and ANX_EXPERIMENT_TEXT_TOKEN with three distinct credentials. Set ANX_EXPERIMENT_TEXT_COMMAND to the trusted interpreter's command line in an authorized environment. The command receives the prompt on stdin and returns raw proposal JSON on stdout. ANX bounds the process to 240 seconds. The command is unnecessary when an in-process interpreter is injected. The legacy Scenario Studio uses its existing structured form and credential.
 
 [EXP_002.01 protocol, preflight and reproduction](results/EXP_002.01_grounded_interpretation/README.md)
+
+The completed EXP_002.01 comparison found that constrained decoding improved schema conformity, while both grounded arms tied the original at 18/90 end-to-end on valid held-out requests. [Comparison and recommendation](results/EXP_002.01_grounded_interpretation/runs/20261204_092336_2709338/comparison/report.md)

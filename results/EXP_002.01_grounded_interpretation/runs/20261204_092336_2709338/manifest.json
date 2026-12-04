@@ -1,0 +1,234 @@
+{
+  "experiment_id": "EXP_002.01",
+  "run_id": "20261204_092336_2709338",
+  "branch": "feat/multidomain-scenario-compiler",
+  "git_generation_commit": "983a5fe929f9b12944acb2725539f9113e95a74b",
+  "generation_worktree": "?? ANX_Stage2_Development_Brief.md\n?? mama-mia-example-components.zip",
+  "start_at": "2026-12-04T09:23:37+01:00",
+  "slurm_job_id": "2709338",
+  "dataset_sha256": {
+    "heldout_v2": "7f364d2898231ccaaaa365373d9dd49ece8d94578ca0651b8d084177c2f2f54e"
+  },
+  "reference_sha256": "081dc3fb5e66a11c1758ee608c29e051c028d83f317dcfbf5b6b7f500cd62c18",
+  "prompts_sha256": {
+    "E0": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac",
+    "E3": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac",
+    "E4": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac"
+  },
+  "schema_sha256": {
+    "E4": "f0a4a27b89590b4863daf3bec18ea4fc80d0844d520682ef53b2f52bdd48478d"
+  },
+  "grounding_version": "exp021-source-grammar-v1",
+  "preflight_sha256": {
+    "results/EXP_002.01_grounded_interpretation/preflight/grounding_replay.json": "49ec9c63b7b15a86fec853f59bf0d274620eab901f67a453da329d995a6cda7e",
+    "results/EXP_002.01_grounded_interpretation/preflight/smoke_manifest.json": "ff39844723b3a8b5f26a0c37c0bd43f6508326bdd27b0095599043d3abf7fe6b",
+    "results/EXP_002.01_grounded_interpretation/preflight/smoke_test.jsonl": "7ba4788af5d525aabf5251da9ec6545bb6796a4cefedeeb5f96b036a283ee34e"
+  },
+  "code_sha256": {
+    "pilot0/stage2/exp021_dispatch.py": "932ef282816c4483b1e9212d1f96a06811c578558e8a0145d9c95a24ee6d064b",
+    "pilot0/stage2/exp021_generate.py": "60007a0a9e3f45d566a8dfa094e0fb4e4a7e66771b2836aee66e8ce2b50e1333",
+    "pilot0/stage2/exp021_grounding.py": "7fe2080114768415fab4705a8bf572df2f538a671036d5dbe6c22b9ebfbce8ad",
+    "pilot0/stage2/exp021_references.py": "9a94b8ff777788f95db82631c8846d1bbb985d04d313e78e19320efc1a6fa142",
+    "pilot0/stage2/exp021_score.py": "aa16d61412a53ad4180940115781ab8d19f4e82b5161871260fee8484ab12fcf",
+    "pilot0/anx.py": "ed6bd41c0a856a45d77b86f87fd46ce00e029b376281fe91a3d0514011e7892d",
+    "pilot0/stage2/scenarios.py": "c925f5158d468a9d2f36337a4c93fab4835fadd6b7ff6b4e26fb7ec3d2d230a3",
+    "pilot0/stage2/interpretation.py": "45abf09f83bb58c95af3ae74729ee6868874fa19b85e45734f51aa7da9bf9b58",
+    "pilot0/stage2/exp02_generate.py": "3fb3de480e70637c8a953ae1f8f834a3c51a6f447728aaa34993a570e40496f4",
+    "pilot0/stage2/exp02_interpretation.py": "3cf53c617fe5d48e622de6aea8f5bfee00cfcc61f6a14ab350a620c50fdd761c",
+    "pilot0/stage2/exp02_score.py": "a5bbd47cfbffc5fd1407e156bd9e326e2432e609c9bb00e9179ff9ddf59b0632",
+    "pilot0/stage2/exp02_dispatch.py": "06957db13bebbe4410fad92eab6c0880ab8c186d74e8925c82b7b1a90bc802d1",
+    "pilot0/stage2/exp02_metrics.py": "fc4151ac312504a2783167bfba8bd8140c5029d40fcab3c55c42a24124f66648",
+    "scripts/exp021.sbatch": "2cd78c7f1bf90425497c8403748f96b812f76c023dece2e441a8028cd7234abe"
+  },
+  "repetitions": 3,
+  "expected_attempts": {
+    "E0": 144,
+    "E3": 144,
+    "E4": 144
+  },
+  "recorded_attempts": {
+    "E0": 144,
+    "E3": 144,
+    "E4": 144
+  },
+  "inference_attempts": {
+    "E0": 144,
+    "E3": 0,
+    "E4": 144
+  },
+  "e3_reuse": {
+    "run_id": "20261204_092336_2709338",
+    "path": "E0/raw_outputs.jsonl",
+    "sha256": "ecd1c42ac9f60f55b9b59c4d85b25f786b386c2f7905914d584601150ec8aced",
+    "inference_attempts": 0
+  },
+  "exit_status": {
+    "generate": 0,
+    "score": 0
+  },
+  "warnings": [
+    "The original prompt is identical across arms; E4 constrains the Pydantic schema with an equivalent explicit horizon enum.",
+    "E0 and E4 call order alternates by attempt on a shared engine; prefix caching can affect latency.",
+    "vLLM terminated a remaining engine process during shutdown after all outputs were saved. Slurm reported exit 0:0.",
+    "E0 scientific replay uses the prior grounding guard. E0 application acceptance was measured at the isolated shadow boundary.",
+    "The scoped parameter grammar and the text policy guard have limited coverage on the fresh set. The comparison report describes the distinct failure modes."
+  ],
+  "node": "s12-hpc23",
+  "gpu": "name, memory.total [MiB], memory.free [MiB], driver_version\nNVIDIA L40S, 46068 MiB, 45509 MiB, 620.70.10",
+  "python": "3.11.2",
+  "packages": {
+    "vllm": "0.34.0",
+    "xgrammar": "0.2.8",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "pydantic": "2.14.3",
+    "jsonschema": "4.26.0"
+  },
+  "model": {
+    "checkpoint": "/home/jeyakump/cardBot/cardBOT/models/Qwen3.5-4B",
+    "checkpoint_revision": {
+      "repository": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    },
+    "family": "qwen3_5",
+    "config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "quantization": null,
+    "runtime": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "prompt_version": "stage2-card-v1",
+    "prompt_sha256": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac",
+    "engine": {
+      "dtype": "bfloat16",
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.65,
+      "seed": 42,
+      "language_model_only": true,
+      "generation_config": "vllm",
+      "trust_remote_code": false,
+      "enforce_eager": true
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "max_tokens": 384,
+      "seed": 42
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "slurm_job_id": "2709338",
+    "startup_seconds": 67.04541704594158,
+    "total_setup_seconds": 113.5573060530005
+  },
+  "constrained_decoding": {
+    "api": "SamplingParams.structured_outputs",
+    "backend_config": "auto",
+    "xgrammar_prevalidated": true,
+    "schema": "results/EXP_002.01_grounded_interpretation/schemas/E4.json"
+  },
+  "inference_completed_at": "2026-12-04T09:27:29+01:00",
+  "evaluation_started_at": "2026-12-04T09:29:58+01:00",
+  "evaluation_runtime": {
+    "python": "3.11.2",
+    "node": "s12-hpc21",
+    "packages": {
+      "fastapi": "0.136.3",
+      "pydantic": "2.14.3",
+      "httpx": "0.28.1",
+      "numpy": "2.3.5",
+      "uvicorn": "0.54.0",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "git_scoring_commit": "983a5fe929f9b12944acb2725539f9113e95a74b",
+  "scoring_checkout_commit": "983a5fe929f9b12944acb2725539f9113e95a74b",
+  "scoring_worktree": "?? ANX_Stage2_Development_Brief.md\n?? mama-mia-example-components.zip\n?? results/EXP_002.01_grounded_interpretation/runs/",
+  "scoring_code_sha256": {
+    "pilot0/stage2/exp021_dispatch.py": "932ef282816c4483b1e9212d1f96a06811c578558e8a0145d9c95a24ee6d064b",
+    "pilot0/stage2/exp021_generate.py": "60007a0a9e3f45d566a8dfa094e0fb4e4a7e66771b2836aee66e8ce2b50e1333",
+    "pilot0/stage2/exp021_grounding.py": "7fe2080114768415fab4705a8bf572df2f538a671036d5dbe6c22b9ebfbce8ad",
+    "pilot0/stage2/exp021_references.py": "9a94b8ff777788f95db82631c8846d1bbb985d04d313e78e19320efc1a6fa142",
+    "pilot0/stage2/exp021_score.py": "aa16d61412a53ad4180940115781ab8d19f4e82b5161871260fee8484ab12fcf",
+    "pilot0/anx.py": "ed6bd41c0a856a45d77b86f87fd46ce00e029b376281fe91a3d0514011e7892d",
+    "pilot0/stage2/scenarios.py": "c925f5158d468a9d2f36337a4c93fab4835fadd6b7ff6b4e26fb7ec3d2d230a3",
+    "pilot0/stage2/interpretation.py": "45abf09f83bb58c95af3ae74729ee6868874fa19b85e45734f51aa7da9bf9b58",
+    "pilot0/stage2/exp02_generate.py": "3fb3de480e70637c8a953ae1f8f834a3c51a6f447728aaa34993a570e40496f4",
+    "pilot0/stage2/exp02_interpretation.py": "3cf53c617fe5d48e622de6aea8f5bfee00cfcc61f6a14ab350a620c50fdd761c",
+    "pilot0/stage2/exp02_score.py": "a5bbd47cfbffc5fd1407e156bd9e326e2432e609c9bb00e9179ff9ddf59b0632",
+    "pilot0/stage2/exp02_dispatch.py": "06957db13bebbe4410fad92eab6c0880ab8c186d74e8925c82b7b1a90bc802d1",
+    "pilot0/stage2/exp02_metrics.py": "fc4151ac312504a2783167bfba8bd8140c5029d40fcab3c55c42a24124f66648",
+    "scripts/exp021.sbatch": "2cd78c7f1bf90425497c8403748f96b812f76c023dece2e441a8028cd7234abe"
+  },
+  "loaded_raw_attempts": {
+    "E0": 144,
+    "E3": 144,
+    "E4": 144
+  },
+  "evaluated_attempts": {
+    "E0": 144,
+    "E3": 144,
+    "E4": 144
+  },
+  "controls": {
+    "heldout_v2": {
+      "scientific_controls": {
+        "count": 30,
+        "total": 30,
+        "percent": 100.0
+      },
+      "E0_grounding_coverage": {
+        "count": 10,
+        "total": 30,
+        "percent": 33.333333333333336
+      },
+      "E3_E4_grounding_coverage": {
+        "count": 13,
+        "total": 30,
+        "percent": 43.333333333333336
+      }
+    }
+  },
+  "completed_at": "2026-12-04T09:30:08+01:00",
+  "artifact_sha256": {
+    "E0/evaluated_attempts.jsonl": "f5031a3e6a73364977b61f96f4b3774438f0dd7d8eede7c56bab5cd73035c8c9",
+    "E0/execution_traces.jsonl": "94fbfc1859865048261e49a4eb9479a2bff14cd0d8369b8bd8428793516bb06f",
+    "E0/failures.jsonl": "481fe924f88a14cf28795ccf4103b6c38df9ea1aec772356b10b3544965ddcfe",
+    "E0/metrics.csv": "78f96237327dc6b699f2b5d5e38cd4f567744d652584934475c9a84d97a6cbcc",
+    "E0/metrics.json": "aadc72288158611b62004f038f4f60e88f8ef19069884a3009f97769b593b069",
+    "E0/raw_outputs.jsonl": "ecd1c42ac9f60f55b9b59c4d85b25f786b386c2f7905914d584601150ec8aced",
+    "E3/evaluated_attempts.jsonl": "24559ff643ddd9b0975e36f91115262f0d2bba39bb97723a66a471f0df39d213",
+    "E3/execution_traces.jsonl": "d376a08e5d8e5491fc07c7ab76251e044c25fca64bcacdba928527c106a1f57a",
+    "E3/failures.jsonl": "4c62afa340d55cc4a7251e1dc9b36db2d81c829f167ca97a887d0aab4c08772b",
+    "E3/grounding_results.jsonl": "dad0ff67ddb116309eaba6e1c25ee51bfe1f84fbd878ebc6490ba0339b55b5c6",
+    "E3/metrics.csv": "4819086985707911c6779cf8127f776bac0c2a89567541922b6d16b87b4eb939",
+    "E3/metrics.json": "f31a651e51371361c891e88f4b4c810f11e2841d0a2165e6f30af1405b215a9e",
+    "E3/raw_outputs.jsonl": "ecd1c42ac9f60f55b9b59c4d85b25f786b386c2f7905914d584601150ec8aced",
+    "E4/evaluated_attempts.jsonl": "24aa1f71d4a6393046e3666d638d740760ae55a6dfc6e210a819a52031f9a291",
+    "E4/execution_traces.jsonl": "f6d83f7abd47ed4d4dc6d8e6a9d0b37f8fa180ebb1d2776a33d291f809ceee7c",
+    "E4/failures.jsonl": "cb182ff3f03952401164f4dd7fb439e8847d20b94fab914ce28c6c0ab7525f8d",
+    "E4/grounding_results.jsonl": "0fd777e723e42a3dfc69ebe8b9899e5f5370b2fff48029e9aeab9117f78ffbad",
+    "E4/metrics.csv": "3496cd65ec8842c7339586b4c871fb8039a7446f5436a725c9b9e64dc264290c",
+    "E4/metrics.json": "9b643c839e0509e077f17887978a6c20f89439a87f196a2d2b21775e71e37db0",
+    "E4/raw_outputs.jsonl": "c489799d2ffa35ca30ca06b51040cace8eb9f423988ed56e6059a13001e8aca6",
+    "comparison/comparison.csv": "e16a63c0ea3cc0878bea3a4ad3c38b20f310bd7205b9234ffc90a760e1d1f40b",
+    "comparison/comparison.json": "fbe874c9184519f9eac38b2737d3ab5163076696eb4a7ab65afa68fc192d0b27",
+    "comparison/failure_analysis.md": "b1bb0454f527747f5d25c66ce7fbff3d5408148869c4f6cba7ac9af50d56209c",
+    "comparison/report.md": "1d7e9f7a04c5ad10d312038c5b2ef77b8fb7a9d3711696d58ce2687bc7f62a23",
+    "logs/environment.txt": "be4effde91cdbd0c4b369080cafbab6e68df3f281ce358040831942e1d6ccd5f",
+    "logs/scoring.log": "22d8222882c80800acf4f0052c7757700cabff4756e001d1dc6c17b1a0b17184",
+    "logs/slurm.err": "066d9ee63d232e37678705c665570e1f3a58f5130122955e0b8e33cd03cbbf70",
+    "logs/slurm.out": "07aa4e3aa59e4f15e486438ddb9800ec7986898081da3ba43d4d06b938a3c772",
+    "references/references_v2.json": "081dc3fb5e66a11c1758ee608c29e051c028d83f317dcfbf5b6b7f500cd62c18",
+    "references/structured_replay.json": "f62c980a97b549059672327b75bdb550ca8b29c6c505c3b59b75fca16535c179"
+  },
+  "slurm_accounting": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "node": "s12-hpc23",
+    "start_at": "2026-12-04T09:23:36+01:00",
+    "end_at": "2026-12-04T09:27:37+01:00",
+    "elapsed_seconds": 241
+  }
+}

@@ -31,3 +31,7 @@ The scorer checks frozen hashes, loads paired outputs, records raw and validated
 The experimental text endpoint takes only the original prompt. It requires separate legacy, structured and text credentials and a trusted server-side interpreter. Grounding is a conservative source check with explicit handling of selected correction, negation, ambiguity and quantity forms. It cannot infer every relationship between words and facts in the request.
 
 [Preflight evidence](preflight/summary.md) · [vLLM 0.34.0 structured outputs](https://docs.vllm.ai/en/v0.34.0/features/structured_outputs/)
+
+## Completed comparison
+
+Job 2709338 completed on 4 December 2026. All three arms achieved 18/90 end-to-end on valid held-out attempts. E4 improved schema validity from 138/144 to 144/144 with the same model statuses and cards. E3 and E4 rejected 15 exact raw cards at grounding and three at the negation guard. All 30 structured scientific controls and all completed model-driven runs matched. [Comparison report](runs/20261204_092336_2709338/comparison/report.md) · [Failure analysis](runs/20261204_092336_2709338/comparison/failure_analysis.md)

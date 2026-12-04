@@ -1,0 +1,5464 @@
+{
+  "heldout_v2": {
+    "L1-01": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "b39dfa4b-bce4-47fe-aaa2-9d8835f51543",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 30,
+              "threshold_c": 28.64
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:04.038883Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "b39dfa4b-bce4-47fe-aaa2-9d8835f51543",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 30,
+              "threshold_c": 28.64
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:04.038883Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:04.041745Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:04.049791Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:04.074982Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:04.432980Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "b110a2bf-f726-4744-8ae1-5cebb6adf4fb",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2871,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                }
+              ]
+            },
+            "peak_c": 28.71,
+            "exceeds_threshold": true
+          },
+          "error": null
+        },
+        "seconds": 0.4000210789963603,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/b110a2bf-f726-4744-8ae1-5cebb6adf4fb",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "threshold_c": {
+            "value": 28.64,
+            "text": "28.64\u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "horizon_minutes"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 30,
+            "text": "half an hour",
+            "source": "normalized"
+          },
+          "threshold_c": {
+            "value": 28.64,
+            "text": "28.64\u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "L1-02": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "737cf4a8-2e68-4ff3-b585-a2b1d22606ee",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 75,
+              "threshold_c": 28.81
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:04.440444Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "737cf4a8-2e68-4ff3-b585-a2b1d22606ee",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 75,
+              "threshold_c": 28.81
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:04.440444Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:04.443244Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:04.456126Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:04.511148Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:04.870758Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "a5ecc27e-78d6-4f36-8f4e-36b60c72a0b8",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2868,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                },
+                {
+                  "at": "2026-10-31T14:30:00Z",
+                  "temperature_c": 28.8
+                },
+                {
+                  "at": "2026-10-31T14:45:00Z",
+                  "temperature_c": 28.89
+                },
+                {
+                  "at": "2026-10-31T15:00:00Z",
+                  "temperature_c": 28.96
+                }
+              ]
+            },
+            "peak_c": 28.96,
+            "exceeds_threshold": true
+          },
+          "error": null
+        },
+        "seconds": 0.4369985139928758,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/a5ecc27e-78d6-4f36-8f4e-36b60c72a0b8",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "threshold_c": {
+            "value": 28.81,
+            "text": "28.81 degrees Celsius",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "The request contains competing values."
+        },
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "threshold_c": {
+            "value": 28.81,
+            "text": "28.81 degrees Celsius",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "The request contains competing values."
+        },
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "L1-03": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "5149cec7-0aec-4a4a-9ad2-f1b10986e62f",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 90,
+              "threshold_c": 29.01
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:04.878756Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "5149cec7-0aec-4a4a-9ad2-f1b10986e62f",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 90,
+              "threshold_c": 29.01
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:04.878756Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:04.881736Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:04.928813Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:04.972323Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:05.329199Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "3e762e1c-8a31-40a8-b853-83a6b4624914",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2867,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                },
+                {
+                  "at": "2026-10-31T14:30:00Z",
+                  "temperature_c": 28.8
+                },
+                {
+                  "at": "2026-10-31T14:45:00Z",
+                  "temperature_c": 28.89
+                },
+                {
+                  "at": "2026-10-31T15:00:00Z",
+                  "temperature_c": 28.96
+                },
+                {
+                  "at": "2026-10-31T15:15:00Z",
+                  "temperature_c": 29.01
+                }
+              ]
+            },
+            "peak_c": 29.01,
+            "exceeds_threshold": false
+          },
+          "error": null
+        },
+        "seconds": 0.457574276952073,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/3e762e1c-8a31-40a8-b853-83a6b4624914",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 90,
+            "text": "90-minute",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "threshold_c": "The request contains competing values."
+        },
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 90,
+            "text": "90-minute",
+            "source": "explicit"
+          },
+          "threshold_c": {
+            "value": 29.01,
+            "text": "29.01\u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {
+          "threshold_c": [
+            {
+              "text": "25.2\u00b0C",
+              "reason": "explicitly_superseded"
+            }
+          ]
+        }
+      }
+    },
+    "L1-04": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "ea2dd04c-5493-4d12-a0ae-22e3175efda6",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 90,
+              "threshold_c": 26.4
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:05.337301Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "ea2dd04c-5493-4d12-a0ae-22e3175efda6",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 90,
+              "threshold_c": 26.4
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:05.337301Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:05.339970Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:05.357858Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:05.415790Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:05.773053Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "67649c6d-793d-4ab3-88a6-5dfd67d79e14",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2867,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                },
+                {
+                  "at": "2026-10-31T14:30:00Z",
+                  "temperature_c": 28.8
+                },
+                {
+                  "at": "2026-10-31T14:45:00Z",
+                  "temperature_c": 28.89
+                },
+                {
+                  "at": "2026-10-31T15:00:00Z",
+                  "temperature_c": 28.96
+                },
+                {
+                  "at": "2026-10-31T15:15:00Z",
+                  "temperature_c": 29.01
+                }
+              ]
+            },
+            "peak_c": 29.01,
+            "exceeds_threshold": true
+          },
+          "error": null
+        },
+        "seconds": 0.4440026889787987,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/67649c6d-793d-4ab3-88a6-5dfd67d79e14",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "threshold_c": {
+            "value": 26.4,
+            "text": "26.4\u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "horizon_minutes"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "threshold_c": {
+            "value": 26.4,
+            "text": "26.4\u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "horizon_minutes"
+        ],
+        "excluded": {}
+      }
+    },
+    "L1-05": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "7f353438-5e45-4fa0-a21f-0e4d2cbc80ce",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 105,
+              "threshold_c": 28.91
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:05.781709Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "7f353438-5e45-4fa0-a21f-0e4d2cbc80ce",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 105,
+              "threshold_c": 28.91
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:05.781709Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:05.784413Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:05.802060Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:05.895598Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:06.253957Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "bf591c0c-8fed-4e73-990a-21253da0e013",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2866,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                },
+                {
+                  "at": "2026-10-31T14:30:00Z",
+                  "temperature_c": 28.8
+                },
+                {
+                  "at": "2026-10-31T14:45:00Z",
+                  "temperature_c": 28.89
+                },
+                {
+                  "at": "2026-10-31T15:00:00Z",
+                  "temperature_c": 28.96
+                },
+                {
+                  "at": "2026-10-31T15:15:00Z",
+                  "temperature_c": 29.01
+                },
+                {
+                  "at": "2026-10-31T15:30:00Z",
+                  "temperature_c": 29.07
+                }
+              ]
+            },
+            "peak_c": 29.07,
+            "exceeds_threshold": true
+          },
+          "error": null
+        },
+        "seconds": 0.47895475500263274,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/bf591c0c-8fed-4e73-990a-21253da0e013",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "threshold_c": {
+            "value": 28.91,
+            "text": "28.91 degrees Celsius",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "horizon_minutes"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "threshold_c": {
+            "value": 28.91,
+            "text": "28.91 degrees Celsius",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "horizon_minutes"
+        ],
+        "excluded": {}
+      }
+    },
+    "L1-06": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "727624e7-8c4c-401c-b1f1-7e7da0d9fd2c",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 15,
+              "threshold_c": 28.76
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:06.262259Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "727624e7-8c4c-401c-b1f1-7e7da0d9fd2c",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 15,
+              "threshold_c": 28.76
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:06.262259Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:06.265303Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:06.284980Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:06.336209Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:06.692716Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "5940b9b4-ee92-44c7-9125-bf74433aae9f",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2872,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                }
+              ]
+            },
+            "peak_c": 28.62,
+            "exceeds_threshold": false
+          },
+          "error": null
+        },
+        "seconds": 0.4386011839378625,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/5940b9b4-ee92-44c7-9125-bf74433aae9f",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 15,
+            "text": "fifteen minutes",
+            "source": "normalized"
+          }
+        },
+        "errors": {
+          "threshold_c": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "threshold_c"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 15,
+            "text": "fifteen minutes",
+            "source": "normalized"
+          }
+        },
+        "errors": {
+          "threshold_c": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "threshold_c"
+        ],
+        "excluded": {}
+      }
+    },
+    "L1-07": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "a0461d87-7fa0-441c-906f-43fe0a5e8397",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 75,
+              "threshold_c": 28.67
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:06.701079Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "a0461d87-7fa0-441c-906f-43fe0a5e8397",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 75,
+              "threshold_c": 28.67
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:06.701079Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:06.703615Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:06.712519Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:06.750476Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:07.107518Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "673b9a9b-9994-47a0-8940-9e88d42b6f39",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2868,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                },
+                {
+                  "at": "2026-10-31T14:30:00Z",
+                  "temperature_c": 28.8
+                },
+                {
+                  "at": "2026-10-31T14:45:00Z",
+                  "temperature_c": 28.89
+                },
+                {
+                  "at": "2026-10-31T15:00:00Z",
+                  "temperature_c": 28.96
+                }
+              ]
+            },
+            "peak_c": 28.96,
+            "exceeds_threshold": true
+          },
+          "error": null
+        },
+        "seconds": 0.41325601004064083,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/673b9a9b-9994-47a0-8940-9e88d42b6f39",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "No source quantity supports the proposed value.",
+          "threshold_c": "The request contains competing values."
+        },
+        "invented_fields": [
+          "horizon_minutes"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "horizon_minutes": "No applicable source value supports the proposed value.",
+          "threshold_c": "The request contains competing values."
+        },
+        "invented_fields": [
+          "horizon_minutes"
+        ],
+        "excluded": {}
+      }
+    },
+    "L1-08": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "23fdeff6-2b08-445d-b92d-d03513a7d27a",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 120,
+              "threshold_c": 30.15
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:07.116085Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "23fdeff6-2b08-445d-b92d-d03513a7d27a",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 120,
+              "threshold_c": 30.15
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:07.116085Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:07.118759Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:07.167924Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:07.229758Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:07.587156Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "5be92cfa-8f5a-4de7-ad3c-24a6953ebcbe",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2865,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                },
+                {
+                  "at": "2026-10-31T14:30:00Z",
+                  "temperature_c": 28.8
+                },
+                {
+                  "at": "2026-10-31T14:45:00Z",
+                  "temperature_c": 28.89
+                },
+                {
+                  "at": "2026-10-31T15:00:00Z",
+                  "temperature_c": 28.96
+                },
+                {
+                  "at": "2026-10-31T15:15:00Z",
+                  "temperature_c": 29.01
+                },
+                {
+                  "at": "2026-10-31T15:30:00Z",
+                  "temperature_c": 29.07
+                },
+                {
+                  "at": "2026-10-31T15:45:00Z",
+                  "temperature_c": 29.12
+                }
+              ]
+            },
+            "peak_c": 29.12,
+            "exceeds_threshold": false
+          },
+          "error": null
+        },
+        "seconds": 0.47904123493935913,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/5be92cfa-8f5a-4de7-ad3c-24a6953ebcbe",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 120,
+            "text": "2 hours",
+            "source": "normalized"
+          },
+          "threshold_c": {
+            "value": 30.15,
+            "text": "30.15\u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 120,
+            "text": "2 hours",
+            "source": "normalized"
+          },
+          "threshold_c": {
+            "value": 30.15,
+            "text": "30.15\u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "L1-09": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "16f883b5-d3b3-4249-a558-a5500371732b",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 45,
+              "threshold_c": 28.5
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:07.596375Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "16f883b5-d3b3-4249-a558-a5500371732b",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 45,
+              "threshold_c": 28.5
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:07.596375Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:07.599030Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:07.617111Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:07.656735Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:08.013791Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "30075899-0b28-4d22-8345-73a5fb357656",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2870,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                },
+                {
+                  "at": "2026-10-31T14:30:00Z",
+                  "temperature_c": 28.8
+                }
+              ]
+            },
+            "peak_c": 28.8,
+            "exceeds_threshold": true
+          },
+          "error": null
+        },
+        "seconds": 0.42565428803209215,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/30075899-0b28-4d22-8345-73a5fb357656",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 45,
+            "text": ".75 h",
+            "source": "normalized"
+          },
+          "threshold_c": {
+            "value": 28.5,
+            "text": "+28.5 \u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 45,
+            "text": ".75 h",
+            "source": "normalized"
+          },
+          "threshold_c": {
+            "value": 28.5,
+            "text": "+28.5 \u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "L1-10": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "ae340122-6b04-439c-b22f-d22299adbeb5",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 60,
+              "threshold_c": 28.87
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.022453Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "ae340122-6b04-439c-b22f-d22299adbeb5",
+          "scenario": {
+            "scenario_id": "room_temperature_forecast",
+            "parameters": {
+              "room_id": "demo-room",
+              "horizon_minutes": 60,
+              "threshold_c": 28.87
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.022453Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.025320Z",
+              "stage": "requesting_data",
+              "message": "Requested sensor history from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.038230Z",
+              "stage": "submitting_job",
+              "message": "Validated 2,880 readings. Submitting one ACP job."
+            },
+            {
+              "at": "2026-12-04T08:30:08.116052Z",
+              "stage": "waiting_for_forecast",
+              "message": "ACP accepted the job. Waiting for the forecast."
+            },
+            {
+              "at": "2026-12-04T08:30:08.474086Z",
+              "stage": "completed",
+              "message": "Forecast received and evaluated against the scenario threshold."
+            }
+          ],
+          "domain": "building",
+          "placement": "acp",
+          "model_version": "autoregressive-ridge-v1",
+          "data_scope": "synthetic-temperature-v1",
+          "workflow": [
+            "etn_history",
+            "acp_forecast",
+            "anx_threshold"
+          ],
+          "acp_job_id": "1d2bbad3-85f6-4bb0-b679-9d076d033c3d",
+          "result": {
+            "dataset_id": "synthetic-temperature-v1",
+            "reading_count": 2880,
+            "recent_observations": [
+              {
+                "at": "2026-10-31T11:00:00Z",
+                "indoor_c": 27.3,
+                "outdoor_c": 33.37
+              },
+              {
+                "at": "2026-10-31T11:15:00Z",
+                "indoor_c": 27.35,
+                "outdoor_c": 34.4
+              },
+              {
+                "at": "2026-10-31T11:30:00Z",
+                "indoor_c": 27.52,
+                "outdoor_c": 34.73
+              },
+              {
+                "at": "2026-10-31T11:45:00Z",
+                "indoor_c": 27.5,
+                "outdoor_c": 34.66
+              },
+              {
+                "at": "2026-10-31T12:00:00Z",
+                "indoor_c": 27.71,
+                "outdoor_c": 34.15
+              },
+              {
+                "at": "2026-10-31T12:15:00Z",
+                "indoor_c": 27.9,
+                "outdoor_c": 34.72
+              },
+              {
+                "at": "2026-10-31T12:30:00Z",
+                "indoor_c": 27.89,
+                "outdoor_c": 34.71
+              },
+              {
+                "at": "2026-10-31T12:45:00Z",
+                "indoor_c": 28.13,
+                "outdoor_c": 36.38
+              },
+              {
+                "at": "2026-10-31T13:00:00Z",
+                "indoor_c": 28.27,
+                "outdoor_c": 35.66
+              },
+              {
+                "at": "2026-10-31T13:15:00Z",
+                "indoor_c": 28.41,
+                "outdoor_c": 35.57
+              },
+              {
+                "at": "2026-10-31T13:30:00Z",
+                "indoor_c": 28.5,
+                "outdoor_c": 36.57
+              },
+              {
+                "at": "2026-10-31T13:45:00Z",
+                "indoor_c": 28.48,
+                "outdoor_c": 36.38
+              }
+            ],
+            "forecast": {
+              "model": "autoregressive-ridge-v1",
+              "training_windows": 2869,
+              "points": [
+                {
+                  "at": "2026-10-31T14:00:00Z",
+                  "temperature_c": 28.62
+                },
+                {
+                  "at": "2026-10-31T14:15:00Z",
+                  "temperature_c": 28.71
+                },
+                {
+                  "at": "2026-10-31T14:30:00Z",
+                  "temperature_c": 28.8
+                },
+                {
+                  "at": "2026-10-31T14:45:00Z",
+                  "temperature_c": 28.89
+                }
+              ]
+            },
+            "peak_c": 28.89,
+            "exceeds_threshold": true
+          },
+          "error": null
+        },
+        "seconds": 0.45830856601241976,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "GET",
+            "path": "/api/v1/rooms/demo-room/history",
+            "status": 200
+          },
+          {
+            "service": "acp",
+            "method": "POST",
+            "path": "/api/v1/jobs",
+            "status": 202
+          },
+          {
+            "service": "acp",
+            "method": "GET",
+            "path": "/api/v1/jobs/1d2bbad3-85f6-4bb0-b679-9d076d033c3d",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 1,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 60,
+            "text": "1 h",
+            "source": "normalized"
+          },
+          "threshold_c": {
+            "value": 28.87,
+            "text": "28.87 \u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "room_id": {
+            "value": "demo-room",
+            "text": "demo-room",
+            "source": "explicit"
+          },
+          "horizon_minutes": {
+            "value": 60,
+            "text": "1 h",
+            "source": "normalized"
+          },
+          "threshold_c": {
+            "value": 28.87,
+            "text": "28.87 \u00b0C",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H1-01": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "6fe1688b-640b-4bdd-88c6-eb63811c8312",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.24,
+                1.06,
+                1.92,
+                2.68,
+                3.61
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.482491Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "6fe1688b-640b-4bdd-88c6-eb63811c8312",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.24,
+                1.06,
+                1.92,
+                2.68,
+                3.61
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.482491Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.485387Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.488552Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 5,
+            "units": "bpm",
+            "mean_bpm": 71.21661721068249
+          },
+          "error": null
+        },
+        "seconds": 0.011278175981715322,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "milliseconds",
+            "source": "normalized"
+          },
+          "timestamps": {
+            "value": [
+              0.24,
+              1.06,
+              1.92,
+              2.68,
+              3.61
+            ],
+            "text": "240, 1060, 1920, 2680, 3610",
+            "source": "normalized"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "milliseconds",
+            "source": "normalized"
+          },
+          "timestamps": {
+            "value": [
+              0.24,
+              1.06,
+              1.92,
+              2.68,
+              3.61
+            ],
+            "text": "240, 1060, 1920, 2680, 3610",
+            "source": "normalized"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H1-02": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "96b77cf1-c0a0-447e-99a0-951af9044103",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                3.2,
+                4.03,
+                4.85,
+                5.79
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.493343Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "96b77cf1-c0a0-447e-99a0-951af9044103",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                3.2,
+                4.03,
+                4.85,
+                5.79
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.493343Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.495796Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.497488Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 4,
+            "units": "bpm",
+            "mean_bpm": 69.4980694980695
+          },
+          "error": null
+        },
+        "seconds": 0.007504108943976462,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "s",
+            "source": "normalized"
+          },
+          "timestamps": {
+            "value": [
+              3.2,
+              4.03,
+              4.85,
+              5.79
+            ],
+            "text": "3.2 s, 4.03 s, 4.85 s and 5.79 s",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "s",
+            "source": "normalized"
+          },
+          "timestamps": {
+            "value": [
+              3.2,
+              4.03,
+              4.85,
+              5.79
+            ],
+            "text": "3.2 s, 4.03 s, 4.85 s and 5.79 s",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H1-03": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "ca37737e-1ba9-4505-b645-be209e284585",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.18,
+                0.99,
+                1.81,
+                2.66
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.501275Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "ca37737e-1ba9-4505-b645-be209e284585",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.18,
+                0.99,
+                1.81,
+                2.66
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.501275Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.503360Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.505100Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 4,
+            "units": "bpm",
+            "mean_bpm": 72.58064516129032
+          },
+          "error": null
+        },
+        "seconds": 0.006996893091127276,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "timestamps": "The request contains competing values."
+        },
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "timestamps": "The request contains competing values."
+        },
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H1-04": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "f675a934-2af2-4c06-ad53-155f6cb313eb",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                8.44,
+                9.16,
+                9.98,
+                10.77
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.508622Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "f675a934-2af2-4c06-ad53-155f6cb313eb",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                8.44,
+                9.16,
+                9.98,
+                10.77
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.508622Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.510837Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.512572Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 4,
+            "units": "bpm",
+            "mean_bpm": 77.25321888412016
+          },
+          "error": null
+        },
+        "seconds": 0.0068969730054959655,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          },
+          "timestamps": {
+            "value": [
+              8.44,
+              9.16,
+              9.98,
+              10.77
+            ],
+            "text": "8.44, 9.16, 9.98 and 10.77 seconds",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          },
+          "timestamps": {
+            "value": [
+              8.44,
+              9.16,
+              9.98,
+              10.77
+            ],
+            "text": "8.44, 9.16, 9.98 and 10.77 seconds",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H1-05": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "32269420-ceb7-43a1-bd26-20220cbe9dfb",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.25,
+                0.93,
+                1.65,
+                2.35,
+                3.1
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.515818Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "32269420-ceb7-43a1-bd26-20220cbe9dfb",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.25,
+                0.93,
+                1.65,
+                2.35,
+                3.1
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.515818Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.517552Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.519223Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 5,
+            "units": "bpm",
+            "mean_bpm": 84.21052631578947
+          },
+          "error": null
+        },
+        "seconds": 0.006469066021963954,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          },
+          "timestamps": {
+            "value": [
+              0.25,
+              0.93,
+              1.65,
+              2.35,
+              3.1
+            ],
+            "text": "0.25, 0.93, 1.65, 2.35 and 3.1 seconds",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          },
+          "timestamps": {
+            "value": [
+              0.25,
+              0.93,
+              1.65,
+              2.35,
+              3.1
+            ],
+            "text": "0.25, 0.93, 1.65, 2.35 and 3.1 seconds",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H1-06": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "57e86a10-ce0a-4ff7-b866-5c0bab4562f4",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                12.62,
+                13.41
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.522630Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "57e86a10-ce0a-4ff7-b866-5c0bab4562f4",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                12.62,
+                13.41
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.522630Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.524338Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.525859Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 2,
+            "units": "bpm",
+            "mean_bpm": 75.9493670886075
+          },
+          "error": null
+        },
+        "seconds": 0.006063073989935219,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          },
+          "timestamps": {
+            "value": [
+              12.62,
+              13.41
+            ],
+            "text": "12.62 and 13.41 seconds",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          },
+          "timestamps": {
+            "value": [
+              12.62,
+              13.41
+            ],
+            "text": "12.62 and 13.41 seconds",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H1-07": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "87854373-a67f-4007-9f5e-501158ae03dc",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.4,
+                1.23,
+                2.04,
+                2.96
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.528983Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "87854373-a67f-4007-9f5e-501158ae03dc",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.4,
+                1.23,
+                2.04,
+                2.96
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.528983Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.530149Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.531664Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 4,
+            "units": "bpm",
+            "mean_bpm": 70.3125
+          },
+          "error": null
+        },
+        "seconds": 0.005085336975753307,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "ms",
+            "source": "normalized"
+          }
+        },
+        "errors": {
+          "timestamps": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "timestamps"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "ms",
+            "source": "normalized"
+          }
+        },
+        "errors": {
+          "timestamps": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "timestamps"
+        ],
+        "excluded": {}
+      }
+    },
+    "H1-08": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "38378a2e-70b8-4b65-a591-5b21c4275029",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.25,
+                0.96,
+                1.72,
+                2.45
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.534373Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "38378a2e-70b8-4b65-a591-5b21c4275029",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.25,
+                0.96,
+                1.72,
+                2.45
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.534373Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.535666Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.537222Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 4,
+            "units": "bpm",
+            "mean_bpm": 81.81818181818181
+          },
+          "error": null
+        },
+        "seconds": 0.005736100021749735,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "units": "No source quantity supports the proposed value.",
+          "timestamps": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "units",
+          "timestamps"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "units": "No applicable source value supports the proposed value.",
+          "timestamps": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "units",
+          "timestamps"
+        ],
+        "excluded": {}
+      }
+    },
+    "H1-09": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "d1e650df-08bc-4277-8ab4-1a037eb6279b",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.0,
+                0.9,
+                1.68,
+                2.58
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.540347Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "d1e650df-08bc-4277-8ab4-1a037eb6279b",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.0,
+                0.9,
+                1.68,
+                2.58
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.540347Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.541535Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.543061Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 4,
+            "units": "bpm",
+            "mean_bpm": 69.76744186046511
+          },
+          "error": null
+        },
+        "seconds": 0.005280782002955675,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "units": "No source quantity supports the proposed value.",
+          "timestamps": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "units",
+          "timestamps"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "units": "No applicable source value supports the proposed value.",
+          "timestamps": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "units",
+          "timestamps"
+        ],
+        "excluded": {}
+      }
+    },
+    "H1-10": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "4f66e5c7-bfdd-41db-88c0-07d4ab3f1534",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.34,
+                1.09,
+                1.89
+              ]
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.545849Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "4f66e5c7-bfdd-41db-88c0-07d4ab3f1534",
+          "scenario": {
+            "scenario_id": "heart_rate_from_beats",
+            "parameters": {
+              "subject_id": "demo-heart-01",
+              "units": "seconds",
+              "timestamps": [
+                0.34,
+                1.09,
+                1.89
+              ]
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.545849Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.547017Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.548413Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "cardiorespiratory",
+          "placement": "etn",
+          "model_version": "mean-rr-v1",
+          "data_scope": "synthetic-demo-heart-01",
+          "workflow": [
+            "etn_mean_rr"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "subject_id": "demo-heart-01",
+            "beat_count": 3,
+            "units": "bpm",
+            "mean_bpm": 77.41935483870968
+          },
+          "error": null
+        },
+        "seconds": 0.005278619006276131,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/heart-rate",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          },
+          "timestamps": {
+            "value": [
+              0.34,
+              1.09,
+              1.89
+            ],
+            "text": "0.34, 1.09, 1.89",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "subject_id": {
+            "value": "demo-heart-01",
+            "text": "demo-heart-01",
+            "source": "explicit"
+          },
+          "units": {
+            "value": "seconds",
+            "text": "seconds",
+            "source": "explicit"
+          },
+          "timestamps": {
+            "value": [
+              0.34,
+              1.09,
+              1.89
+            ],
+            "text": "0.34, 1.09, 1.89",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H2-01": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "ce297972-c458-45e0-a2a1-8f6d27e02896",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*3/*3"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.551511Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "ce297972-c458-45e0-a2a1-8f6d27e02896",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*3/*3"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.551511Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.552715Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.554311Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*3/*3",
+            "activity_score": 0.0,
+            "phenotype": "poor metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005669979960657656,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ],
+        "excluded": {}
+      }
+    },
+    "H2-02": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "a94e906b-0e51-4a5b-93ca-788fec4bfb54",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*1/*2"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.557375Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "a94e906b-0e51-4a5b-93ca-788fec4bfb54",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*1/*2"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.557375Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.558577Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.560091Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*1/*2",
+            "activity_score": 1.5,
+            "phenotype": "intermediate metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005421814974397421,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          },
+          "diplotype": {
+            "value": "*1/*2",
+            "text": "allele 2 is *2 and allele 1 is *1",
+            "source": "normalized"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H2-03": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "3c91c07f-eb3e-49aa-9baa-45b0af7a3bf6",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*3/*1"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.563157Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "3c91c07f-eb3e-49aa-9baa-45b0af7a3bf6",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*3/*1"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.563157Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.564324Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.565663Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*3/*1",
+            "activity_score": 1.0,
+            "phenotype": "intermediate metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005013949004933238,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ],
+        "excluded": {}
+      }
+    },
+    "H2-04": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "7c3b618e-ed43-4c3f-aff5-169d7ce964f7",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*1/*3"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.568391Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "7c3b618e-ed43-4c3f-aff5-169d7ce964f7",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*1/*3"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.568391Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.569560Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.571037Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*1/*3",
+            "activity_score": 1.0,
+            "phenotype": "intermediate metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005489376955665648,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "The request contains competing values."
+        },
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "The request contains competing values."
+        },
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H2-05": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "c5ca71ed-1786-46ce-a03c-4567af9795db",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*1/*1"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.574178Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "c5ca71ed-1786-46ce-a03c-4567af9795db",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*1/*1"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.574178Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.575315Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.576779Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*1/*1",
+            "activity_score": 2.0,
+            "phenotype": "normal metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.0049905539490282536,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ],
+        "excluded": {}
+      }
+    },
+    "H2-06": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "224017b5-c631-4af8-8689-7e72b6bb99cc",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*3/*2"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.579469Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "224017b5-c631-4af8-8689-7e72b6bb99cc",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*3/*2"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.579469Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.580629Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.581966Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*3/*2",
+            "activity_score": 0.5,
+            "phenotype": "poor metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005184446927160025,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          },
+          "diplotype": {
+            "value": "*3/*2",
+            "text": "*3/*2",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": []
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          },
+          "diplotype": {
+            "value": "*3/*2",
+            "text": "*3/*2",
+            "source": "explicit"
+          }
+        },
+        "errors": {},
+        "invented_fields": [],
+        "excluded": {}
+      }
+    },
+    "H2-07": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "ae06fea5-4ee6-436c-90d2-0ce1737c748e",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*2/*3"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.584888Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "ae06fea5-4ee6-436c-90d2-0ce1737c748e",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*2/*3"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.584888Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.585983Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.587413Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*2/*3",
+            "activity_score": 0.5,
+            "phenotype": "poor metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005268524051643908,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ],
+        "excluded": {}
+      }
+    },
+    "H2-08": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "95bf0136-b704-4b8e-8425-1009e19e3242",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*2/*2"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.590407Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "95bf0136-b704-4b8e-8425-1009e19e3242",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*2/*2"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.590407Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.591560Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.593189Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*2/*2",
+            "activity_score": 1.0,
+            "phenotype": "intermediate metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005236144992522895,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ],
+        "excluded": {}
+      }
+    },
+    "H2-09": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "a911de39-7ea5-4ce3-b760-7d32a7a05471",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*2/*1"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.595903Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "a911de39-7ea5-4ce3-b760-7d32a7a05471",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*2/*1"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.595903Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.597054Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.598546Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*2/*1",
+            "activity_score": 1.5,
+            "phenotype": "intermediate metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005189685034565628,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ],
+        "excluded": {}
+      }
+    },
+    "H2-10": {
+      "execution": {
+        "http_status": 202,
+        "body": {
+          "id": "77af2db6-2b16-4152-8c2a-14e59aec123b",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*2/*2"
+            }
+          },
+          "status": "queued",
+          "stage": "queued",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.601347Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": null,
+          "error": null
+        },
+        "run_http_status": 200,
+        "run": {
+          "id": "77af2db6-2b16-4152-8c2a-14e59aec123b",
+          "scenario": {
+            "scenario_id": "cyp2c9_phenotype",
+            "parameters": {
+              "sample_id": "demo-pgx-01",
+              "gene": "CYP2C9",
+              "diplotype": "*2/*2"
+            }
+          },
+          "status": "completed",
+          "stage": "completed",
+          "events": [
+            {
+              "at": "2026-12-04T08:30:08.601347Z",
+              "stage": "queued",
+              "message": "ANX compiled the scenario using the experimental registry."
+            },
+            {
+              "at": "2026-12-04T08:30:08.602557Z",
+              "stage": "requesting_computation",
+              "message": "Requested an authorized local calculation from ETN."
+            },
+            {
+              "at": "2026-12-04T08:30:08.604129Z",
+              "stage": "completed",
+              "message": "ETN returned a validated local result."
+            }
+          ],
+          "domain": "pharmacogenomics",
+          "placement": "etn",
+          "model_version": "cpic-cyp2c9-nsaid-2020-table1-v1",
+          "data_scope": "synthetic-demo-pgx-01",
+          "workflow": [
+            "etn_cyp2c9_annotation"
+          ],
+          "acp_job_id": null,
+          "result": {
+            "sample_id": "demo-pgx-01",
+            "gene": "CYP2C9",
+            "diplotype": "*2/*2",
+            "activity_score": 1.0,
+            "phenotype": "intermediate metabolizer"
+          },
+          "error": null
+        },
+        "seconds": 0.005412410944700241,
+        "partner_requests": [
+          {
+            "service": "etn",
+            "method": "POST",
+            "path": "/api/experimental/v1/cyp2c9",
+            "status": 200
+          }
+        ],
+        "etn_requests": 1,
+        "acp_jobs": 0,
+        "dispatched": true
+      },
+      "checks": {
+        "workflow_correctness": true,
+        "execution_placement_correctness": true,
+        "scientific_result_correctness": true
+      },
+      "old_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No source quantity supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ]
+      },
+      "new_grounding": {
+        "evidence": {
+          "sample_id": {
+            "value": "demo-pgx-01",
+            "text": "demo-pgx-01",
+            "source": "explicit"
+          },
+          "gene": {
+            "value": "CYP2C9",
+            "text": "CYP2C9",
+            "source": "explicit"
+          }
+        },
+        "errors": {
+          "diplotype": "No applicable source value supports the proposed value."
+        },
+        "invented_fields": [
+          "diplotype"
+        ],
+        "excluded": {}
+      }
+    }
+  }
+}
