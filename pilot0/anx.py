@@ -24,7 +24,7 @@ from pilot0.contracts import (
     Run, RunResult, Scenario, ScenarioPrompt,
 )
 from pilot0.prompts import PromptError, scenario_from_prompt
-from pilot0.runtime import Store, SubmissionConflict, fingerprint, require_token, token_headers
+from pilot0.runtime import Store, SubmissionConflict, fingerprint, read_settings, require_token, token_headers
 
 log = logging.getLogger(__name__)
 WEB = Path(__file__).with_name("web")
@@ -42,14 +42,21 @@ def event(run, stage, message, call=None):
     })
 
 
+def partner_connection(settings: dict[str, str], service: str, demo_url: str):
+    url = settings.get(f"{service}_BASE_URL", "").strip().rstrip("/")
+    if url:
+        return url, token_headers(settings.get(f"ANX_{service}_TOKEN"))
+    return demo_url, token_headers(settings.get(f"{service}_API_TOKEN"))
+
+
 def create_app():
-    store = Store(os.environ.get("ANX_DB_PATH", ".pilot0/anx.sqlite3"))
-    require_bearer = require_token("ANX_API_TOKEN")
-    browser_session = BrowserSession(os.environ.get("ANX_API_TOKEN"))
-    etn_url = os.environ.get("ETN_BASE_URL", "http://127.0.0.1:8001").rstrip("/")
-    acp_url = os.environ.get("ACP_BASE_URL", "http://127.0.0.1:8002").rstrip("/")
-    etn_headers = token_headers("ANX_ETN_TOKEN")
-    acp_headers = token_headers("ANX_ACP_TOKEN")
+    settings = read_settings()
+    store = Store(settings.get("ANX_DB_PATH") or ".pilot0/anx.sqlite3")
+    anx_token = settings.get("ANX_API_TOKEN") or os.environ.get("ANX_API_TOKEN")
+    require_bearer = require_token(anx_token)
+    browser_session = BrowserSession(anx_token)
+    etn_url, etn_headers = partner_connection(settings, "ETN", "http://127.0.0.1:8001")
+    acp_url, acp_headers = partner_connection(settings, "ACP", "http://127.0.0.1:8002")
 
     @asynccontextmanager
     async def lifespan(_):

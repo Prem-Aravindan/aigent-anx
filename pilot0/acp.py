@@ -1,7 +1,6 @@
 """Reference ACP job submission, status and result API."""
 
 import logging
-import os
 from contextlib import asynccontextmanager
 from uuid import UUID, uuid4
 
@@ -9,14 +8,15 @@ from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Response
 
 from pilot0.contracts import ForecastJob, Job
 from pilot0.forecast import ForecastInputError, fit_forecast
-from pilot0.runtime import Store, SubmissionConflict, fingerprint, require_token
+from pilot0.runtime import Store, SubmissionConflict, fingerprint, read_settings, require_token
 
 log = logging.getLogger(__name__)
 
 
 def create_app():
-    store = Store(os.environ.get("ACP_DB_PATH", ".pilot0/acp.sqlite3"))
-    auth = Depends(require_token("ACP_API_TOKEN"))
+    settings = read_settings()
+    store = Store(settings.get("ACP_DB_PATH") or ".pilot0/acp.sqlite3")
+    auth = Depends(require_token(settings.get("ACP_API_TOKEN")))
 
     @asynccontextmanager
     async def lifespan(_):

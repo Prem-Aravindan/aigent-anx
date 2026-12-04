@@ -8,6 +8,7 @@ from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
 
+from dotenv import dotenv_values
 from fastapi import HTTPException, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
@@ -26,8 +27,12 @@ def fingerprint(model, *, added_defaults=()):
     return sha256(body.encode()).hexdigest()
 
 
-def require_token(variable):
-    token = os.environ.get(variable)
+def read_settings() -> dict[str, str]:
+    file_settings = dotenv_values(Path.cwd() / ".env", interpolate=False)
+    return {**os.environ, **{key: value or "" for key, value in file_settings.items()}}
+
+
+def require_token(token: str | None):
     bearer = HTTPBearer(auto_error=False)
 
     def check(credentials: HTTPAuthorizationCredentials | None = Security(bearer)):
@@ -40,8 +45,7 @@ def require_token(variable):
     return check
 
 
-def token_headers(variable):
-    token = os.environ.get(variable)
+def token_headers(token: str | None):
     return {"Authorization": f"Bearer {token}"} if token else {}
 
 

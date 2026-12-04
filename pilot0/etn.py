@@ -1,18 +1,18 @@
 """Reference ETN. A partner can implement the same read-only API."""
 
-import os
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import TypeAdapter
 
 from pilot0.contracts import DEFAULT_INTERVAL_MINUTES, HISTORY_DAYS, MINUTES_PER_DAY, History, RoomId, SampleInterval
-from pilot0.runtime import require_token
+from pilot0.runtime import read_settings, require_token
 from pilot0.synthetic import ROOM, history
 
 app = FastAPI(title="Reference ETN", version="1.0.0")
+settings = read_settings()
 sample_interval = TypeAdapter(SampleInterval).validate_python(
-    os.environ.get("ETN_INTERVAL_MINUTES", str(DEFAULT_INTERVAL_MINUTES))
+    settings.get("ETN_INTERVAL_MINUTES") or DEFAULT_INTERVAL_MINUTES
 )
 
 
@@ -24,7 +24,7 @@ def health():
 @app.get(
     "/api/v1/rooms/{room_id}/history",
     response_model=History,
-    dependencies=[Depends(require_token("ETN_API_TOKEN"))],
+    dependencies=[Depends(require_token(settings.get("ETN_API_TOKEN")))],
 )
 def read_history(
     room_id: RoomId, days: Annotated[int, Query(ge=1, le=HISTORY_DAYS)] = HISTORY_DAYS
