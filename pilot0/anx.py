@@ -29,6 +29,8 @@ from pilot0.contracts import (
 )
 from pilot0.runtime import Store, SubmissionConflict, fingerprint, require_token, token_headers
 from pilot0.stage2.exp021_grounding import assess_grounded
+from pilot0.stage2.exp022_semantic import assess_semantic
+from pilot0.stage2.interpretation import parse_proposal
 from pilot0.stage2.http import experimental_validation_error
 from pilot0.stage2.scenarios import (
     PREFIX, Contract, Cyp2c9Result, ExperimentalRun, HeartRateResult, ScenarioCard, compile_card,
@@ -70,6 +72,7 @@ def command_interpreter(command, prompt):
 def create_app(
     *,
     text_interpreter: Callable[[str], str] | None = None,
+    text_source_selector: Callable[[str, dict], str | None] | None = None,
     partner_transport: httpx.AsyncBaseTransport | None = None,
 ):
     store = Store(os.environ.get("ANX_DB_PATH", ".pilot0/anx.sqlite3"))
@@ -349,7 +352,20 @@ def create_app(
             log.warning("The experimental text interpreter failed to produce a response.")
             raise HTTPException(503, "The experimental text interpreter could not complete the request.") from None
 
-        decision = assess_grounded(request.prompt, raw)
+        if text_source_selector is None:
+            decision = assess_grounded(request.prompt, raw)
+        else:
+            selection = None
+            try:
+                candidate = parse_proposal(raw)
+            except ValueError:
+                candidate = None
+            if candidate is not None and candidate.status == "ready":
+                try:
+                    selection = text_source_selector(request.prompt, candidate.card.model_dump(mode="json"))
+                except Exception:
+                    log.warning("The experimental semantic source selector failed to produce a response.")
+            decision = assess_semantic(request.prompt, raw, selection)
         # Keep malformed values in the diagnostic raw card safe for JSON serialization.
         encoded = jsonable_encoder(decision, custom_encoder={
             float: lambda value: value if isfinite(value) else None,

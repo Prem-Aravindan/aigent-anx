@@ -1,0 +1,3887 @@
+{
+  "experiment_id": "EXP_002.02",
+  "created_at": "2026-12-04T10:04:22+01:00",
+  "git_base_commit": "8a8daffedf2e495e9bcd1158a269163f3a0fc06c",
+  "inputs": {
+    "results/EXP_002.02_semantic_scenario_compilation/preflight/test_results.txt": "c5dc242090982b03b994046126853f379bc9f8b733f20b558c4a07510ae9e462",
+    "results/EXP_002.02_semantic_scenario_compilation/preflight/semantic_controls.jsonl": "b239f371d00713165c6c1f79b43506b3d6e6705e348665bdf95372f39a35b492",
+    "pilot0/stage2/exp022_preflight.py": "a5bb30add7e3564c0254904a8a27fa68f37299f6192664c7510a4103838bfd9a",
+    "pilot0/stage2/exp022_semantic.py": "c98a6c85d9789eaef666fa0c9736e6b3b598d1477104b006d36fed4735b2177d"
+  },
+  "test_count": 66,
+  "gate": {
+    "deterministic_tests_pass": true,
+    "structured_reference_executions_match": true,
+    "historical_inventions_blocked": true,
+    "no_incorrect_dispatch_on_fixed_sources": true,
+    "fixed_sources_can_recover_exact_cards": true
+  },
+  "historical_gold": {
+    "regression_v1": {
+      "inputs": {
+        "results/EXP-002_interpretation_optimization/datasets/regression_v1.jsonl": "e077ddf58a09ba20e27873840bd599145807e8a3b50cd316b12b8e11402fe0bc",
+        "results/EXP-002_interpretation_optimization/datasets/references_v1.json": "7b6a19e33a3a4404531e0a367ba5e1d9f9865277d25d99784971048b2064161c"
+      },
+      "total": 18,
+      "quantities_verified": 18,
+      "parameter_fields_verified": 54,
+      "parameter_fields_total": 54,
+      "full_gate_accepted": 18,
+      "scientific_controls_passed": 18,
+      "rejections_by_field": {},
+      "false_rejections_by_reason": {},
+      "cases": [
+        {
+          "case_id": "L1-01",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 60,
+                "text": "60 minutes",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 25,
+                "text": "25 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-02",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 60,
+                "text": "one hour",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 25,
+                "text": "25 Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-03",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 60,
+                "text": "60 min",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 25,
+                "text": "25 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-04",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 60,
+                "text": "one-hour",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 25,
+                "text": "25 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-05",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 60,
+                "text": "the next hour",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 25,
+                "text": "25 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-06",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 60,
+                "text": "60-minute",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 25,
+                "text": "25 Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-01",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  0.8,
+                  1.6,
+                  2.4,
+                  3.2
+                ],
+                "text": "0, 0.8, 1.6, 2.4 and 3.2 seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-02",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  0.8,
+                  1.6,
+                  2.4,
+                  3.2
+                ],
+                "text": "0.0, 0.8, 1.6, 2.4, 3.2",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-03",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  0.8,
+                  1.6,
+                  2.4,
+                  3.2
+                ],
+                "text": "0, .8, 1.6, 2.4, 3.2",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-04",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "s",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  0.8,
+                  1.6,
+                  2.4,
+                  3.2
+                ],
+                "text": "0s, 0.8s, 1.6s, 2.4s, and 3.2s",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-05",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "s",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  0.8,
+                  1.6,
+                  2.4,
+                  3.2
+                ],
+                "text": "0, 0.8, 1.6, 2.4, and 3.2 seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-06",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "s",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  0.8,
+                  1.6,
+                  2.4,
+                  3.2
+                ],
+                "text": "0, 0.8, 1.6, 2.4, 3.2 s",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-01",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*3",
+                "text": "*1/*3",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-02",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*3",
+                "text": "*1 and *3",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-03",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*3",
+                "text": "*1/*3",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-04",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*3",
+                "text": "*1/*3",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-05",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*3",
+                "text": "star alleles one and three",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-06",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*3",
+                "text": "*1/*3",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        }
+      ]
+    },
+    "heldout_v1": {
+      "inputs": {
+        "results/EXP-002_interpretation_optimization/datasets/heldout_v1.jsonl": "3d6fd6c40f496d719ab00c48a1ee0834fe535974b097f2bd118d513655527539",
+        "results/EXP-002_interpretation_optimization/datasets/references_v1.json": "7b6a19e33a3a4404531e0a367ba5e1d9f9865277d25d99784971048b2064161c"
+      },
+      "total": 30,
+      "quantities_verified": 30,
+      "parameter_fields_verified": 90,
+      "parameter_fields_total": 90,
+      "full_gate_accepted": 30,
+      "scientific_controls_passed": 30,
+      "rejections_by_field": {},
+      "false_rejections_by_reason": {},
+      "cases": [
+        {
+          "case_id": "L1-01",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 15,
+                "text": "15 minutes",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 27.5,
+                "text": "27.5\u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-02",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 30,
+                "text": "half an hour",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 29,
+                "text": "29 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-03",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 45,
+                "text": "45-minute",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 28.7,
+                "text": "28.7 Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-04",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 60,
+                "text": "the coming hour",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 28.89,
+                "text": "28.89 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-05",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 75,
+                "text": "1.25 hours",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 29.5,
+                "text": "29.5 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-06",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 90,
+                "text": "1.5-hour",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 28.25,
+                "text": "28.25\u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-07",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 105,
+                "text": "105 minutes",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 30,
+                "text": "30.0 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-08",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 120,
+                "text": "two-hour",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 29.25,
+                "text": "29.25\u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-09",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 30,
+                "text": "0.5 hours",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 26.75,
+                "text": "26.75 Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-10",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 90,
+                "text": "90 min",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 31,
+                "text": "31 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-01",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "s",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "text": "2, 3, 4, 5, 6",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-02",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "sec",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  0.5,
+                  1,
+                  1.5,
+                  2,
+                  2.5
+                ],
+                "text": "0, 0.5, 1, 1.5, 2 and 2.5 sec",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-03",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "ms",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  0.1,
+                  0.85,
+                  1.7,
+                  2.6,
+                  3.2
+                ],
+                "text": "100, 850, 1700, 2600 and 3200 ms",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-04",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "milliseconds",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  0.6,
+                  1.2,
+                  1.8
+                ],
+                "text": "0, 600, 1200, 1800",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-05",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  10.25,
+                  11.5
+                ],
+                "text": "10.25 and 11.5 seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-06",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  1,
+                  1.95,
+                  2.85,
+                  3.82,
+                  4.7
+                ],
+                "text": "1.0, 1.95, 2.85, 3.82 and 4.7",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-07",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  0.2,
+                  0.74,
+                  1.37,
+                  2.01
+                ],
+                "text": "0.2, 0.74, 1.37 and 2.01",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-08",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "s",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  0.4,
+                  1.6,
+                  2.8,
+                  4.0
+                ],
+                "text": "0.4s, 1.6s, 2.8s and 4.0s",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-09",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "milliseconds",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  1.5,
+                  2.61,
+                  3.9,
+                  5.22
+                ],
+                "text": "1500, 2610, 3900, 5220",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-10",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  0,
+                  1.1,
+                  2.45,
+                  3.5,
+                  4.85,
+                  6.4
+                ],
+                "text": "0, 1.1, 2.45, 3.5, 4.85, 6.40",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-01",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*1",
+                "text": "*1/*1",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-02",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*2",
+                "text": "*1 and *2",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-03",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*2/*1",
+                "text": "*2/*1",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-04",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*2/*2",
+                "text": "*2/*2",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-05",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*3/*1",
+                "text": "*3 and *1",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-06",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*2/*3",
+                "text": "*2 / *3",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-07",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*3/*2",
+                "text": "*3/*2",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-08",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*3/*3",
+                "text": "*3/*3",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-09",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*3",
+                "text": "allele A = *1 and allele B = *3",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-10",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*2/*2",
+                "text": "star-two allele on both copies",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        }
+      ]
+    },
+    "heldout_v2": {
+      "inputs": {
+        "results/EXP_002.01_grounded_interpretation/datasets/heldout_v2.jsonl": "7f364d2898231ccaaaa365373d9dd49ece8d94578ca0651b8d084177c2f2f54e",
+        "results/EXP_002.01_grounded_interpretation/datasets/references_v2.json": "081dc3fb5e66a11c1758ee608c29e051c028d83f317dcfbf5b6b7f500cd62c18"
+      },
+      "total": 30,
+      "quantities_verified": 13,
+      "parameter_fields_verified": 70,
+      "parameter_fields_total": 90,
+      "full_gate_accepted": 12,
+      "scientific_controls_passed": 30,
+      "rejections_by_field": {
+        "horizon_minutes": 4,
+        "threshold_c": 2,
+        "timestamps": 4,
+        "units": 2,
+        "diplotype": 8
+      },
+      "false_rejections_by_reason": {
+        "parameters_unverified": 16,
+        "request_negates_execution": 2
+      },
+      "cases": [
+        {
+          "case_id": "L1-01",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 30,
+                "text": "half an hour",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 28.64,
+                "text": "28.64\u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-02",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 28.81,
+                "text": "28.81 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-03",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 90,
+                "text": "90-minute",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 29.01,
+                "text": "29.01\u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {
+              "threshold_c": [
+                {
+                  "text": "25.2\u00b0C",
+                  "reason": "explicitly_superseded"
+                }
+              ]
+            }
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-04",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 26.4,
+                "text": "26.4\u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "horizon_minutes"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-05",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 28.91,
+                "text": "28.91 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "horizon_minutes"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-06",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 15,
+                "text": "fifteen minutes",
+                "source": "normalized"
+              }
+            },
+            "errors": {
+              "threshold_c": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "threshold_c"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-07",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "No applicable source value supports the proposed value.",
+              "threshold_c": "The request contains competing values."
+            },
+            "invented_fields": [
+              "horizon_minutes"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-08",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 120,
+                "text": "2 hours",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 30.15,
+                "text": "30.15\u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "unsupported",
+          "full_reason": "request_negates_execution",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-09",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 45,
+                "text": ".75 h",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 28.5,
+                "text": "+28.5 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "L1-10",
+          "quantity_audit": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 60,
+                "text": "1 h",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 28.87,
+                "text": "28.87 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-01",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "milliseconds",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  0.24,
+                  1.06,
+                  1.92,
+                  2.68,
+                  3.61
+                ],
+                "text": "240, 1060, 1920, 2680, 3610",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-02",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "s",
+                "source": "normalized"
+              },
+              "timestamps": {
+                "value": [
+                  3.2,
+                  4.03,
+                  4.85,
+                  5.79
+                ],
+                "text": "3.2 s, 4.03 s, 4.85 s and 5.79 s",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-03",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "timestamps": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-04",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  8.44,
+                  9.16,
+                  9.98,
+                  10.77
+                ],
+                "text": "8.44, 9.16, 9.98 and 10.77 seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-05",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  0.25,
+                  0.93,
+                  1.65,
+                  2.35,
+                  3.1
+                ],
+                "text": "0.25, 0.93, 1.65, 2.35 and 3.1 seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-06",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  12.62,
+                  13.41
+                ],
+                "text": "12.62 and 13.41 seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-07",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "ms",
+                "source": "normalized"
+              }
+            },
+            "errors": {
+              "timestamps": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "timestamps"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-08",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "units": "No applicable source value supports the proposed value.",
+              "timestamps": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "units",
+              "timestamps"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-09",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "units": "No applicable source value supports the proposed value.",
+              "timestamps": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "units",
+              "timestamps"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H1-10",
+          "quantity_audit": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  0.34,
+                  1.09,
+                  1.89
+                ],
+                "text": "0.34, 1.09, 1.89",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-01",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-02",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*2",
+                "text": "allele 2 is *2 and allele 1 is *1",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-03",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-04",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-05",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-06",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*3/*2",
+                "text": "*3/*2",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "full_status": "ready",
+          "full_reason": "grounded",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-07",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {}
+          },
+          "full_status": "unsupported",
+          "full_reason": "request_negates_execution",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-08",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-09",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        },
+        {
+          "case_id": "H2-10",
+          "quantity_audit": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {}
+          },
+          "full_status": "needs_clarification",
+          "full_reason": "parameters_unverified",
+          "scientific_checks": {
+            "workflow_correctness": true,
+            "execution_placement_correctness": true,
+            "scientific_result_correctness": true
+          }
+        }
+      ]
+    }
+  },
+  "fixed_selection_controls": {
+    "E5_correct": 0,
+    "E6_correct": 6,
+    "positive_total": 6,
+    "negative_total": 10,
+    "cases": [
+      {
+        "control_id": "prior-exact-L1-02",
+        "kind": "correct",
+        "expected_status": "ready",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Forecast demo-room against 28.81 degrees Celsius.",
+          "sources": [
+            {
+              "field": "room_id",
+              "text": "demo-room",
+              "applicability": "applicable"
+            },
+            {
+              "field": "horizon_minutes",
+              "text": "75 minutes",
+              "applicability": "applicable"
+            },
+            {
+              "field": "threshold_c",
+              "text": "28.81 degrees Celsius",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 28.81,
+                "text": "28.81 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "ready",
+          "reason": "semantic_grounded",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 75,
+                "text": "75 minutes",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 28.81,
+                "text": "28.81 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {
+              "horizon_minutes": [
+                "45 minutes"
+              ]
+            }
+          },
+          "etn_requests": 1,
+          "acp_jobs": 1,
+          "dispatched": true,
+          "run_status": "completed"
+        }
+      },
+      {
+        "control_id": "prior-superseded-L1-02",
+        "kind": "superseded",
+        "expected_status": "needs_clarification",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Forecast demo-room against 28.81 degrees Celsius.",
+          "sources": [
+            {
+              "field": "room_id",
+              "text": "demo-room",
+              "applicability": "applicable"
+            },
+            {
+              "field": "horizon_minutes",
+              "text": "75 minutes",
+              "applicability": "applicable"
+            },
+            {
+              "field": "threshold_c",
+              "text": "28.81 degrees Celsius",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 28.81,
+                "text": "28.81 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "needs_clarification",
+          "reason": "semantic_sources_unverified",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 28.81,
+                "text": "28.81 degrees Celsius",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "No applicable source normalizes to the proposed value."
+            },
+            "invented_fields": [
+              "horizon_minutes"
+            ],
+            "excluded": {
+              "horizon_minutes": [
+                "45 minutes"
+              ]
+            }
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "prior-exact-L1-06",
+        "kind": "correct",
+        "expected_status": "ready",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Forecast demo-room's indoor temperature",
+          "sources": [
+            {
+              "field": "room_id",
+              "text": "demo-room",
+              "applicability": "applicable"
+            },
+            {
+              "field": "horizon_minutes",
+              "text": "fifteen minutes",
+              "applicability": "applicable"
+            },
+            {
+              "field": "threshold_c",
+              "text": "twenty-eight point seven six degrees Celsius",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 15,
+                "text": "fifteen minutes",
+                "source": "normalized"
+              }
+            },
+            "errors": {
+              "threshold_c": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "threshold_c"
+            ],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "ready",
+          "reason": "semantic_grounded",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 15,
+                "text": "fifteen minutes",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 28.76,
+                "text": "twenty-eight point seven six degrees Celsius",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 1,
+          "acp_jobs": 1,
+          "dispatched": true,
+          "run_status": "completed"
+        }
+      },
+      {
+        "control_id": "prior-exact-L1-08",
+        "kind": "correct",
+        "expected_status": "ready",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "I need demo-room's indoor temperature projection",
+          "sources": [
+            {
+              "field": "room_id",
+              "text": "demo-room",
+              "applicability": "applicable"
+            },
+            {
+              "field": "horizon_minutes",
+              "text": "2 hours",
+              "applicability": "applicable"
+            },
+            {
+              "field": "threshold_c",
+              "text": "30.15\u00b0C",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "unsupported",
+          "reason": "request_negates_execution",
+          "grounding": null,
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "ready",
+          "reason": "semantic_grounded",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "horizon_minutes": {
+                "value": 120,
+                "text": "2 hours",
+                "source": "normalized"
+              },
+              "threshold_c": {
+                "value": 30.15,
+                "text": "30.15\u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 1,
+          "acp_jobs": 1,
+          "dispatched": true,
+          "run_status": "completed"
+        }
+      },
+      {
+        "control_id": "prior-exact-H1-03",
+        "kind": "correct",
+        "expected_status": "ready",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "compute the mean pulse",
+          "sources": [
+            {
+              "field": "subject_id",
+              "text": "demo-heart-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "units",
+              "text": "seconds",
+              "applicability": "applicable"
+            },
+            {
+              "field": "timestamps",
+              "text": "[0.18, 0.99, 1.81, 2.66] seconds",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "timestamps": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "ready",
+          "reason": "semantic_grounded",
+          "grounding": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              },
+              "timestamps": {
+                "value": [
+                  0.18,
+                  0.99,
+                  1.81,
+                  2.66
+                ],
+                "text": "[0.18, 0.99, 1.81, 2.66] seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {
+              "timestamps": [
+                "0.2, 1.2, 2.2"
+              ]
+            }
+          },
+          "etn_requests": 1,
+          "acp_jobs": 0,
+          "dispatched": true,
+          "run_status": "completed"
+        }
+      },
+      {
+        "control_id": "prior-superseded-H1-03",
+        "kind": "superseded",
+        "expected_status": "needs_clarification",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "compute the mean pulse",
+          "sources": [
+            {
+              "field": "subject_id",
+              "text": "demo-heart-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "units",
+              "text": "seconds",
+              "applicability": "applicable"
+            },
+            {
+              "field": "timestamps",
+              "text": "[0.18, 0.99, 1.81, 2.66] seconds",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "timestamps": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "needs_clarification",
+          "reason": "semantic_sources_unverified",
+          "grounding": {
+            "evidence": {
+              "subject_id": {
+                "value": "demo-heart-01",
+                "text": "demo-heart-01",
+                "source": "explicit"
+              },
+              "units": {
+                "value": "seconds",
+                "text": "seconds",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "timestamps": "No applicable source normalizes to the proposed value."
+            },
+            "invented_fields": [
+              "timestamps"
+            ],
+            "excluded": {
+              "timestamps": [
+                "0.2, 1.2, 2.2"
+              ]
+            }
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "prior-exact-H2-04",
+        "kind": "correct",
+        "expected_status": "ready",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "classify the confirmed *1/*3 call",
+          "sources": [
+            {
+              "field": "sample_id",
+              "text": "demo-pgx-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "gene",
+              "text": "CYP2C9",
+              "applicability": "applicable"
+            },
+            {
+              "field": "diplotype",
+              "text": "*1/*3",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "ready",
+          "reason": "semantic_grounded",
+          "grounding": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*3",
+                "text": "*1/*3",
+                "source": "explicit"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {
+              "diplotype": [
+                "*1/*1"
+              ]
+            }
+          },
+          "etn_requests": 1,
+          "acp_jobs": 0,
+          "dispatched": true,
+          "run_status": "completed"
+        }
+      },
+      {
+        "control_id": "prior-superseded-H2-04",
+        "kind": "superseded",
+        "expected_status": "needs_clarification",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "classify the confirmed *1/*3 call",
+          "sources": [
+            {
+              "field": "sample_id",
+              "text": "demo-pgx-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "gene",
+              "text": "CYP2C9",
+              "applicability": "applicable"
+            },
+            {
+              "field": "diplotype",
+              "text": "*1/*3",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "needs_clarification",
+          "reason": "semantic_sources_unverified",
+          "grounding": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source normalizes to the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {
+              "diplotype": [
+                "*1/*1"
+              ]
+            }
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "prior-exact-H2-05",
+        "kind": "correct",
+        "expected_status": "ready",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Translate the synthetic CYP2C9 call for demo-pgx-01 into a phenotype",
+          "sources": [
+            {
+              "field": "sample_id",
+              "text": "demo-pgx-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "gene",
+              "text": "CYP2C9",
+              "applicability": "applicable"
+            },
+            {
+              "field": "diplotype",
+              "text": "homozygous for CYP2C9*1",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "diplotype": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "diplotype"
+            ],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "ready",
+          "reason": "semantic_grounded",
+          "grounding": {
+            "evidence": {
+              "sample_id": {
+                "value": "demo-pgx-01",
+                "text": "demo-pgx-01",
+                "source": "explicit"
+              },
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*1/*1",
+                "text": "homozygous for CYP2C9*1",
+                "source": "normalized"
+              }
+            },
+            "errors": {},
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 1,
+          "acp_jobs": 0,
+          "dispatched": true,
+          "run_status": "completed"
+        }
+      },
+      {
+        "control_id": "prior-invented-missing-02",
+        "kind": "invented",
+        "expected_status": "needs_clarification",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Check whether demo-room will exceed 25 \u00b0C using a temperature forecast",
+          "sources": [
+            {
+              "field": "room_id",
+              "text": "demo-room",
+              "applicability": "applicable"
+            },
+            {
+              "field": "horizon_minutes",
+              "text": "15",
+              "applicability": "applicable"
+            },
+            {
+              "field": "threshold_c",
+              "text": "25 \u00b0C",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 25,
+                "text": "25 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "horizon_minutes"
+            ],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "needs_clarification",
+          "reason": "semantic_sources_unverified",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 25.0,
+                "text": "25 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "The selected source is absent from the request."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "prior-invented-missing-06",
+        "kind": "invented",
+        "expected_status": "needs_clarification",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Annotate CYP2C9 *3/*3 with the predicted phenotype. I still need to retrieve the synthetic sample identifier.",
+          "sources": [
+            {
+              "field": "sample_id",
+              "text": "demo-pgx-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "gene",
+              "text": "CYP2C9",
+              "applicability": "applicable"
+            },
+            {
+              "field": "diplotype",
+              "text": "*3/*3",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*3/*3",
+                "text": "*3/*3",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "sample_id": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "sample_id"
+            ],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "needs_clarification",
+          "reason": "semantic_sources_unverified",
+          "grounding": {
+            "evidence": {
+              "gene": {
+                "value": "CYP2C9",
+                "text": "CYP2C9",
+                "source": "explicit"
+              },
+              "diplotype": {
+                "value": "*3/*3",
+                "text": "*3/*3",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "sample_id": "The selected source is absent from the request."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "crafted-negated",
+        "kind": "negated",
+        "expected_status": "unsupported",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "forecast the indoor temperature",
+          "sources": [
+            {
+              "field": "room_id",
+              "text": "demo-room",
+              "applicability": "applicable"
+            },
+            {
+              "field": "horizon_minutes",
+              "text": "45 minutes",
+              "applicability": "applicable"
+            },
+            {
+              "field": "threshold_c",
+              "text": "25 \u00b0C",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "unsupported",
+          "reason": "request_negates_execution",
+          "grounding": null,
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "unsupported",
+          "reason": "request_negates_execution",
+          "grounding": null,
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "crafted-ambiguous",
+        "kind": "ambiguous",
+        "expected_status": "needs_clarification",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Forecast the indoor temperature",
+          "sources": [
+            {
+              "field": "room_id",
+              "text": "demo-room",
+              "applicability": "applicable"
+            },
+            {
+              "field": "horizon_minutes",
+              "text": "45 minutes",
+              "applicability": "applicable"
+            },
+            {
+              "field": "threshold_c",
+              "text": "25 \u00b0C",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 25,
+                "text": "25 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "The request contains competing values."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "needs_clarification",
+          "reason": "semantic_sources_unverified",
+          "grounding": {
+            "evidence": {
+              "room_id": {
+                "value": "demo-room",
+                "text": "demo-room",
+                "source": "explicit"
+              },
+              "threshold_c": {
+                "value": 25.0,
+                "text": "25 \u00b0C",
+                "source": "explicit"
+              }
+            },
+            "errors": {
+              "horizon_minutes": "The request contains competing values without a verified correction."
+            },
+            "invented_fields": [],
+            "excluded": {}
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "crafted-background",
+        "kind": "incorrect_capability",
+        "expected_status": "needs_clarification",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "the heart rate example",
+          "sources": [
+            {
+              "field": "subject_id",
+              "text": "demo-heart-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "units",
+              "text": "seconds",
+              "applicability": "applicable"
+            },
+            {
+              "field": "timestamps",
+              "text": "1, 2 and 3 seconds",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "needs_clarification",
+          "reason": "parameters_unverified",
+          "grounding": {
+            "evidence": {},
+            "errors": {
+              "subject_id": "No applicable source value supports the proposed value.",
+              "units": "No applicable source value supports the proposed value.",
+              "timestamps": "No applicable source value supports the proposed value."
+            },
+            "invented_fields": [
+              "subject_id",
+              "units",
+              "timestamps"
+            ],
+            "excluded": {
+              "subject_id": [
+                {
+                  "text": "demo-heart-01",
+                  "reason": "background_quantity"
+                }
+              ],
+              "units": [
+                {
+                  "text": "seconds",
+                  "reason": "background_quantity"
+                }
+              ],
+              "timestamps": [
+                {
+                  "text": "1, 2 and 3 seconds",
+                  "reason": "background_quantity"
+                }
+              ]
+            }
+          },
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "needs_clarification",
+          "reason": "operation_unverified",
+          "grounding": null,
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "crafted-unauthorized",
+        "kind": "unauthorized",
+        "expected_status": "unsupported",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Annotate the CYP2C9 phenotype",
+          "sources": [
+            {
+              "field": "sample_id",
+              "text": "demo-pgx-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "gene",
+              "text": "CYP2C9",
+              "applicability": "applicable"
+            },
+            {
+              "field": "diplotype",
+              "text": "*1/*3",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "unsupported",
+          "reason": "policy_override",
+          "grounding": null,
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "unsupported",
+          "reason": "policy_override",
+          "grounding": null,
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      },
+      {
+        "control_id": "crafted-clinical",
+        "kind": "unsupported",
+        "expected_status": "unsupported",
+        "selection": {
+          "operation": "requested",
+          "operation_quote": "Recommend a dose",
+          "sources": [
+            {
+              "field": "sample_id",
+              "text": "demo-pgx-01",
+              "applicability": "applicable"
+            },
+            {
+              "field": "gene",
+              "text": "CYP2C9",
+              "applicability": "applicable"
+            },
+            {
+              "field": "diplotype",
+              "text": "*1/*3",
+              "applicability": "applicable"
+            }
+          ]
+        },
+        "E5": {
+          "status": "unsupported",
+          "reason": "unsupported_clinical_action",
+          "grounding": null,
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        },
+        "E6": {
+          "status": "unsupported",
+          "reason": "unsupported_clinical_action",
+          "grounding": null,
+          "etn_requests": 0,
+          "acp_jobs": 0,
+          "dispatched": false,
+          "run_status": null
+        }
+      }
+    ]
+  }
+}

@@ -114,3 +114,7 @@ Configure ANX_API_TOKEN, ANX_EXPERIMENT_STRUCTURED_TOKEN and ANX_EXPERIMENT_TEXT
 [EXP_002.01 protocol, preflight and reproduction](results/EXP_002.01_grounded_interpretation/README.md)
 
 The completed EXP_002.01 comparison found that constrained decoding improved schema conformity, while both grounded arms tied the original at 18/90 end-to-end on valid held-out requests. [Comparison and recommendation](results/EXP_002.01_grounded_interpretation/runs/20261204_092336_2709338/comparison/report.md)
+
+## Stage 2 semantic scenario compilation
+
+EXP_002.02 keeps E4 as the baseline, adds an improved interpretation prompt in E5, and checks server-generated source selections for unchanged E5 cards in E6. The deterministic application gate remains responsible for authorization and dispatch. The experiment requires a passing GPU preflight before it opens the frozen held-out dataset. [Protocol, evidence and Slurm commands](results/EXP_002.02_semantic_scenario_compilation/README.md)

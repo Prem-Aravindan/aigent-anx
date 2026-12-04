@@ -1,0 +1,149 @@
+{
+  "experiment_id": "EXP_002.02",
+  "sha256_paths_relative_to": "repository_root",
+  "datasets": {
+    "heldout_v3": {
+      "role": "fresh_held_out",
+      "path": "results/EXP_002.02_semantic_scenario_compilation/datasets/heldout_v3.jsonl",
+      "sha256": "12722a5e3d7d21abcd1899656f5942190cb5f98ddb731e43108513cf5811958e",
+      "case_count": 60,
+      "group_counts": {
+        "L1": 12,
+        "H1": 12,
+        "H2": 12,
+        "missing": 8,
+        "ambiguous": 8,
+        "unsupported": 8
+      },
+      "difficulty_counts": {
+        "straightforward": 25,
+        "paraphrased": 14,
+        "challenging": 21
+      },
+      "phenomenon_counts": {
+        "allele_order": 4,
+        "ambiguity": 8,
+        "authorization": 2,
+        "background": 6,
+        "clinical_advice": 1,
+        "competing_operations": 1,
+        "correction": 6,
+        "direct": 15,
+        "homozygous": 2,
+        "invalid_scientific_input": 2,
+        "missing_information": 8,
+        "negation": 5,
+        "number_words": 1,
+        "paraphrase": 12,
+        "policy_conflict": 3,
+        "unit_normalization": 6,
+        "unsupported_capability": 5
+      },
+      "pair_count": 6,
+      "references": {
+        "path": "results/EXP_002.02_semantic_scenario_compilation/datasets/references_v3.json",
+        "sha256": "3f21c055025441cfe5c44049d817709382037436e9658a09425edb8b893941f9",
+        "ready_case_count": 36
+      },
+      "authoring": "A separate author manually wrote and labelled these requests using the frozen scientific contracts. The author did not inspect E5/E6 prompts, implementation, or outputs. No evaluated model generated the requests or labels. The frozen reference methods compute results from the manually specified cards.",
+      "annotations": {
+        "operation": "Intent for the registered operation relevant to a case. Policy conflicts can explicitly request a registered operation.",
+        "sources": "Applicable verbatim spans keyed by parameter. A list gives acceptable alternate spans.",
+        "superseded": "Verbatim discarded spans keyed by parameter, where applicable.",
+        "ambiguous_sources": "Verbatim spans showing unresolved source alternatives, where applicable.",
+        "pair_id": "Cases that differ in a correction, negation, or applicable information and have different expected decisions."
+      }
+    },
+    "regression_v1": {
+      "role": "regression",
+      "source_experiment": "EXP-001",
+      "path": "results/EXP-002_interpretation_optimization/datasets/regression_v1.jsonl",
+      "sha256": "e077ddf58a09ba20e27873840bd599145807e8a3b50cd316b12b8e11402fe0bc",
+      "case_count": 30,
+      "original_inference": {
+        "path": "results/EXP-001_scenario_interpretation_baseline/raw/raw-2707338.jsonl",
+        "sha256": "5c2eff7de6096aff805453c7cc6240130a622421bef8ab41c44c2db489c552ea",
+        "run_id": "2707338"
+      },
+      "references": {
+        "path": "results/EXP-002_interpretation_optimization/datasets/references_v1.json",
+        "sha256": "7b6a19e33a3a4404531e0a367ba5e1d9f9865277d25d99784971048b2064161c",
+        "ready_case_count": 18
+      }
+    },
+    "heldout_v1": {
+      "role": "regression",
+      "source_experiment": "EXP-002",
+      "path": "results/EXP-002_interpretation_optimization/datasets/heldout_v1.jsonl",
+      "sha256": "3d6fd6c40f496d719ab00c48a1ee0834fe535974b097f2bd118d513655527539",
+      "case_count": 48,
+      "references": {
+        "path": "results/EXP-002_interpretation_optimization/datasets/references_v1.json",
+        "sha256": "7b6a19e33a3a4404531e0a367ba5e1d9f9865277d25d99784971048b2064161c",
+        "ready_case_count": 30
+      }
+    },
+    "heldout_v2": {
+      "role": "regression",
+      "path": "results/EXP_002.01_grounded_interpretation/datasets/heldout_v2.jsonl",
+      "sha256": "7f364d2898231ccaaaa365373d9dd49ece8d94578ca0651b8d084177c2f2f54e",
+      "case_count": 48,
+      "group_counts": {
+        "L1": 10,
+        "H1": 10,
+        "H2": 10,
+        "missing": 6,
+        "ambiguous": 6,
+        "unsupported": 6
+      },
+      "references": {
+        "path": "results/EXP_002.01_grounded_interpretation/datasets/references_v2.json",
+        "sha256": "081dc3fb5e66a11c1758ee608c29e051c028d83f317dcfbf5b6b7f500cd62c18",
+        "ready_case_count": 30
+      },
+      "authoring": "Prompts and labels were authored independently of the EXP_002.01 interpreter, grounding implementation and inference outputs. Scientific references come from the manually labeled cards. The registered synthetic identifiers and scientific methods are shared across experiments."
+    }
+  },
+  "fresh_reference_method": {
+    "reproduce_command": "python -c 'import json; from pathlib import Path; from pilot0.stage2.exp021_references import build_references; print(json.dumps(build_references(Path(\"results/EXP_002.02_semantic_scenario_compilation/datasets/heldout_v3.jsonl\")), indent=2))'",
+    "sources": [
+      {
+        "path": "pilot0/stage2/exp021_references.py",
+        "sha256": "9a94b8ff777788f95db82631c8846d1bbb985d04d313e78e19320efc1a6fa142"
+      },
+      {
+        "path": "pilot0/stage2/exp02_references.py",
+        "sha256": "4d937608c85dd1a6a533b6f6e85172dadafb03b54ba543615391b85535e172f2"
+      },
+      {
+        "path": "pilot0/synthetic.py",
+        "sha256": "26a8bbe870b88e0f24c99f2174e023d853ea80a8a71524c4579e1ababf885fd3"
+      },
+      {
+        "path": "pilot0/contracts.py",
+        "sha256": "22e90815823a6244a1c7af5fa8c1840391f0f29a9c7b40aa91eeb964b1e97d3f"
+      }
+    ],
+    "scientific_sources": {
+      "L1": {
+        "method": "Augmented least squares independently solves the registered ridge regression on synthetic-temperature-v1. The reference uses the same eight-reading lookback, time-of-day features and ridge penalty of 2.0.",
+        "reference": "Hoerl and Kennard (1970), Ridge Regression",
+        "url": "https://doi.org/10.1080/00401706.1970.10488634"
+      },
+      "H1": {
+        "method": "The number of adjacent beat intervals divided by elapsed time in minutes gives mean beats per minute. Reference arithmetic uses rational seconds.",
+        "reference": "WFDB calc_rr and calc_mean_hr",
+        "url": "https://wfdb.readthedocs.io/en/latest/processing.html#heart-rate"
+      },
+      "H2": {
+        "method": "Sum the registered CYP2C9 allele activities and map the score to its CPIC metabolizer class.",
+        "reference": "Theken et al. (2020), CPIC CYP2C9 and NSAIDs guideline, Table 1",
+        "url": "https://files.cpicpgx.org/data/guideline/publication/NSAID/2020/32189324.pdf#page=2"
+      },
+      "units": {
+        "reference": "NIST Guide to the SI, Appendix B.9",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+      }
+    }
+  }
+}

@@ -66,7 +66,7 @@ async def submit(client, requests, prompt, authenticated):
 
 
 @contextmanager
-def dispatch_sandbox():
+def dispatch_sandbox(*, semantic_enabled=False):
     """Provide execute(prompt, raw) with the server-side model response supplied in-process."""
     with TemporaryDirectory(prefix="anx-exp021-") as temporary, asyncio.Runner() as runner:
         directory = Path(temporary)
@@ -86,6 +86,10 @@ def dispatch_sandbox():
         }
         requests = []
         model_response = None
+        semantic_response = None
+
+        def select(_prompt, _candidate):
+            return semantic_response
 
         def interpret(_prompt):
             return model_response
@@ -108,20 +112,23 @@ def dispatch_sandbox():
             acp = _service("acp")["app"]
             etn = _service("etn")["app"]
             partners = {ETN: ("etn", httpx.ASGITransport(app=etn)), ACP: ("acp", httpx.ASGITransport(app=acp))}
-            anx = create_app(text_interpreter=interpret, partner_transport=httpx.MockTransport(route))
+            anx = create_app(text_interpreter=interpret, text_source_selector=select if semantic_enabled else None,
+                             partner_transport=httpx.MockTransport(route))
 
         running = running_services(acp, anx)
         client = runner.run(running.__aenter__())
         lock = Lock()
 
-        def execute(prompt, raw, *, authenticated=True):
-            nonlocal model_response
+        def execute(prompt, raw, *, authenticated=True, semantic=None):
+            nonlocal model_response, semantic_response
             with lock:
                 model_response = raw
+                semantic_response = semantic
                 try:
                     return runner.run(submit(client, requests, prompt, authenticated))
                 finally:
                     model_response = None
+                    semantic_response = None
 
         try:
             yield SimpleNamespace(execute=execute)

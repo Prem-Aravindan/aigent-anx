@@ -8,3 +8,5 @@
 Result artifacts use synthetic scientific inputs. Store the complete run directories in the authorized project workspace. The index and reports point to the files in that workspace. Slurm and scoring logs remain local to the workspace and are excluded from Git.
 
 - [EXP_002.01 grounded interpretation](EXP_002.01_grounded_interpretation/README.md) contains the historical CPU replay, constrained-decoding preflight, fresh paired comparison and its dispatch traces.
+
+- [EXP_002.02 semantic scenario compilation](EXP_002.02_semantic_scenario_compilation/README.md) contains the frozen E4/E5/E6 comparison, CPU evidence and the GPU preflight gate.

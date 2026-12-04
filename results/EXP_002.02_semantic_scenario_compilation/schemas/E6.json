@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "title": "Text",
+          "type": "string"
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "superseded",
+            "ambiguous",
+            "missing"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "text",
+        "applicability"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "operation": {
+      "enum": [
+        "requested",
+        "excluded",
+        "unclear"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "operation_quote": {
+      "maxLength": 4000,
+      "title": "Operation Quote",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "maxItems": 16,
+      "title": "Sources",
+      "type": "array"
+    }
+  },
+  "required": [
+    "operation",
+    "operation_quote",
+    "sources"
+  ],
+  "title": "Selection",
+  "type": "object"
+}

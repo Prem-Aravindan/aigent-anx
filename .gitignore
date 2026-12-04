@@ -7,3 +7,5 @@ results/EXP-001_scenario_interpretation_baseline/logs/
 results/EXP-002_interpretation_optimization/runs/*/logs/
 results/EXP_002.01_grounded_interpretation/preflight/smoke_runs/*/logs/
 results/EXP_002.01_grounded_interpretation/runs/*/logs/
+results/EXP_002.02_semantic_scenario_compilation/preflight/runs/*/logs/
+results/EXP_002.02_semantic_scenario_compilation/runs/*/logs/
