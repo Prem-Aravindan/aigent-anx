@@ -1,3 +1,4 @@
 experiment_id,run_id,slurm_job_id,started_at,completed_at,status,report
 EXP-001,2707338,2707338,2026-12-03T16:26:21+01:00,2026-12-03T16:29:05+01:00,completed,EXP-001_scenario_interpretation_baseline/summary.md
 EXP-002,20261203_165239_2707756,2707756,2026-12-03T16:52:40+01:00,2026-12-03T17:02:00+01:00,completed,EXP-002_interpretation_optimization/runs/20261203_165239_2707756/comparison/report.md
+EXP_002.01,20261203_172120_2707786,2707786,2026-12-03T17:21:20+01:00,2026-12-03T17:23:17+01:00,preflight_passed,EXP_002.01_grounded_interpretation/preflight/summary.md

@@ -73,3 +73,11 @@ Froze the original 30-case regression set and a separate 48-case held-out set wi
 The new scorer sent every parseable candidate through authenticated ANX with instrumented downstream calls. E0 reproduced all 90 original regression outputs, achieved 57/90 complete held-out cards, and completed 51/90 held-out attempts end to end. E1 and E2 both achieved 0/90 complete cards after validation and 0/54 false accepts on negative held-out attempts. Evidence format failures were the principal barrier to execution. E0 sent one incomplete temperature case to shadow ACP and one incomplete pharmacogenomics case to shadow ETN, each in all three repetitions. The grounding safeguard blocked those from scientific execution.
 
 Retain E0 as the research baseline with explicit card review. The evidence-constrained single-pass and decomposed arms did not meet the accuracy target. The full report records raw and validated performance, failure provenance, reference controls and timing. [Experiment 02 report](results/EXP-002_interpretation_optimization/runs/20261203_165239_2707756/comparison/report.md) · [Experiment index](results/experiment_index.csv)
+
+## EXP_002.01 grounded scenario interpretation
+
+Added the opt-in ANX text endpoint, deterministic source checks, and E4 constrained decoding with the original prompt bytes. The structured partner endpoints and registered scientific methods continue to pass integration and reference tests. E0 and E3 use identical model outputs. The free-text API requires separate credentials and evaluates grounding before dispatch.
+
+The CPU replay preserved all 96 previously correct cards from 234 saved attempts and blocked all six previously observed inventions before partner dispatch. All 48 scientific controls matched. Grounding coverage on the previous held-out set improved from 27/30 to 30/30. The E4 development smoke test produced eight schema-conforming responses, grounded all three valid cases and passed no negative case to dispatch. The ambiguous duration was classified as unsupported. All 52 CPU tests passed.
+
+The 48 new held-out prompts, scientific references, prompts and scoring code are ready for the user-submitted HPC run. The fresh comparison remains pending. [Preflight and reproduction](results/EXP_002.01_grounded_interpretation/README.md) · [Experiment index](results/experiment_index.csv)

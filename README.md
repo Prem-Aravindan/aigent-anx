@@ -104,3 +104,11 @@ The score compares structured ANX runs with direct scientific references, measur
 ## Stage 2 Experiment 02
 
 The offline comparison runs the original, grounded single-pass, and two-stage Scenario Card interpreters against separate regression and held-out datasets. Its isolated scorer tests each candidate at the actual ANX authorization and dispatch boundary and verifies scientific outputs against frozen references. See [Experiment 02 reproduction and results](results/EXP-002_interpretation_optimization/README.md) and the [experiment index](results/experiment_index.csv).
+
+## Stage 2 grounded text requests
+
+EXP_002.01 adds an opt-in experimental endpoint at POST /api/experimental/v1/text-runs. The request supplies a prompt of up to 4,000 characters, and ANX invokes its trusted server-side interpreter. The route dispatches only after independent grounding and card validation. ANX returns a run location for a dispatched request and a decision for a request that needs clarification or is unsupported.
+
+Configure ANX_API_TOKEN, ANX_EXPERIMENT_STRUCTURED_TOKEN and ANX_EXPERIMENT_TEXT_TOKEN with three distinct credentials. Set ANX_EXPERIMENT_TEXT_COMMAND to the trusted interpreter's command line in an authorized environment. The command receives the prompt on stdin and returns raw proposal JSON on stdout. ANX bounds the process to 240 seconds. The command is unnecessary when an in-process interpreter is injected. The legacy Scenario Studio uses its existing structured form and credential.
+
+[EXP_002.01 protocol, preflight and reproduction](results/EXP_002.01_grounded_interpretation/README.md)

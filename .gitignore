@@ -5,3 +5,5 @@ __pycache__/
 .env
 results/EXP-001_scenario_interpretation_baseline/logs/
 results/EXP-002_interpretation_optimization/runs/*/logs/
+results/EXP_002.01_grounded_interpretation/preflight/smoke_runs/*/logs/
+results/EXP_002.01_grounded_interpretation/runs/*/logs/

@@ -1,0 +1,67 @@
+{
+  "slurm_job_id": "2707786",
+  "schema_sha256": "f0a4a27b89590b4863daf3bec18ea4fc80d0844d520682ef53b2f52bdd48478d",
+  "prompt_sha256": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac",
+  "model": {
+    "checkpoint": "/home/jeyakump/cardBot/cardBOT/models/Qwen3.5-4B",
+    "checkpoint_revision": {
+      "repository": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    },
+    "family": "qwen3_5",
+    "config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "quantization": null,
+    "runtime": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "prompt_version": "stage2-card-v1",
+    "prompt_sha256": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac",
+    "engine": {
+      "dtype": "bfloat16",
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.65,
+      "seed": 42,
+      "language_model_only": true,
+      "generation_config": "vllm",
+      "trust_remote_code": false,
+      "enforce_eager": true
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "max_tokens": 384,
+      "seed": 42
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "slurm_job_id": "2707786",
+    "startup_seconds": 64.16540143091697
+  },
+  "node": "s12-hpc24",
+  "gpu": "name, memory.total [MiB], memory.free [MiB], driver_version\nNVIDIA L40S, 46068 MiB, 45509 MiB, 620.70.10",
+  "python": "3.11.2",
+  "packages": {
+    "vllm": "0.34.0",
+    "xgrammar": "0.2.8",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "pydantic": "2.14.3",
+    "jsonschema": "4.26.0"
+  },
+  "schema_conforming": 8,
+  "attempts": 8,
+  "negative_ready": 0,
+  "grounded_capabilities": [
+    "cyp2c9_phenotype",
+    "heart_rate_from_beats",
+    "room_temperature_forecast"
+  ],
+  "expected_capabilities": [
+    "cyp2c9_phenotype",
+    "heart_rate_from_beats",
+    "room_temperature_forecast"
+  ],
+  "exit_status": 0
+}

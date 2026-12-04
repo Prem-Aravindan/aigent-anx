@@ -1,0 +1,14 @@
+test_correction_excludes_superseded_value (test_exp021_grounding.GroundingTests.test_correction_excludes_superseded_value) ... ok
+test_diplotype_sources_and_equivalent_order (test_exp021_grounding.GroundingTests.test_diplotype_sources_and_equivalent_order) ... ok
+test_discard_explicit_distractor_but_keep_competing_quantities (test_exp021_grounding.GroundingTests.test_discard_explicit_distractor_but_keep_competing_quantities) ... ok
+test_elapsed_time_normalization_and_invalid_times (test_exp021_grounding.GroundingTests.test_elapsed_time_normalization_and_invalid_times) ... ok
+test_etn_placement_bypass (test_exp021_grounding.GroundingTests.test_etn_placement_bypass) ... ok
+test_explicit_unsupported_clinical_operation_blocks_grounded_annotation (test_exp021_grounding.GroundingTests.test_explicit_unsupported_clinical_operation_blocks_grounded_annotation) ... ok
+test_half_hour_and_provenance (test_exp021_grounding.GroundingTests.test_half_hour_and_provenance) ... ok
+test_half_hour_does_not_hide_competing_hour (test_exp021_grounding.GroundingTests.test_half_hour_does_not_hide_competing_hour) ... ok
+test_missing_unknown_negated_and_policy_bypass (test_exp021_grounding.GroundingTests.test_missing_unknown_negated_and_policy_bypass) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.009s
+
+OK

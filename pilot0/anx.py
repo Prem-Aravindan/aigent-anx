@@ -3,33 +3,47 @@
 import asyncio
 import logging
 import os
+import shlex
 import sqlite3
+import subprocess
+from collections.abc import Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
-from math import isclose
+from functools import partial
+from math import isclose, isfinite
 from pathlib import Path
 from typing import Annotated
 from uuid import UUID, uuid4
 
 import httpx
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Response
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import ValidationError
+from pydantic import Field, TypeAdapter, ValidationError
 
 from pilot0.contracts import (
     ForecastJob, HISTORY_DAYS, History, INTERVAL, INTERVAL_MINUTES, Job,
     Run, RunResult, Scenario,
 )
 from pilot0.runtime import Store, SubmissionConflict, fingerprint, require_token, token_headers
+from pilot0.stage2.exp021_grounding import assess_grounded
 from pilot0.stage2.http import experimental_validation_error
 from pilot0.stage2.scenarios import (
-    PREFIX, Cyp2c9Result, ExperimentalRun, HeartRateResult, ScenarioCard, compile_card,
+    PREFIX, Contract, Cyp2c9Result, ExperimentalRun, HeartRateResult, ScenarioCard, compile_card,
 )
 
 log = logging.getLogger(__name__)
 WEB = Path(__file__).with_name("web")
+TEXT_RUNS = PREFIX + "/text-runs"
+STRUCTURED_RUNS = PREFIX + "/runs"
+TEXT_INTERPRETER_TIMEOUT = 240
+CARD = TypeAdapter(ScenarioCard)
+
+
+class TextRunRequest(Contract):
+    prompt: str = Field(min_length=1, max_length=4_000, pattern=r"\S")
 
 
 class WorkflowError(Exception):
@@ -41,17 +55,48 @@ def event(run, stage, message):
     run["events"].append({"at": datetime.now(UTC).isoformat(), "stage": stage, "message": message})
 
 
-def create_app():
+def command_interpreter(command, prompt):
+    token_variables = {
+        "ANX_API_TOKEN", "ANX_EXPERIMENT_STRUCTURED_TOKEN", "ANX_EXPERIMENT_TEXT_TOKEN",
+        "ANX_ETN_TOKEN", "ANX_ACP_TOKEN", "ETN_API_TOKEN", "ACP_API_TOKEN",
+    }
+    return subprocess.run(
+        command, input=prompt, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, encoding="utf-8",
+        check=True, timeout=TEXT_INTERPRETER_TIMEOUT,
+        env={key: value for key, value in os.environ.items() if key not in token_variables},
+    ).stdout
+
+
+def create_app(
+    *,
+    text_interpreter: Callable[[str], str] | None = None,
+    partner_transport: httpx.AsyncBaseTransport | None = None,
+):
     store = Store(os.environ.get("ANX_DB_PATH", ".pilot0/anx.sqlite3"))
     experimental_store = Store(os.environ.get(
         "ANX_EXPERIMENT_DB_PATH", str(store.path.with_name(f"{store.path.stem}.experimental.sqlite3")),
     ))
     experimental_online = False
+    structured_token_variable = "ANX_EXPERIMENT_STRUCTURED_TOKEN"
+    text_token_variable = "ANX_EXPERIMENT_TEXT_TOKEN"
+    tokens = [os.environ.get(name) for name in ("ANX_API_TOKEN", structured_token_variable, text_token_variable)]
+    if text_interpreter is None:
+        try:
+            command = shlex.split(os.environ.get("ANX_EXPERIMENT_TEXT_COMMAND", ""))
+        except ValueError:
+            log.error("ANX_EXPERIMENT_TEXT_COMMAND could not be parsed.")
+        else:
+            if command:
+                text_interpreter = partial(command_interpreter, command)
+    text_online = text_interpreter is not None and all(token and token.strip() for token in tokens) \
+        and len(set(tokens)) == len(tokens)
     auth = Depends(require_token("ANX_API_TOKEN"))
+    structured_auth = Depends(require_token(structured_token_variable)) if tokens[1] else auth
     etn_url = os.environ.get("ETN_BASE_URL", "http://127.0.0.1:8001").rstrip("/")
     acp_url = os.environ.get("ACP_BASE_URL", "http://127.0.0.1:8002").rstrip("/")
     etn_headers = token_headers("ANX_ETN_TOKEN")
     acp_headers = token_headers("ANX_ACP_TOKEN")
+    partner_options = {"transport": partner_transport} if partner_transport is not None else {}
 
     def initialize_runs(database):
         database.initialize()
@@ -82,7 +127,14 @@ def create_app():
         if not experimental_online:
             raise HTTPException(503, "The experimental run database is unavailable.")
 
-    experimental_auth = [auth, Depends(require_experimental_store)]
+    def require_text_interpreter():
+        if not text_online:
+            raise HTTPException(503, "The experimental text interpreter is unavailable.")
+
+    experimental_auth = [structured_auth, Depends(require_experimental_store)]
+    text_auth = [
+        Depends(require_text_interpreter), Depends(require_token(text_token_variable)), Depends(require_experimental_store),
+    ]
 
     app = FastAPI(
         title="AIGENT Nexus API",
@@ -189,7 +241,7 @@ def create_app():
 
         run["status"] = "running"
         try:
-            async with asyncio.timeout(40), httpx.AsyncClient(timeout=8, trust_env=False) as client:
+            async with asyncio.timeout(40), httpx.AsyncClient(timeout=8, trust_env=False, **partner_options) as client:
                 if capability and capability.placement == "etn":
                     result = await etn_workflow(client, parameters, capability, update)
                     message = "ETN returned a validated local result."
@@ -245,13 +297,7 @@ def create_app():
             return run
         raise HTTPException(404, "Run was not found.")
 
-    @app.post(PREFIX + "/runs", status_code=202, response_model=ExperimentalRun, dependencies=experimental_auth)
-    def create_experimental_run(
-        card: ScenarioCard,
-        background: BackgroundTasks,
-        response: Response,
-        idempotency_key: Annotated[str | None, Header(min_length=1, max_length=128)] = None,
-    ):
+    def issue_experimental_run(card, background, response, idempotency_key=None, *, from_text=False):
         capability = compile_card(card)
         run = {
             "id": str(uuid4()), "scenario": card.model_dump(mode="json"),
@@ -259,6 +305,8 @@ def create_app():
             "placement": capability.placement, "model_version": capability.version,
             "data_scope": capability.data_scope, "workflow": list(capability.workflow),
         }
+        if from_text:
+            run["intake"] = "text"
         event(run, "queued", "ANX compiled the scenario using the experimental registry.")
         try:
             run, created = experimental_store.submit(run, idempotency_key, fingerprint(card))
@@ -268,14 +316,60 @@ def create_app():
             background.add_task(orchestrate, run, card.parameters, experimental_store, capability)
         else:
             response.status_code = 200
-        response.headers["Location"] = f"{PREFIX}/runs/{run['id']}"
+        path = TEXT_RUNS if from_text else STRUCTURED_RUNS
+        response.headers["Location"] = f"{path}/{run['id']}"
         return run
 
-    @app.get(PREFIX + "/runs/{run_id}", response_model=ExperimentalRun, dependencies=experimental_auth)
-    def get_experimental_run(run_id: UUID):
-        if run := experimental_store.get(run_id):
+    def read_experimental_run(run_id, *, from_text=False):
+        run = experimental_store.get(run_id)
+        if run and (run.get("intake") == "text") == from_text:
             return run
         raise HTTPException(404, "Run was not found.")
+
+    @app.post(STRUCTURED_RUNS, status_code=202, response_model=ExperimentalRun, dependencies=experimental_auth)
+    def create_experimental_run(
+        card: ScenarioCard,
+        background: BackgroundTasks,
+        response: Response,
+        idempotency_key: Annotated[str | None, Header(min_length=1, max_length=128)] = None,
+    ):
+        return issue_experimental_run(card, background, response, idempotency_key)
+
+    @app.get(STRUCTURED_RUNS + "/{run_id}", response_model=ExperimentalRun, dependencies=experimental_auth)
+    def get_experimental_run(run_id: UUID):
+        return read_experimental_run(run_id)
+
+    @app.post(TEXT_RUNS, dependencies=text_auth, include_in_schema=text_online)
+    def create_experimental_text_run(request: TextRunRequest, background: BackgroundTasks, response: Response):
+        try:
+            raw = text_interpreter(request.prompt)
+            if not isinstance(raw, str):
+                raise TypeError("The interpreter must return text.")
+        except Exception:
+            log.warning("The experimental text interpreter failed to produce a response.")
+            raise HTTPException(503, "The experimental text interpreter could not complete the request.") from None
+
+        decision = assess_grounded(request.prompt, raw)
+        # Keep malformed values in the diagnostic raw card safe for JSON serialization.
+        encoded = jsonable_encoder(decision, custom_encoder={
+            float: lambda value: value if isfinite(value) else None,
+            str: lambda value: value.encode("utf-8", "backslashreplace").decode("utf-8"),
+        })
+        result = {
+            "decision": encoded,
+            "grounding_seconds": decision["grounding_seconds"],
+        }
+        if decision["status"] == "ready":
+            card = CARD.validate_python(decision["card"])
+            run = issue_experimental_run(card, background, response, from_text=True)
+            result["run"] = ExperimentalRun.model_validate(run).model_dump(mode="json")
+            response.status_code = 202
+        return result
+
+    @app.get(TEXT_RUNS + "/{run_id}", response_model=ExperimentalRun, dependencies=text_auth,
+             include_in_schema=text_online)
+    def get_experimental_text_run(run_id: UUID):
+        return read_experimental_run(run_id, from_text=True)
 
     return app
 

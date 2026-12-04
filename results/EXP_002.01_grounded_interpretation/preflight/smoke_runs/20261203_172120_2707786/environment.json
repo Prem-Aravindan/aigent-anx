@@ -1,0 +1,13 @@
+{
+  "node": "s12-hpc24",
+  "gpu": "name, memory.total [MiB], memory.free [MiB], driver_version\nNVIDIA L40S, 46068 MiB, 45509 MiB, 620.70.10",
+  "python": "3.11.2",
+  "packages": {
+    "vllm": "0.34.0",
+    "xgrammar": "0.2.8",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "pydantic": "2.14.3",
+    "jsonschema": "4.26.0"
+  }
+}
