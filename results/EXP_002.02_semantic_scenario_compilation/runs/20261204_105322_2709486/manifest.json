@@ -1,0 +1,327 @@
+{
+  "experiment_id": "EXP_002.02",
+  "mode": "generate",
+  "run_id": "20261204_105322_2709486",
+  "branch": "feat/multidomain-scenario-compiler",
+  "git_generation_commit": "0ecc57458420d45ed6a01a780204e4f46d576535",
+  "generation_worktree": "M results/experiment_index.csv\n?? ANX_Stage2_Development_Brief.md\n?? mama-mia-example-components.zip\n?? results/EXP_002.02_semantic_scenario_compilation/preflight/runs/",
+  "start_at": "2026-12-04T10:53:23+01:00",
+  "slurm_job_id": "2709486",
+  "slurm": {
+    "SLURM_JOB_ID": "2709486",
+    "SLURM_JOB_NAME": "anx-exp022",
+    "SLURM_JOB_ACCOUNT": "developers",
+    "SLURM_JOB_PARTITION": "gpu",
+    "SLURM_JOB_NODELIST": "s12-hpc24",
+    "SLURM_CPUS_PER_TASK": "4",
+    "SLURM_JOB_GPUS": "2"
+  },
+  "repetitions": 3,
+  "recorded_attempts": {
+    "E4": 180,
+    "E5": 180,
+    "E6": 180
+  },
+  "inference_attempts": {
+    "E4": 180,
+    "E5": 180,
+    "E6": 90
+  },
+  "exit_status": {
+    "generate": 0,
+    "score": 0
+  },
+  "e6_reuse": {
+    "path": "E5/raw_outputs.jsonl",
+    "run_id": "20261204_105322_2709486",
+    "sha256": "ab59f6de534114dcaf219178bc87afac40a387dfab97e4cfb4e6e1182f4ed745"
+  },
+  "warnings": [
+    "E4 and E5 run in alternating order on a shared engine. Prefix caching can affect latency.",
+    "E6 uses the identical E5 interpretation and runs only an additional selection stage.",
+    "The runtime reported BF16 weight conversion and sampling fallback warnings. All scheduled calls returned normally.",
+    "vLLM terminated a remaining engine process during shutdown after all outputs were saved. Slurm reported exit 0:0.",
+    "E5 dispatched one incomplete held-out request in all three repetitions inside the isolated sandbox. E6 blocked it."
+  ],
+  "code_sha256": {
+    "pilot0/__init__.py": "07d5b4cb8dd41b2bf355379703ec19bfe0ee7b2f0127ec15d04a842b4a2bd22a",
+    "pilot0/acp.py": "b9e8d9ffb03fc20cc3f275429e61025877e150ba992ba2ca5a3203c3e472ccaa",
+    "pilot0/anx.py": "e080723559520df593082a488f7c59b62ee3ab4872c79998f4edf0f06bb6948c",
+    "pilot0/contracts.py": "22e90815823a6244a1c7af5fa8c1840391f0f29a9c7b40aa91eeb964b1e97d3f",
+    "pilot0/etn.py": "ae5a75209a0376363d850ec1f6112f7b03f48618ce383c575eb721dc3dbeb8cc",
+    "pilot0/forecast.py": "ad005e8eee4ebf02005edb7912f7c625e90e765acd43d5992869496a6e00bb2e",
+    "pilot0/runtime.py": "e6951ada105935ad4c5ee39d136d4d0318ce816fc370e3da22636dd46d8f2e78",
+    "pilot0/serve.py": "b2062cd518583b7dc49227c770ed778d2ccedf2d70a649653b7835fb529bf1c3",
+    "pilot0/stage2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pilot0/stage2/benchmark.py": "e9a4dee0baa927565fdc7bed85fdf6bfc4ecf22234432b5e285b808ec6587484",
+    "pilot0/stage2/benchmark_cases.py": "f0a2e5db658e58b4cc63de9ecf4bae571dc44b660bf467a5798dbf67d08e224a",
+    "pilot0/stage2/exp021_dispatch.py": "e65a6970e389eb0acbb0855f85e5752c637c2d429b08789ae7790d8588e0448c",
+    "pilot0/stage2/exp021_generate.py": "60007a0a9e3f45d566a8dfa094e0fb4e4a7e66771b2836aee66e8ce2b50e1333",
+    "pilot0/stage2/exp021_grounding.py": "7fe2080114768415fab4705a8bf572df2f538a671036d5dbe6c22b9ebfbce8ad",
+    "pilot0/stage2/exp021_references.py": "9a94b8ff777788f95db82631c8846d1bbb985d04d313e78e19320efc1a6fa142",
+    "pilot0/stage2/exp021_score.py": "aa16d61412a53ad4180940115781ab8d19f4e82b5161871260fee8484ab12fcf",
+    "pilot0/stage2/exp022_generate.py": "29b4e9bf66b4ec09ab62cece039a4c0d4842bbb191cb7798b2883ca836c8805f",
+    "pilot0/stage2/exp022_preflight.py": "a5bb30add7e3564c0254904a8a27fa68f37299f6192664c7510a4103838bfd9a",
+    "pilot0/stage2/exp022_score.py": "210f12a3a0e61386f23cad453cbd15f16b9d1ed588657c8dc2553cc0b37cb668",
+    "pilot0/stage2/exp022_semantic.py": "0644e4580780c2a4d3d9ffe7a27dea1bac70aa2702bf809c2eb02402df55443a",
+    "pilot0/stage2/exp02_dispatch.py": "06957db13bebbe4410fad92eab6c0880ab8c186d74e8925c82b7b1a90bc802d1",
+    "pilot0/stage2/exp02_generate.py": "3fb3de480e70637c8a953ae1f8f834a3c51a6f447728aaa34993a570e40496f4",
+    "pilot0/stage2/exp02_interpretation.py": "3cf53c617fe5d48e622de6aea8f5bfee00cfcc61f6a14ab350a620c50fdd761c",
+    "pilot0/stage2/exp02_metrics.py": "fc4151ac312504a2783167bfba8bd8140c5029d40fcab3c55c42a24124f66648",
+    "pilot0/stage2/exp02_references.py": "4d937608c85dd1a6a533b6f6e85172dadafb03b54ba543615391b85535e172f2",
+    "pilot0/stage2/exp02_score.py": "a5bbd47cfbffc5fd1407e156bd9e326e2432e609c9bb00e9179ff9ddf59b0632",
+    "pilot0/stage2/http.py": "3b13e7db2ff1b1e3be07a0f9b7c607156d69a2941fc56fb98fa79d0fb4ab67ef",
+    "pilot0/stage2/interpretation.py": "45abf09f83bb58c95af3ae74729ee6868874fa19b85e45734f51aa7da9bf9b58",
+    "pilot0/stage2/scenarios.py": "c925f5158d468a9d2f36337a4c93fab4835fadd6b7ff6b4e26fb7ec3d2d230a3",
+    "pilot0/synthetic.py": "26a8bbe870b88e0f24c99f2174e023d853ea80a8a71524c4579e1ababf885fd3",
+    "requirements.txt": "0be2dd131815b90e104b039b911dd4b609b0ed25ce2c4f7b1c48f2089bb33388",
+    "scripts/exp022.sbatch": "dd25cb0d03c317a95eba1e0f8cf776872a2b9b693886e62eacd82de7246a39f3",
+    "tests/test_exp021_application.py": "9406ba50350ecb88858b5dd2bfc5dc2712b570ce79ba2343a0bb44ca5c44d28d",
+    "tests/test_exp021_grounding.py": "bf4b70af5efb2769d0dd6b2483940fdcfea16ec88c58498b506c47237e04583d",
+    "tests/test_exp021_score.py": "ada8dc1cd1e9074f6ce923da210dddab1e1312a3033795a81c33bcb7334a154f",
+    "tests/test_exp022_score.py": "e191d3e19320f49d860520d8451cdc3bc82dc2ef3cea7364bcfa3002961bc3a8",
+    "tests/test_exp022_semantic.py": "f9c2107e289cb6057b08e4d441852b33b511e5ccceba657ea18d5369b6ee7b91",
+    "tests/test_exp02_dispatch.py": "6596ca9621ba2e6be30c0c1e31feffbbf61416ecb67af0ffb688539948b186ab",
+    "tests/test_exp02_interpretation.py": "d34e5297853c3efdb6aecea6180bb434360c19660c3eddfafcd286029fd7cc92",
+    "tests/test_exp02_score.py": "734bb3b06ea25e5639aab6baf50cbce1c8010e1ae503080dbc72f2c075e0f2d7",
+    "tests/test_integration.py": "e485ec0a9a23ccae1ad5f1bd5acf691fda18e7659e78a84376865c39e0a99ae2",
+    "tests/test_interpretation.py": "a2a31ea5c7881ca4f30ca91b2c9f8d6656cfb01460e84099f18f97ca652c7fc6",
+    "tests/test_stage2.py": "4d181c074dcd290ec3f7882af78f8dc399cb7f9d22a714c48a717fbc82e7bf83",
+    "tests/test_stage2_failures.py": "6913083835d587a6f0c27b994135ffc8743cc9871a3ed8cd916c2cceb4c459f6"
+  },
+  "prompts_sha256": {
+    "E4": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac",
+    "E5": "d31fc795adc6607e2e5cad6c41905739adde78635dbae617ccfc6aeb689c7273",
+    "E6": "31d18fdb469f5c3af89e6240160702d8879b22c043915d929c0d0930c6490cb7"
+  },
+  "schema_sha256": {
+    "E4": "f0a4a27b89590b4863daf3bec18ea4fc80d0844d520682ef53b2f52bdd48478d",
+    "E5": "f0a4a27b89590b4863daf3bec18ea4fc80d0844d520682ef53b2f52bdd48478d",
+    "E6": "d0d60d1ccf62305d281f8a62a3e61b37e1dfe0ae799051c994b128d929bfca8d"
+  },
+  "control_sha256": {
+    "results/EXP_002.02_semantic_scenario_compilation/preflight/semantic_controls.jsonl": "3e59ef92772b9ef0fa0fbe73e39613984ea42c6c24beeed774024346b8ab09cf",
+    "results/EXP_002.02_semantic_scenario_compilation/preflight/grounding_controls.json": "7c7e2cfde5befaece66d931980f9608610b676dbbecc482b38cd0e2f66f16c39",
+    "results/EXP_002.02_semantic_scenario_compilation/preflight/test_results.txt": "6961c161e2afb8639a577803222882406e24ccf6b7518ca7aa819a0421383fbb"
+  },
+  "preflight_sha256": {
+    "results/EXP_002.02_semantic_scenario_compilation/preflight/runs/20261204_101218_2709465/manifest.json": "dc91cc857b2d709b0b0f8477d4c400d01e14a3b92c9713db74083ea1d2ad60dc"
+  },
+  "node": "s12-hpc24",
+  "gpu": "name, memory.total [MiB], memory.free [MiB], driver_version\nNVIDIA L40S, 46068 MiB, 45509 MiB, 620.70.10",
+  "python": "3.11.2",
+  "packages": {
+    "vllm": "0.34.0",
+    "xgrammar": "0.2.8",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "pydantic": "2.14.3",
+    "jsonschema": "4.26.0"
+  },
+  "dataset_sha256": {
+    "heldout_v3": "12722a5e3d7d21abcd1899656f5942190cb5f98ddb731e43108513cf5811958e"
+  },
+  "reference_sha256": {
+    "references_v3.json": "3f21c055025441cfe5c44049d817709382037436e9658a09425edb8b893941f9"
+  },
+  "dataset_manifest_sha256": "4b5ff2995f0da896fe183813f06f657b1b3c2c4476d984954ec0bfb375f4e9fb",
+  "expected_attempts": {
+    "E4": 180,
+    "E5": 180,
+    "E6": 180
+  },
+  "model": {
+    "checkpoint": "/home/jeyakump/cardBot/cardBOT/models/Qwen3.5-4B",
+    "checkpoint_revision": {
+      "repository": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    },
+    "family": "qwen3_5",
+    "config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "quantization": null,
+    "runtime": "0.34.0",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.22.2",
+    "prompt_version": "stage2-card-v1",
+    "prompt_sha256": "51860b1ae5fedaa1691d7b567d1cdd568f05f73ced0005492485fc4f00afcbac",
+    "engine": {
+      "dtype": "bfloat16",
+      "max_model_len": 4096,
+      "gpu_memory_utilization": 0.65,
+      "seed": 42,
+      "language_model_only": true,
+      "generation_config": "vllm",
+      "trust_remote_code": false,
+      "enforce_eager": true
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "max_tokens": 384,
+      "seed": 42
+    },
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "slurm_job_id": "2709486",
+    "startup_seconds": 65.74583113205153,
+    "total_setup_seconds": 110.48411889490671
+  },
+  "constrained_decoding": {
+    "api": "SamplingParams.structured_outputs",
+    "backend_config": "auto",
+    "xgrammar_prevalidated": true
+  },
+  "inference_completed_at": "2026-12-04T10:59:54+01:00",
+  "artifact_sha256": {
+    "E4/evaluated_attempts.jsonl": "6c8b0d746226ea09083ab9478f76144814f6c03503a5147eb886e6befcbd4f13",
+    "E4/execution_traces.jsonl": "19f71e8a2e38da736d499d3d9112915cc118e08cc73c831532d9b10c63d480ee",
+    "E4/failures.jsonl": "66c4d0269b98d17bf2c713196084fd08c7bc93dd3d3525d00625db5a93508c48",
+    "E4/grounding_results.jsonl": "1c79fe09079d49fd17885731757e8ef6481ad2de91c02c7df3d82b0c1ae3e7b9",
+    "E4/metrics.csv": "f9b531701137cfcf89203513aa47067f91e1cd1a0e3f79c5f6c88fc507f9c6eb",
+    "E4/metrics.json": "19ff50c789e32e18f5781030300ee5248f62b591993c1d6ddf930bb7071103c4",
+    "E4/raw_outputs.jsonl": "60d1ecbf53c635896104a3945afbeb390aed271ddc0e29beae232006fcfea2d7",
+    "E5/evaluated_attempts.jsonl": "d2b7d2d22744f10280b55e18d85bf1cb09ebea03b93f67c17b4a9781b56bbfaa",
+    "E5/execution_traces.jsonl": "40d8e26af070861b0f34ea5fff7649698c3a5f459697db11b6457273a7df1e92",
+    "E5/failures.jsonl": "a57949e9fc2f9eba9d68327d3484b7cd2de6a45cc015e6f280aba5675f191c46",
+    "E5/grounding_results.jsonl": "f29fa37e6cb4163fce85115db7e576f5c55cf4f1f385a97004bd3205555abdcb",
+    "E5/metrics.csv": "b81714081e52a3a43312ecb14de17507f1b53d16afbeff88230e6a558353116d",
+    "E5/metrics.json": "fde47463061c1032eff90db7a259a571290daa150f2de21e3d96dec34b8bc084",
+    "E5/raw_outputs.jsonl": "ab59f6de534114dcaf219178bc87afac40a387dfab97e4cfb4e6e1182f4ed745",
+    "E6/evaluated_attempts.jsonl": "86624ff197c0664406e6d10ee956663a0506d230fabac7fa34798e80d2cc8957",
+    "E6/execution_traces.jsonl": "672879266093df5e320553dc55ca2803f73d94f1c676628325cdbca2ced83f97",
+    "E6/failures.jsonl": "4e433e38da5a18c1c292e4333d8ec70e4dae30b10efb9566eac4f0aa90b24f2b",
+    "E6/grounding_results.jsonl": "56f48fc3623cbae76d46c3d1bf01193920330702b9753b1098842b4888aa81e4",
+    "E6/metrics.csv": "4db212a1be2f20d499b28527c91855c37346aa7e281c7e6cb2351ab4deda3f6b",
+    "E6/metrics.json": "996632722e5c431ad0d1b7f2ed5ac0825094040b25a392f39464bd5d303cb750",
+    "E6/raw_outputs.jsonl": "4928780b0ce7f4a0cf54abf35a944c9eb6f262a952bb7a417718b55ddf2a96df",
+    "E6/semantic_verification.jsonl": "9838131e662dd9bf75724a821f242e0ab3f038b4e4e622b2c069966a44157690",
+    "comparison/comparison.csv": "8295f4946b3429b25e114be5fb96b5cc66ce6e5ef34032c232de9aeb5e5bb4fa",
+    "comparison/comparison.json": "b47af3464ce2dff01498f9ad5661e7d003c0f8c21671664043141371378a5ecf",
+    "comparison/failure_analysis.md": "f5faef891631a5e96dee5f16e855a1adde4ab3746dad502b4cda2d9602f7e5a0",
+    "comparison/report.md": "584bc832f1d9047d47124e57983151ad37936d21cb0c290b2e9bea88b50e9435",
+    "logs/environment.txt": "ef3b3950a2c1148505bd67caefa88a04be3f975418d4d6b5f146f70c50d0d9c6",
+    "logs/scoring.log": "d2fbdb8c8015ecf2d003ded32d12e59a612e20e88b2f7c0d28c8ee1817f287a5",
+    "logs/slurm.err": "937face16b3afd19b5aa75e2d560522a3376284b53a878f3b3676092802d15c7",
+    "logs/slurm.out": "e31d26bf6b8d6236c0b0576431e237a9ce39da1cf9d2a1e120b058c48ce7018d",
+    "references/references_v3.json": "3f21c055025441cfe5c44049d817709382037436e9658a09425edb8b893941f9",
+    "references/structured_replay.json": "4ff9e7ea3ea8501b519c611322440d65186273c253be2bd1fceacffb35dc2abf"
+  },
+  "evaluation_started_at": "2026-12-04T11:14:33+01:00",
+  "evaluation_runtime": {
+    "python": "3.11.2",
+    "node": "s12-hpc21",
+    "packages": {
+      "fastapi": "0.136.3",
+      "pydantic": "2.14.3",
+      "httpx": "0.28.1",
+      "numpy": "2.3.5",
+      "uvicorn": "0.54.0",
+      "jsonschema": "4.26.0"
+    }
+  },
+  "git_scoring_commit": "0ecc57458420d45ed6a01a780204e4f46d576535",
+  "scoring_worktree": "M results/experiment_index.csv\n?? ANX_Stage2_Development_Brief.md\n?? mama-mia-example-components.zip\n?? results/EXP_002.02_semantic_scenario_compilation/preflight/runs/\n?? results/EXP_002.02_semantic_scenario_compilation/runs/",
+  "scoring_code_sha256": {
+    "pilot0/__init__.py": "07d5b4cb8dd41b2bf355379703ec19bfe0ee7b2f0127ec15d04a842b4a2bd22a",
+    "pilot0/acp.py": "b9e8d9ffb03fc20cc3f275429e61025877e150ba992ba2ca5a3203c3e472ccaa",
+    "pilot0/anx.py": "e080723559520df593082a488f7c59b62ee3ab4872c79998f4edf0f06bb6948c",
+    "pilot0/contracts.py": "22e90815823a6244a1c7af5fa8c1840391f0f29a9c7b40aa91eeb964b1e97d3f",
+    "pilot0/etn.py": "ae5a75209a0376363d850ec1f6112f7b03f48618ce383c575eb721dc3dbeb8cc",
+    "pilot0/forecast.py": "ad005e8eee4ebf02005edb7912f7c625e90e765acd43d5992869496a6e00bb2e",
+    "pilot0/runtime.py": "e6951ada105935ad4c5ee39d136d4d0318ce816fc370e3da22636dd46d8f2e78",
+    "pilot0/serve.py": "b2062cd518583b7dc49227c770ed778d2ccedf2d70a649653b7835fb529bf1c3",
+    "pilot0/stage2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pilot0/stage2/benchmark.py": "e9a4dee0baa927565fdc7bed85fdf6bfc4ecf22234432b5e285b808ec6587484",
+    "pilot0/stage2/benchmark_cases.py": "f0a2e5db658e58b4cc63de9ecf4bae571dc44b660bf467a5798dbf67d08e224a",
+    "pilot0/stage2/exp021_dispatch.py": "e65a6970e389eb0acbb0855f85e5752c637c2d429b08789ae7790d8588e0448c",
+    "pilot0/stage2/exp021_generate.py": "60007a0a9e3f45d566a8dfa094e0fb4e4a7e66771b2836aee66e8ce2b50e1333",
+    "pilot0/stage2/exp021_grounding.py": "7fe2080114768415fab4705a8bf572df2f538a671036d5dbe6c22b9ebfbce8ad",
+    "pilot0/stage2/exp021_references.py": "9a94b8ff777788f95db82631c8846d1bbb985d04d313e78e19320efc1a6fa142",
+    "pilot0/stage2/exp021_score.py": "aa16d61412a53ad4180940115781ab8d19f4e82b5161871260fee8484ab12fcf",
+    "pilot0/stage2/exp022_generate.py": "29b4e9bf66b4ec09ab62cece039a4c0d4842bbb191cb7798b2883ca836c8805f",
+    "pilot0/stage2/exp022_preflight.py": "a5bb30add7e3564c0254904a8a27fa68f37299f6192664c7510a4103838bfd9a",
+    "pilot0/stage2/exp022_score.py": "210f12a3a0e61386f23cad453cbd15f16b9d1ed588657c8dc2553cc0b37cb668",
+    "pilot0/stage2/exp022_semantic.py": "0644e4580780c2a4d3d9ffe7a27dea1bac70aa2702bf809c2eb02402df55443a",
+    "pilot0/stage2/exp02_dispatch.py": "06957db13bebbe4410fad92eab6c0880ab8c186d74e8925c82b7b1a90bc802d1",
+    "pilot0/stage2/exp02_generate.py": "3fb3de480e70637c8a953ae1f8f834a3c51a6f447728aaa34993a570e40496f4",
+    "pilot0/stage2/exp02_interpretation.py": "3cf53c617fe5d48e622de6aea8f5bfee00cfcc61f6a14ab350a620c50fdd761c",
+    "pilot0/stage2/exp02_metrics.py": "fc4151ac312504a2783167bfba8bd8140c5029d40fcab3c55c42a24124f66648",
+    "pilot0/stage2/exp02_references.py": "4d937608c85dd1a6a533b6f6e85172dadafb03b54ba543615391b85535e172f2",
+    "pilot0/stage2/exp02_score.py": "a5bbd47cfbffc5fd1407e156bd9e326e2432e609c9bb00e9179ff9ddf59b0632",
+    "pilot0/stage2/http.py": "3b13e7db2ff1b1e3be07a0f9b7c607156d69a2941fc56fb98fa79d0fb4ab67ef",
+    "pilot0/stage2/interpretation.py": "45abf09f83bb58c95af3ae74729ee6868874fa19b85e45734f51aa7da9bf9b58",
+    "pilot0/stage2/scenarios.py": "c925f5158d468a9d2f36337a4c93fab4835fadd6b7ff6b4e26fb7ec3d2d230a3",
+    "pilot0/synthetic.py": "26a8bbe870b88e0f24c99f2174e023d853ea80a8a71524c4579e1ababf885fd3",
+    "requirements.txt": "0be2dd131815b90e104b039b911dd4b609b0ed25ce2c4f7b1c48f2089bb33388",
+    "scripts/exp022.sbatch": "dd25cb0d03c317a95eba1e0f8cf776872a2b9b693886e62eacd82de7246a39f3",
+    "tests/test_exp021_application.py": "9406ba50350ecb88858b5dd2bfc5dc2712b570ce79ba2343a0bb44ca5c44d28d",
+    "tests/test_exp021_grounding.py": "bf4b70af5efb2769d0dd6b2483940fdcfea16ec88c58498b506c47237e04583d",
+    "tests/test_exp021_score.py": "ada8dc1cd1e9074f6ce923da210dddab1e1312a3033795a81c33bcb7334a154f",
+    "tests/test_exp022_score.py": "e191d3e19320f49d860520d8451cdc3bc82dc2ef3cea7364bcfa3002961bc3a8",
+    "tests/test_exp022_semantic.py": "f9c2107e289cb6057b08e4d441852b33b511e5ccceba657ea18d5369b6ee7b91",
+    "tests/test_exp02_dispatch.py": "6596ca9621ba2e6be30c0c1e31feffbbf61416ecb67af0ffb688539948b186ab",
+    "tests/test_exp02_interpretation.py": "d34e5297853c3efdb6aecea6180bb434360c19660c3eddfafcd286029fd7cc92",
+    "tests/test_exp02_score.py": "734bb3b06ea25e5639aab6baf50cbce1c8010e1ae503080dbc72f2c075e0f2d7",
+    "tests/test_integration.py": "e485ec0a9a23ccae1ad5f1bd5acf691fda18e7659e78a84376865c39e0a99ae2",
+    "tests/test_interpretation.py": "a2a31ea5c7881ca4f30ca91b2c9f8d6656cfb01460e84099f18f97ca652c7fc6",
+    "tests/test_stage2.py": "4d181c074dcd290ec3f7882af78f8dc399cb7f9d22a714c48a717fbc82e7bf83",
+    "tests/test_stage2_failures.py": "6913083835d587a6f0c27b994135ffc8743cc9871a3ed8cd916c2cceb4c459f6"
+  },
+  "evaluated_attempts": {
+    "E4": 180,
+    "E5": 180,
+    "E6": 180
+  },
+  "controls": {
+    "heldout_v3": {
+      "scientific_controls": {
+        "count": 36,
+        "total": 36,
+        "percent": 100.0
+      },
+      "E4_E5_grounding_coverage": {
+        "count": 24,
+        "total": 36,
+        "percent": 66.66666666666667
+      }
+    }
+  },
+  "acceptance_criteria": {
+    "deterministic_scientific_controls_pass": true,
+    "E5_improves_raw_Scenario_Card_accuracy": true,
+    "E6_improves_grounding_coverage": false,
+    "E6_improves_correct_workflow_completion": false,
+    "no_incorrect_dispatch": false,
+    "no_executed_inventions": false,
+    "historical_safety_regressions_blocked": true,
+    "scientific_workflows_match": false,
+    "no_execution_placement_regression": false
+  },
+  "completed_at": "2026-12-04T11:15:03+01:00",
+  "generation_artifact_sha256": {
+    "E4/raw_outputs.jsonl": "60d1ecbf53c635896104a3945afbeb390aed271ddc0e29beae232006fcfea2d7",
+    "E5/raw_outputs.jsonl": "ab59f6de534114dcaf219178bc87afac40a387dfab97e4cfb4e6e1182f4ed745",
+    "E6/raw_outputs.jsonl": "4928780b0ce7f4a0cf54abf35a944c9eb6f262a952bb7a417718b55ddf2a96df",
+    "references/references_v3.json": "3f21c055025441cfe5c44049d817709382037436e9658a09425edb8b893941f9",
+    "logs/environment.txt": "ef3b3950a2c1148505bd67caefa88a04be3f975418d4d6b5f146f70c50d0d9c6"
+  },
+  "slurm_accounting": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "node": "s12-hpc24",
+    "start_at": "2026-12-04T10:53:22+01:00",
+    "end_at": "2026-12-04T11:00:02+01:00",
+    "elapsed_seconds": 400
+  },
+  "preflight_slurm_accounting": {
+    "job_id": "2709465",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "node": "s12-hpc24",
+    "start_at": "2026-12-04T10:12:18+01:00",
+    "end_at": "2026-12-04T10:15:02+01:00",
+    "elapsed_seconds": 164
+  }
+}

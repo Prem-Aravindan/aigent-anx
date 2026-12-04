@@ -118,3 +118,5 @@ The completed EXP_002.01 comparison found that constrained decoding improved sch
 ## Stage 2 semantic scenario compilation
 
 EXP_002.02 keeps E4 as the baseline, adds an improved interpretation prompt in E5, and checks server-generated source selections for unchanged E5 cards in E6. The deterministic application gate remains responsible for authorization and dispatch. The experiment requires a passing GPU preflight before it opens the frozen held-out dataset. [Protocol, evidence and Slurm commands](results/EXP_002.02_semantic_scenario_compilation/README.md)
+
+The completed EXP_002.02 run showed that semantic prompting improved raw card accuracy. The source verifier prevented an incorrect dispatch in the paired arm and substantially reduced valid completions. The comparison recommends proceeding with Approach B using verified structured Scenario Cards. [EXP_002.02 results](results/EXP_002.02_semantic_scenario_compilation/runs/20261204_105322_2709486/comparison/report.md)

@@ -49,3 +49,7 @@ After successful completion, score the unique run directory.
         "$qwen_py" -m pilot0.stage2.exp022_score --run-dir "$run_dir"
 
 The final comparison records 180 attempts per approach, with E6's additional model-call count depending on how many E5 responses contain valid ready cards. The reporter records raw and verified outcomes, actually dispatched workflows, tokens, latency, paired comparisons, and per-case failure evidence. It does not initiate another experiment. The authorized default uses the same Qwen checkpoint and installed vLLM/XGrammar runtime. Set ANX_QWEN_PYTHON and ANX_QWEN_CHECKPOINT if those paths differ on your allocation.
+
+## Completed comparison
+
+GPU preflight 2709465 passed, and held-out job 2709486 completed on 4 December 2026. E5 raised exact raw cards from 48/108 to 84/108 under the unchanged E4 grounding gate. E6 blocked the three incorrect E5 dispatches and reduced valid end-to-end completions from 54/108 to 30/108. All 36 independently labelled structured controls passed. E6's additional cost and lost completions support moving to Approach B with verified structured Scenario Cards. [GPU preflight](preflight/runs/20261204_101218_2709465/summary.md) · [Held-out comparison](runs/20261204_105322_2709486/comparison/report.md) · [Case-level failure analysis](runs/20261204_105322_2709486/comparison/failure_analysis.md)
